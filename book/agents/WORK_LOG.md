@@ -11,3 +11,29 @@
 - Check remaining untracked and alternate site directories/branches before deciding cleanup.
 - Map real application modules to chapter exercises, verifying implemented vs planned.
 - Recover historical fourth-part heading, if any, from archival manuscripts.
+
+## 2026-12-21: Phase 1 cleanup and documentation/CI alignment
+- Aligned `book/AGENTS.md` and `book/README.md` with root `AGENTS.md`: canonical directory `C:\Users\nlpis\wkspaces\META_MODEL_SLEIGHT_WORK` and **MAIN ONLY** workflow (`main` synced with `origin/main`).
+- Updated `README.md` to accurately note the optional serverless AI endpoint (`api/hidden-belief.mjs`, disabled by default / fail-closed).
+- Excluded unreferenced `assets/Video_META_MODEL/` from `dist/` in `scripts/prepare-dist.mjs` (files kept locally pending approval).
+- Removed exact duplicate JSONs `data/connectedBubblesCases.he.json` and `data/connectedBubblesCases_he.json` (kept `data/connected-bubbles-cases.json`, updated `js/app.js`).
+- Removed unused type stub `src/utils/michaelHallImportShape.ts`. Kept `src/assets/iceberg.png` and `src/assets/teacher.png` (verified active imports in `CategoriesPage.tsx` and `TrainerPage.tsx`).
+- Added `chromeqa/` to `.gitignore`.
+- Added `node --test server/hidden-belief-core.test.mjs` and `npm run validate:michael-hall` to `.github/workflows/ci.yml`.
+- Not committed or pushed yet (pending user review).
+
+## 2026-12-21: Phase 2 UX integration (XP/streak, routing, RTL CSS, schema cleanup)
+- Added XP reward entries in `src/store/progress.ts` and connected `useProgress` (`addXP` + `recordSession`, guarded against duplicate awards and preserving existing module persistence) to:
+  `SleightOfMouthPage.tsx`, `RuptureWorkshop.tsx`, `BridgePage.tsx`, `BodyCueLab.tsx`, `CoachCrashGym.tsx`, `FramingToolPage.tsx`, `GForceClinicPage.tsx`, and `HiddenBeliefXrayPage.tsx`.
+- Extended `resolveRoute` in `src/lib/navigation.ts` (and `src/App.tsx`) to support `/feature/<id>` paths alongside `#hash` and `?tab=`, preserving `ROUTE_ALIASES`, with new tests in `src/lib/navigation.test.ts`.
+- Converted all physical directional CSS properties (`text-align: right`, `margin-left`, `border-right`) to logical properties (`start`, `margin-inline-end`, `border-inline-start`) in `src/styles/conversation-gym.css` (14) and `src/features/bridge/bridge.css` (13).
+- Removed unused arguments from `value(...)` calls in `server/hidden-belief-core.mjs` (`verifyOutput` enforces lengths after response).
+- Wrapped standalone component tests with `<ProgressProvider>`: `SleightOfMouthPage.test.tsx`, `RuptureWorkshopPage.test.tsx`, `BridgePage.test.tsx`, `CoachCrashGym.test.tsx`, `GForceClinicPage.test.tsx`, `hiddenBeliefEngine.test.tsx`.
+- Verified: `npx tsc --noEmit` (0), `npm test` (40/40 files, 235/235 tests), `node --test server/hidden-belief-core.test.mjs` (8/8), `npm run validate:michael-hall` (passed).
+- `git.exe` was not found on this machine, so `version.json` restore, commit, and push to `origin/main` remain pending Git installation.
+
+## 2026-12-21: Phase 1 and 2 integration verification
+- Git available system-wide; the existing repository was already synchronized with origin/main. Configured repository-local line-ending normalization to avoid unrelated diff churn.
+- Reverified duplicate JSON blob identities and absence of code references to the removed filenames; checked the changed-file allowlist and scanned added lines for common secret/private-link patterns (no matches).
+- Re-ran TypeScript, Vitest (40 files / 235 tests), server tests (8/8), Michael Hall validation, and the production build: all passed. dist is 93.86 MiB; heavy video directory is absent from dist. Vite reported a non-blocking large bundle warning.
+- Restored generated version.json after build. Prepared one commit for both phases on main; remote push and deployment status are verified separately after commit.

@@ -40,10 +40,10 @@
 .bridge-value-card{border:1px solid #d6e8e1;background:#f5fbf8;border-radius:16px;padding:14px;display:grid;gap:15px;min-width:0}
 .bridge-value-card:nth-child(2){background:#f9f5ef;border-color:#edddc2}
 .bridge-value-card>strong{font-size:.93rem}
-.bridge-kindness{padding:12px 14px;background:#f5f8ef;border-right:4px solid #bad49b;border-radius:12px;color:#48664c!important;font-weight:650}
+.bridge-kindness{padding:12px 14px;background:#f5f8ef;border-inline-start:4px solid #bad49b;border-radius:12px;color:#48664c!important;font-weight:650}
 .bridge-or{display:flex;align-items:center;justify-content:center;color:#8c897f;font-weight:700;font-size:.95rem}
 .bridge-examples,.bridge-offers{display:grid;gap:9px}
-.bridge-examples button,.bridge-offers button{border:1px solid #d9e8e5;background:#f7faf8;border-radius:11px;padding:11px 13px;text-align:right;color:#335e5d;line-height:1.5;font-size:.85rem}
+.bridge-examples button,.bridge-offers button{border:1px solid #d9e8e5;background:#f7faf8;border-radius:11px;padding:11px 13px;text-align:start;color:#335e5d;line-height:1.5;font-size:.85rem}
 .bridge-moment{padding:16px;border:1px solid #dce8e3;border-radius:15px;background:#fcfefd;display:grid;gap:13px;min-width:0}
 .bridge-moment strong{color:#26665b}
 .bridge-moment details{font-size:.82rem}
@@ -55,7 +55,7 @@
 .bridge-breath strong{position:relative;color:#265e58}
 @keyframes bridge-pulse{from{transform:scale(.83)}to{transform:scale(1.11)}}
 @media(prefers-reduced-motion:reduce){.bridge-breath-circle{animation:none}}
-.bridge-stage blockquote{font-size:1.05rem;line-height:1.7;margin:0;padding:18px 17px;border-right:4px solid #6daea0;background:#eaf5f1;border-radius:12px;overflow-wrap:anywhere}
+.bridge-stage blockquote{font-size:1.05rem;line-height:1.7;margin:0;padding:18px 17px;border-inline-start:4px solid #6daea0;background:#eaf5f1;border-radius:12px;overflow-wrap:anywhere}
 .bridge-stage blockquote.bridge-question{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:720;color:#1d5350;background:#f0f8f4;padding:24px 18px;line-height:1.65}
 .bridge-small{font-size:.83rem!important;color:#72908c!important}
 .bridge-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -74,12 +74,12 @@
 .bridge-results{display:flex;gap:13px;flex-wrap:wrap;color:#316a63;font-size:.86rem;font-weight:700}
 .bridge-schedule,.bridge-due{display:grid;gap:8px;padding:13px 15px;border-radius:12px;background:#f4f9f7}
 .bridge-schedule p,.bridge-schedule small{margin:0;color:#627b76}
-.bridge-due button{background:#fff;border:1px solid #c5ddd6;border-radius:9px;padding:10px;text-align:right;color:#245f58}
+.bridge-due button{background:#fff;border:1px solid #c5ddd6;border-radius:9px;padding:10px;text-align:start;color:#245f58}
 .bridge-actions{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid #e5edeb;padding-top:17px;margin-top:3px}
 .bridge-primary,.bridge-secondary{border-radius:12px;min-height:47px;padding:11px 18px;font-size:.91rem;font-weight:740}
 .bridge-primary{border:1px solid #216b61;background:#24766b;color:white;box-shadow:0 4px 12px #216b6120;flex:1 1 150px}
 .bridge-secondary{background:white;color:#285f5c;border:1px solid #accdc3;flex:0 1 auto}
-.bridge-link{color:#336e66;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:.83rem;justify-self:start;max-width:100%;text-align:right}
+.bridge-link{color:#336e66;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:.83rem;justify-self:start;max-width:100%;text-align:start}
 .bridge-footer{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:4px 7px 28px;color:#6c8287;font-size:.78rem}
 .bridge-footer small{max-width:490px;line-height:1.5}
 .bridge-disclaimer{font-size:.83rem!important;color:#697a85!important}
@@ -96,7 +96,7 @@
 .bridge-theory small{font-size:.77rem;color:#71759b}
 .bridge-saved{font-size:.87rem;color:#256f55;font-weight:700}
 .bridge-review-combination{font-size:1.15rem!important;color:#236258!important;padding:12px;background:#f1faf6;border-radius:12px}
-.bridge-review-name{margin:0;padding:13px 15px;border-right:3px solid #7da99f;background:#f3faf7;border-radius:12px;color:#285c57;font-weight:750}
+.bridge-review-name{margin:0;padding:13px 15px;border-inline-start:3px solid #7da99f;background:#f3faf7;border-radius:12px;color:#285c57;font-weight:750}
 .bridge-review-combination b{color:#1e876b}
 @media(max-width:540px){
  .bridge-page{padding:8px;gap:10px}
@@ -134,7 +134,7 @@
 .bridge-story-decision{display:grid;gap:11px;border-top:1px solid #e6eeea;padding-top:16px}
 .bridge-story-decision h3{font-size:1.2rem;margin:0;color:#173e3e}
 .bridge-story-options{display:grid;gap:9px}
-.bridge-story-options button{display:flex;align-items:center;justify-content:space-between;text-align:right;gap:12px;min-height:57px;padding:12px 15px;background:#f8fbfa;border:1px solid #c7ddd5;border-radius:13px;color:#204b48;font-weight:650}
+.bridge-story-options button{display:flex;align-items:center;justify-content:space-between;text-align:start;gap:12px;min-height:57px;padding:12px 15px;background:#f8fbfa;border:1px solid #c7ddd5;border-radius:13px;color:#204b48;font-weight:650}
 .bridge-story-options button:hover,.bridge-story-options button[aria-pressed=true]{border-color:#318474;background:#e6f4ee}
 .bridge-option-arrow{font-size:1.25rem;color:#2c8b75}
 .bridge-story-result{padding:15px;background:#eaf6f0;border:1px solid #b8d9ca;border-radius:13px;display:grid;gap:12px}
@@ -194,10 +194,10 @@
 .bridge-chat-content p{margin:0;font-size:.94rem;line-height:1.62;color:#243f42;overflow-wrap:anywhere}
 .bridge-case-question{font-size:clamp(1.09rem,3vw,1.34rem);font-weight:750;line-height:1.45;margin:0;padding-top:8px;border-top:1px solid #e7edeb}
 .bridge-case-choices{display:grid;gap:9px}
-.bridge-case-choices button{background:#fff;border:1px solid #cbded7;border-radius:13px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:13px;padding:12px 14px;color:#254f4b;text-align:right;font-weight:630;line-height:1.5}
+.bridge-case-choices button{background:#fff;border:1px solid #cbded7;border-radius:13px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:13px;padding:12px 14px;color:#254f4b;text-align:start;font-weight:630;line-height:1.5}
 .bridge-case-choices button:hover{background:#f0faf5;border-color:#4f9b85}
 .bridge-case-choices button span:last-child{color:#438d7a;flex:0 0 auto}
-.bridge-case-feedback{background:#fff7ea;border-right:4px solid #d8b77b;border-radius:9px;padding:11px 13px;margin:0;font-size:.88rem;line-height:1.55;color:#674b29}
+.bridge-case-feedback{background:#fff7ea;border-inline-start:4px solid #d8b77b;border-radius:9px;padding:11px 13px;margin:0;font-size:.88rem;line-height:1.55;color:#674b29}
 .bridge-case-own,.bridge-case-back{border:0;background:transparent;color:#57756c;min-height:38px;font-size:.81rem;justify-self:start;text-decoration:underline;text-underline-offset:3px}
 .bridge-case-pause{display:grid;gap:17px;background:#f1f8f4;border-radius:16px;padding:20px}
 .bridge-case-pause h2{margin:0;font-size:1.45rem;line-height:1.38;color:#175c53}
@@ -249,10 +249,10 @@
 .bridge-chat-therapist .bridge-chat-speaker{color:#75668d}
 .bridge-case-question{font-size:1.2rem;margin:4px 2px 0;color:#163f40}
 .bridge-case-choices{display:grid;gap:9px}
-.bridge-case-choices button{background:#fff;color:#285553;border:1px solid #cadcd7;border-radius:13px;padding:14px 15px;min-height:58px;display:flex;align-items:center;justify-content:space-between;text-align:right;gap:13px;line-height:1.5;box-shadow:0 3px 10px #1f5e4b0a}
+.bridge-case-choices button{background:#fff;color:#285553;border:1px solid #cadcd7;border-radius:13px;padding:14px 15px;min-height:58px;display:flex;align-items:center;justify-content:space-between;text-align:start;gap:13px;line-height:1.5;box-shadow:0 3px 10px #1f5e4b0a}
 .bridge-case-choices button:hover,.bridge-case-choices button:focus-visible{background:#edf7f2;border-color:#3a8a76}
 .bridge-case-choices button span:last-child{color:#278879}
-.bridge-case-feedback{margin:0;padding:13px;border-right:3px solid #d69c56;background:#fff8ed;border-radius:12px;font-size:.89rem;line-height:1.6;color:#74582c}
+.bridge-case-feedback{margin:0;padding:13px;border-inline-start:3px solid #d69c56;background:#fff8ed;border-radius:12px;font-size:.89rem;line-height:1.6;color:#74582c}
 .bridge-case-own,.bridge-case-back{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;justify-self:start;color:#557b77;font-size:.86rem;padding:9px 2px}
 .bridge-case-back{margin-top:7px}
 .bridge-case-pause{display:grid;gap:15px;padding:clamp(17px,3vw,26px);background:#fff;border-radius:20px;border:1px solid #d9e7e0}
@@ -331,7 +331,7 @@
 
 /* Portal to document.body so fixed navigation cannot cover the modal. */
 .bridge-help-backdrop{z-index:2147483000;direction:rtl}
-.bridge-intro-dialog{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden;font-family:inherit;text-align:right}
+.bridge-intro-dialog{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden;font-family:inherit;text-align:start}
 .bridge-intro-dialog .bridge-help-top{flex:0 0 auto}
 .bridge-intro-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .bridge-intro-cta{flex:0 0 auto;cursor:pointer}
@@ -354,7 +354,7 @@
 .bridge-choice-discovery{border:1px solid #b7d9cd;background:#f4faf6;color:#224d47}
 .bridge-choice-eyebrow{font-size:.79rem;color:#317262;font-weight:770}
 .bridge-choice-discovery h4{font-size:1.12rem;margin:0;line-height:1.4;color:#154f43}
-.bridge-choice-answer{font-size:.97rem;line-height:1.6;background:#fff;border-right:3px solid #398b75;border-radius:10px;margin:0;padding:10px 13px;font-weight:690}
+.bridge-choice-answer{font-size:.97rem;line-height:1.6;background:#fff;border-inline-start:3px solid #398b75;border-radius:10px;margin:0;padding:10px 13px;font-weight:690}
 .bridge-choice-explained{display:grid;gap:4px}
 .bridge-choice-explained strong{font-size:.85rem;color:#356b5f;margin-top:6px}
 .bridge-choice-explained p{font-size:.87rem;line-height:1.6;margin:0;color:#41675e}

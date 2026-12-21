@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 
 type ScenarioId = 'attack' | 'stuck' | 'withdrawal' | 'overjoin' | 'overload';
 type Option = { title: string; line: string; response: string; feedback: string; suitable: boolean };
@@ -58,11 +60,22 @@ const SCENARIOS: Record<ScenarioId, Scenario> = {
 };
 
 export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onReturn: () => void; onStop: () => void; standalone?: boolean }) {
+  const { addXP, recordSession } = useProgress();
+  const awardedScenarios = useRef<Set<ScenarioId>>(new Set());
   const [scenarioId, setScenarioId] = useState<ScenarioId>('attack');
   const [choiceIndex, setChoiceIndex] = useState<number | null>(null);
   const [check, setCheck] = useState<'continue' | 'pause' | 'stop' | null>(null);
   const scenario = SCENARIOS[scenarioId];
   const option = choiceIndex === null ? null : scenario.options[choiceIndex];
+
+  function chooseCheck(nextCheck: 'continue' | 'pause' | 'stop') {
+    setCheck(nextCheck);
+    if (!awardedScenarios.current.has(scenarioId)) {
+      awardedScenarios.current.add(scenarioId);
+      addXP(XP_REWARDS.ruptureScenarioComplete);
+      recordSession();
+    }
+  }
 
   return <div className={standalone ? 'som-rupture-route' : 'som-scrim'}>
     <section className="som-rupture som-workshop som-rupture-full" role={standalone ? 'region' : 'dialog'} aria-modal={standalone ? undefined : true} aria-label="סדנת פיצוצים והתנגדויות">
@@ -92,9 +105,9 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
         <div className="som-rupture-speech"><small>התגובה המדומה</small><blockquote>{option.response}</blockquote></div>
         <h3>מה נכון עכשיו?</h3>
         <div className="som-rupture-actions">
-          <button className="btn btn-secondary" type="button" onClick={() => setCheck('continue')}>לבדוק אם מתאים להמשיך</button>
-          <button className="btn btn-secondary" type="button" onClick={() => setCheck('pause')}>להציע הפסקה</button>
-          <button className="btn btn-secondary" type="button" onClick={() => setCheck('stop')}>לסיים את השיחה</button>
+          <button className="btn btn-secondary" type="button" onClick={() => chooseCheck('continue')}>לבדוק אם מתאים להמשיך</button>
+          <button className="btn btn-secondary" type="button" onClick={() => chooseCheck('pause')}>להציע הפסקה</button>
+          <button className="btn btn-secondary" type="button" onClick={() => chooseCheck('stop')}>לסיים את השיחה</button>
         </div>
         {check && <div className="som-rupture-check">
           <p>{check === 'continue'

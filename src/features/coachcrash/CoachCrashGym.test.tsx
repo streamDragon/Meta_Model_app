@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render as rtlRender, screen, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { ProgressProvider } from '../../store/useProgress';
 import { CoachCrashGym } from './CoachCrashGym';
+const render = (ui: ReactElement) => rtlRender(<ProgressProvider>{ui}</ProgressProvider>);
 
 afterEach(cleanup);
 

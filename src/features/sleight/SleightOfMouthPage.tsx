@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import {
   CHALLENGE_FAMILIES,
   CONVERSATION_CASES,
@@ -118,6 +120,8 @@ function Dialogue({
 }
 
 export function SleightOfMouthPage() {
+  const { addXP, recordSession } = useProgress();
+  const awardedRef = useRef(false);
   const [caseIndex, setCaseIndex] = useState(0);
   const currentCase = CONVERSATION_CASES[caseIndex];
   const [phase, setPhase] = useState<Phase>('clarify');
@@ -179,7 +183,15 @@ export function SleightOfMouthPage() {
     ]);
   }, []);
 
+  useEffect(() => {
+    if (phase !== 'complete' || awardedRef.current) return;
+    awardedRef.current = true;
+    addXP(XP_REWARDS.sleightCaseComplete);
+    recordSession();
+  }, [phase, addXP, recordSession]);
+
   function resetCase(index: number) {
+    awardedRef.current = false;
     const next = CONVERSATION_CASES[index];
     setCaseIndex(index);
     setPhase('clarify');

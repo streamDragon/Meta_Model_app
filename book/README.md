@@ -1,6 +1,6 @@
 # Beyond Words / Meta Model: canonical project library
 
-**Single working directory:** `C:\Users\nlpis\wkspaces\META_MODEL_PROJECT`
+**Single working directory:** `C:\Users\nlpis\wkspaces\META_MODEL_SLEIGHT_WORK`
 **Website repository:** https://github.com/streamDragon/Meta_Model_app
 **App:** the existing React/Vite Meta Model application in the repository root, not a second website.
 

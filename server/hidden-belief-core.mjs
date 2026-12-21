@@ -14,12 +14,12 @@ const enumeration=(values)=>({type:'string',enum:values});
 const FORMAT={type:'json_schema',json_schema:{name:'hidden_belief_hypotheses',strict:true,schema:{
  type:'object',additionalProperties:false,properties:{findings:{type:'array',items:{
   type:'object',additionalProperties:false,properties:{
-   hidden_belief:value(320),missing_link_sentence:value(480),type:enumeration(TYPES),
-   evidence:{type:'array',items:{type:'object',additionalProperties:false,properties:{quote:value(1000),role:enumeration(ROLES)},required:['quote','role']}},
+   hidden_belief:value(),missing_link_sentence:value(),type:enumeration(TYPES),
+   evidence:{type:'array',items:{type:'object',additionalProperties:false,properties:{quote:value(),role:enumeration(ROLES)},required:['quote','role']}},
    mismatch:enumeration(MISMATCHES),breen_row:{anyOf:[{type:'integer'},{type:'null'}]},
-   question_to_surface_it:value(350),alternative_questions:{type:'array',items:value(350)},
-   body_check_prompt:value(400),confidence:enumeration(['low','medium','high']),
-   confidence_reason:value(320),status:enumeration(['hypothesis'])
+   question_to_surface_it:value(),alternative_questions:{type:'array',items:value()},
+   body_check_prompt:value(),confidence:enumeration(['low','medium','high']),
+   confidence_reason:value(),status:enumeration(['hypothesis'])
   },required:['hidden_belief','missing_link_sentence','type','evidence','mismatch','breen_row','question_to_surface_it','alternative_questions','body_check_prompt','confidence','confidence_reason','status']
  }}},required:['findings']
 }}};

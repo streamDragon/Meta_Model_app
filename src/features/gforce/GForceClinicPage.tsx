@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import { ask, createSession, FICTIONAL_CASE, moveScene, probeScene, QUESTIONS, SCENES, suggestedQuestions, summarizeSession } from './clinicCaseEngine';
 import type { Family, ProbeKind, QuestionId, Scene, SceneId, Session } from './clinicCaseEngine';
 import './clinic-simulator.css';
@@ -98,6 +100,8 @@ function Intro({ onBegin }: { onBegin: () => void }) {
 }
 
 export function GForceClinicPage() {
+  const { addXP, recordSession } = useProgress();
+  const awardedRef = useRef(false);
   const [session, setSession] = useState<Session>(createSession);
   const [started, setStarted] = useState(false);
   const [family, setFamily] = useState<Family | 'suggestions'>('suggestions');
@@ -118,6 +122,11 @@ export function GForceClinicPage() {
   }, [latestTurn?.id]);
 
   function answer(id: QuestionId) {
+    if (session.turns.length >= 4 && ENDING_QUESTION.includes(id) && !awardedRef.current) {
+      awardedRef.current = true;
+      addXP(XP_REWARDS.gforceClinicComplete);
+      recordSession();
+    }
     setSession(previous => ask(previous, id));
     setProbeFeedback('');
     setShowWhy(false);
@@ -130,6 +139,7 @@ export function GForceClinicPage() {
   }
 
   function reset() {
+    awardedRef.current = false;
     setSession(createSession());
     setStarted(false);
     setFamily('suggestions');

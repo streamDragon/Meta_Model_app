@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import { BODY_CUE_CASES, ZONE_LABELS } from './bodyCueCases';
 import type { BodyGroup, BodyZone, PoseId } from './bodyCueCases';
 import './BodyCueLab.css';
@@ -76,6 +78,7 @@ const GROUPS: { id: BodyGroup | 'all'; name: string }[] = [
 ];
 
 export function BodyCueLab() {
+  const { addXP, recordSession } = useProgress();
   const [group, setGroup] = useState<BodyGroup | 'all'>('all');
   const [cardId, setCardId] = useState<number>(1);
   const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
@@ -155,7 +158,13 @@ export function BodyCueLab() {
               <div className="bodycue-path"><button type="button" className={path==='body'?'selected':''} onClick={()=>setPath('body')}>דרך הגוף</button><button type="button" className={path==='imagery'?'selected':''} onClick={()=>setPath('imagery')}>דרך הדמיון</button></div>
               <p className="bodycue-practice">{path==='body'?item.bodyPractice:item.imageryPractice}</p>
               <p className="bodycue-mininote">התרגיל הוא הזמנה לניסוי בלבד. אין צורך לחוש שינוי, ואפשר לדלג או לעצור.</p>
-              <button type="button" className="bodycue-primary" onClick={()=>setCompleted((prev)=>prev.includes(item.id)?prev:[...prev,item.id])}>סיימתי לתרגל ✓</button>
+              <button type="button" className="bodycue-primary" onClick={() => {
+                if (!completed.includes(item.id)) {
+                  setCompleted((prev) => prev.includes(item.id) ? prev : [...prev, item.id]);
+                  addXP(XP_REWARDS.bodyCueComplete);
+                  recordSession();
+                }
+              }}>סיימתי לתרגל ✓</button>
               {completed.includes(item.id)&&<button type="button" className="bodycue-next" onClick={nextCase}>לתרגיל הבא ←</button>}
             </>}
           </div>

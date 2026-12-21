@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it, afterEach } from 'vitest';
-import { cleanup, fireEvent, render, within } from '@testing-library/react';
+import { cleanup, fireEvent, render as rtlRender, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { ProgressProvider } from '../../store/useProgress';
 import { analyseHiddenBeliefs, safetyRequiresReferral, validateBeliefHypothesis } from './hiddenBeliefEngine';
 import { HiddenBeliefXrayPage } from './HiddenBeliefXrayPage';
+const render = (ui: ReactElement) => rtlRender(<ProgressProvider>{ui}</ProgressProvider>);
 
 afterEach(cleanup);
 const moshe=[

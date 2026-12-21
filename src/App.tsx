@@ -13,7 +13,7 @@ import type { BadgeAward } from './store/progress';
 const SOUND_KEY = 'soundEnabled';
 
 function getTabFromHash(): string {
-  return resolveRoute(window.location.hash, window.location.search, FEATURES);
+  return resolveRoute(window.location.hash, window.location.search, FEATURES, window.location.pathname);
 }
 
 function useHashRoute() {

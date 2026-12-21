@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import {createPortal} from 'react-dom';
 import {
   ADDRESS_FORMS, BRIDGE_REVIEW_DAYS, bridgeMomentQuestion, bridgeRisk, buildNameOffers,
@@ -81,6 +83,7 @@ function PractitionerPanel({step,caseMode=false}:{step:number;caseMode?:boolean}
   </details>;
 }
 export function BridgePage() {
+  const { addXP, recordSession } = useProgress();
   const [draft,setDraft]=useState<BridgeDraft>(loadBridgeDraft);
   const [cards,setCards]=useState<SavedBridge[]>(loadBridgeCards);
   const [savedId,setSavedId]=useState<string|null>(null);
@@ -162,9 +165,12 @@ export function BridgePage() {
   const reset=()=>{const fresh={...newBridgeDraft(),address:draft.address,mode:draft.mode};suppressNextSave.current=true;clearBridgeDraft();setDraft(fresh);setSavedId(null);setReview(null);setShowOffers(false);setCopyNote('');setConfirmDelete(false);};
   const deleteEverything=()=>{deleteAllBridgeData();reset();setCards([]);};
   const save=()=>{
-    if(risk)return;
+    if(risk||savedId)return;
     const card=makeBridgeCard(draft);
-    if(saveBridgeCard(card)){setCards(loadBridgeCards());setSavedId(card.id);setStorageFailed(false);}
+    if(saveBridgeCard(card)){
+      setCards(loadBridgeCards());setSavedId(card.id);setStorageFailed(false);
+      addXP(XP_REWARDS.bridgeCardSaved);recordSession();
+    }
     else setStorageFailed(true);
   };
   const doCopy=async()=>{

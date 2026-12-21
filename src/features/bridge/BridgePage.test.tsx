@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
-import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
+import {cleanup,fireEvent,render as rtlRender,screen,within} from '@testing-library/react';
+import type {ReactElement} from 'react';
+import {ProgressProvider} from '../../store/useProgress';
 import {BridgePage,BRIDGE_INTRO_SEEN_KEY} from './BridgePage';
+const render=(ui:ReactElement)=>rtlRender(<ProgressProvider>{ui}</ProgressProvider>);
 import {BRIDGE_CASES} from './bridgeCases';
 import {BRIDGE_DRAFT_KEY,BRIDGE_CARDS_KEY,loadBridgeCards,makeBridgeCard,saveBridgeCard} from '../../store/bridgeStore';
 import {newBridgeDraft} from './bridgeEngine';

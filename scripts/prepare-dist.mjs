@@ -5,6 +5,9 @@ const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
 
 const STATIC_DIRS = ['assets', 'data', 'js', 'css', 'auth', 'lab', 'worksheets'];
+// Unreferenced heavy explainer videos stay in the workspace for archival review,
+// but are excluded from dist/ so deployments remain lightweight.
+const EXCLUDED_ASSET_SUBPATHS = [path.join('assets', 'Video_META_MODEL')];
 const STATIC_FILES = [
   'version.json',
   'breen_table_lab.html',
@@ -32,7 +35,16 @@ async function exists(filePath) {
 async function copyStaticDir(dirName) {
   const from = path.join(ROOT, dirName);
   if (!(await exists(from))) return false;
-  await cp(from, path.join(DIST_DIR, dirName), { recursive: true, force: true });
+  await cp(from, path.join(DIST_DIR, dirName), {
+    recursive: true,
+    force: true,
+    filter: (source) => {
+      const relative = path.relative(ROOT, source);
+      return !EXCLUDED_ASSET_SUBPATHS.some(
+        (excluded) => relative === excluded || relative.startsWith(excluded + path.sep),
+      );
+    },
+  });
   return true;
 }
 

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import {
   analyseHiddenBeliefs, safetyRequiresReferral,
   HIDDEN_BELIEF_TYPES, validateBeliefHypothesis, type BeliefHypothesis, type HypothesisReview,
@@ -16,6 +18,8 @@ const DEMO_LINES = [
 const MOSES_EXAMPLE = DEMO_LINES.join('\n');
 
 export function HiddenBeliefXrayPage() {
+  const { addXP, recordSession } = useProgress();
+  const awardedSignature = useRef<string | null>(null);
   const [mode, setMode] = useState<Mode>('transcript');
   const [text, setText] = useState('');
   const [nonverbal, setNonverbal] = useState('');
@@ -51,7 +55,14 @@ export function HiddenBeliefXrayPage() {
   const risky = safetyRequiresReferral(text);
   const canAnalyse = text.trim().length > 15 && !risky;
 
+  const awardAnalysis = (signature: string) => {
+    if (awardedSignature.current === signature) return;
+    awardedSignature.current = signature;
+    addXP(XP_REWARDS.hiddenBeliefXrayComplete);
+    recordSession();
+  };
   const clear = () => {
+    awardedSignature.current = null;
     cancelPending(); setSemanticConsent(false); setAnalysisSource('local');
     setText(''); setNonverbal(''); setQuestion(''); setIntuition('');
     setFindings([]); setReviews({}); setAnalysed(false); setExample(false);
@@ -61,6 +72,7 @@ export function HiddenBeliefXrayPage() {
     const hypotheses = analyseHiddenBeliefs({ text, nonverbal });
     cancelPending(); setAnalysisSource('local');
     setFindings(hypotheses); setReviews({}); setAnalysed(true);
+    awardAnalysis(`local:${text.trim()}`);
   };
   const loadDemo = () => {
     cancelPending(); setSemanticConsent(false); setAnalysisSource('local');
@@ -92,6 +104,7 @@ export function HiddenBeliefXrayPage() {
       setReviews({});
       setAnalysed(true);
       setAnalysisSource('semantic');
+      awardAnalysis(`semantic:${text.trim()}`);
     } catch {
       if (!controller.signal.aborted) setSemanticError('הניתוח הסמנטי אינו זמין כרגע. אפשר להמשיך בניתוח המקומי.');
     } finally {

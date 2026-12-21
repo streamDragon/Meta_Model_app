@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import { band, challenges, certaintyPrompts, coachPraise, directions, feelingPrompts, missions, shuffle, topics, type Direction, type Option, type Topic } from '../../data/framingCrossGame';
 import './framing-tool.css';
 
@@ -8,6 +10,8 @@ const axes:Direction[]=['north','west','east','south'];
 const pick = <T,>(arr:readonly T[]) => arr[Math.floor(Math.random()*arr.length)];
 
 export function FramingToolPage(){
+ const { addXP, recordSession } = useProgress();
+ const awardedRef = useRef(false);
  const [topic,setTopic]=useState<Topic>('problem');
  const [missionOrder,setMissionOrder]=useState(()=>shuffle(missions));
  const [index,setIndex]=useState(0);
@@ -27,7 +31,15 @@ export function FramingToolPage(){
  const current=missionOrder[index];
  const collected=useMemo(()=>axes.reduce((acc,d)=>({...acc,[d]:findings.filter(f=>f.direction===d)}),{} as Record<Direction,Finding[]>),[findings]);
 
+ useEffect(()=>{
+  if(phase!=='finished'||awardedRef.current)return;
+  awardedRef.current=true;
+  addXP(XP_REWARDS.framingComplete);
+  recordSession();
+ },[phase,addXP,recordSession]);
+
  function restart(next:Topic){
+  awardedRef.current=false;
   const nextOrder=shuffle(missions);
   setTopic(next);setMissionOrder(nextOrder);setQuestionOptions(shuffle(nextOrder[0].options));
   setIndex(0);setPhase('choose');setSelected(null);setFindings([]);

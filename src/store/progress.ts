@@ -29,6 +29,14 @@ export const XP_REWARDS = {
   activationActionCompleted: 8,
   cbtDrillCorrect: 5,
   cbtLessonCompleted: 6,
+  sleightCaseComplete: 20,
+  ruptureScenarioComplete: 10,
+  bridgeCardSaved: 20,
+  bodyCueComplete: 10,
+  coachCrashComplete: 12,
+  framingComplete: 20,
+  gforceClinicComplete: 20,
+  hiddenBeliefXrayComplete: 15,
 } as const;
 
 export function emptyProgress(): UserProgress {

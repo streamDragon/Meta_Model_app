@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Dispatch, PointerEvent as ReactPointerEvent, SetStateAction } from 'react';
+import { useProgress } from '../../store/useProgress';
+import { XP_REWARDS } from '../../store/progress';
 import './CoachCrashGym.css';
 
 type Pathway = 'conscious' | 'imagery';
@@ -214,6 +216,8 @@ function PoseAvatar({ pose, onChange }: { pose: Pose; onChange: Dispatch<SetStat
 }
 
 export function CoachCrashGym() {
+  const { addXP, recordSession } = useProgress();
+  const awardedAxes = useRef<Set<string>>(new Set());
   const [axisIndex, setAxisIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('identify');
   const [pathway, setPathway] = useState<Pathway>('conscious');
@@ -377,7 +381,15 @@ export function CoachCrashGym() {
               <p className="cc-guidance">אפשר לבדוק גם מול הדמות וגם בגוף שלך. אין צורך להגיע לתחושה מסוימת. אם תרגיל אינו נעים, מפסיקים או בוחרים משהו אחר.</p>
               <div className="cc-action-row">
                 <button type="button" className="cc-secondary-action" onClick={() => setPose(COACH_POSE)}>המחישו בדמות</button>
-                <button type="button" className="cc-main-action" onClick={() => { setTried(true); setPhase('transfer'); }}>ניסיתי · להמשך <span aria-hidden="true">←</span></button>
+                <button type="button" className="cc-main-action" onClick={() => {
+                  setTried(true);
+                  setPhase('transfer');
+                  if (!awardedAxes.current.has(axis.key)) {
+                    awardedAxes.current.add(axis.key);
+                    addXP(XP_REWARDS.coachCrashComplete);
+                    recordSession();
+                  }
+                }}>ניסיתי · להמשך <span aria-hidden="true">←</span></button>
               </div>
             </>
           )}

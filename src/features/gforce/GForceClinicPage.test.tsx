@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render as rtlRender, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { ProgressProvider } from '../../store/useProgress';
 import { GForceClinicPage } from './GForceClinicPage';
+const render = (ui: ReactElement) => rtlRender(<ProgressProvider>{ui}</ProgressProvider>);
 
 beforeEach(() => { window.scrollTo = vi.fn(); });
 afterEach(cleanup);
