@@ -1,0 +1,87 @@
+.world-scene { display: block; width: 100%; height: 100%; }
+.world-voice { font-family: var(--font-display); }
+
+.levers-lab { max-width: 1120px; margin-inline: auto; }
+.levers-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); }
+.levers-ask { margin-block: var(--sp-2) var(--sp-4); color: var(--ink-soft); font-size: var(--fs-lg); }
+
+.segmented { display: flex; background: #d3e4e3; border-radius: 10px; padding: 4px; }
+.segmented button { font: inherit; font-weight: 600; color: var(--primary-deep); background: none; border: 0; border-radius: 7px; padding: 9px 18px; min-height: 44px; cursor: pointer; }
+.segmented button[aria-pressed='true'] { background: var(--primary-deep); color: #fff; }
+
+.levers-stage { background: #0a303c; border-radius: 18px; overflow: hidden; }
+.levers-view { position: relative; aspect-ratio: 800 / 400; max-height: 56vh; width: 100%; }
+.view-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-3); }
+.case-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.view-tools button { font: inherit; font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(6, 28, 36, 0.72); color: #fff; cursor: pointer; }
+.view-tools button[aria-pressed='true'] { background: #fff; color: var(--primary-deep); font-weight: 700; }
+
+.senses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sense { padding: 14px 18px; color: #e4f0f0; min-height: 88px; }
+.sense + .sense { border-inline-start: 1px solid rgba(255, 255, 255, 0.14); }
+.sense dt { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.sense-see dt { color: #8dc2ff; } .sense-hear dt { color: #eba6e6; } .sense-feel dt { color: #ffa48f; }
+.sense dd { margin-top: 3px; line-height: 1.45; }
+
+.line-mine, .line-theirs { margin-block-start: var(--sp-4); }
+.line-mine span, .line-theirs span { display: block; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--ink-soft); }
+.line-mine { font-size: var(--fs-lg); border-inline-start: 4px solid var(--accent); padding-inline-start: var(--sp-4); }
+.line-theirs { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.3; border-inline-start: 4px solid #dd4a2f; padding-inline-start: var(--sp-4); text-wrap: balance; }
+
+.lever-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin-block-start: var(--sp-4); }
+.lever-board-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lever { --tone: var(--primary); }
+.lever-see { --tone: var(--see); } .lever-hear { --tone: var(--hear); } .lever-feel { --tone: var(--feel); }
+.lever-label { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--tone); }
+.lever input[type='range'] { appearance: none; width: 100%; height: 44px; background: none; cursor: grab; margin: 0; padding: 0; border: 0; }
+.lever input[type='range']:active { cursor: grabbing; }
+.lever input[type='range']::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(to left, var(--tone) var(--fill), #bdd1cf var(--fill)); }
+.lever input[type='range']::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(to left, var(--tone) var(--fill), #bdd1cf var(--fill)); }
+.lever input[type='range']::-webkit-slider-thumb { appearance: none; width: 22px; height: 38px; margin-top: -15px; border-radius: 7px; background: linear-gradient(90deg, transparent 9px, rgba(255, 255, 255, 0.75) 9px 13px, transparent 13px), var(--tone); box-shadow: 0 2px 6px rgba(10, 48, 60, 0.35); }
+.lever input[type='range']::-moz-range-thumb { width: 22px; height: 38px; border: 0; border-radius: 7px; background: var(--tone); box-shadow: 0 2px 6px rgba(10, 48, 60, 0.35); }
+.lever-ends { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--ink-soft); }
+.notches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.notches button { font: inherit; font-size: var(--fs-sm); line-height: 1.3; color: var(--ink-soft); background: none; border: 0; border-radius: 7px; padding: 8px 4px; min-height: 44px; cursor: pointer; }
+.notches button:first-child { text-align: start; } .notches button:last-child { text-align: end; }
+.notches button[aria-pressed='true'] { color: var(--ink); font-weight: 700; }
+.lever-question { margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.lever-question span { display: block; font-size: var(--fs-sm); color: var(--ink-soft); }
+
+.lever-insight { margin-block-start: var(--sp-5); padding: var(--sp-5); background: var(--primary-soft); border-radius: 18px; }
+.lever-insight.is-done { background: var(--accent-soft); }
+.lever-insight h3 { font-size: 1.3rem; }
+.lever-insight p { max-width: 68ch; }
+.lever-insight .btn { margin-block-start: var(--sp-3); }
+.lever-insight .invite-question { font-family: var(--font-display); font-size: 1.25rem; margin-block-start: var(--sp-2); }
+.zone-list { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); list-style: none; margin-block-start: var(--sp-4); color: var(--ink-soft); }
+.zone-list li { display: inline-flex; align-items: center; gap: 4px; }
+.zone-list .seen { color: var(--ink); font-weight: 700; }
+.levers-note { margin-block-start: var(--sp-4); color: var(--ink-soft); font-size: var(--fs-sm); }
+
+@media (max-width: 760px) {
+  .levers-head .segmented { width: 100%; }
+  .segmented button { flex: 1; padding-inline: 6px; }
+  .levers-ask { font-size: var(--fs-md); }
+  /* The picture stays in view while the levers move below it. */
+  .levers-stage { position: sticky; top: calc(var(--topbar-h, 0px) + 4px); z-index: 5; border-radius: 14px; }
+  .levers-view { aspect-ratio: 800 / 430; }
+  .view-tools { padding: 8px; }
+  .levers-view { height: auto; aspect-ratio: auto; max-height: none; }
+  .levers-view .world-scene { aspect-ratio: 800 / 420; }
+  .view-tools button { min-height: 44px; padding-inline: 10px; }
+  .senses { display: none; }
+  .line-theirs { font-size: 1.3rem; min-height: 4em; }
+  .lever-board, .lever-board-four { grid-template-columns: 1fr; gap: var(--sp-4); }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .lever-board-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.hero-lever input:focus-visible, .hero-lever button:focus-visible, .levers-stage button:focus-visible { outline-color: #ffc02e; }
+@media (max-width: 760px) { .sound-pick span { display: none; } }
+/* Wide screens: picture and levers side by side, so every move is seen as it happens. */
+@media (min-width: 1100px) {
+  .levers-lab { max-width: 1280px; }
+  .levers-bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 360px); column-gap: var(--sp-6); align-items: start; grid-template-rows: auto auto auto 1fr; }
+  .levers-stage, .line-mine, .line-theirs, .lever-insight { grid-column: 1; }
+  .lever-board, .lever-board-four { grid-column: 2; grid-row: 1 / span 5; grid-template-columns: 1fr; margin-block-start: 0; gap: var(--sp-4); }
+  .line-theirs { font-size: 1.6rem; }
+}

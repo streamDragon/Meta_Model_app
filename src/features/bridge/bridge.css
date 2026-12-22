@@ -89,11 +89,11 @@
 .bridge-intro-illustration{background:#eaf7f0;min-height:140px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(1.4rem,4vw,2rem);color:#a47449}
 .bridge-intro-illustration strong{color:#24695c}
 .bridge-intro{font-size:1.02rem!important}
-.bridge-theory{border:1px solid #e2e4f1;border-radius:12px;padding:11px 13px;background:#f8f7fe;color:#4e4f78}
+.bridge-theory{border:1px solid #d7e8ec;border-radius:12px;padding:11px 13px;background:#effafc;color:#3d575d}
 .bridge-theory summary{cursor:pointer;font-size:.84rem;font-weight:730}
 .bridge-theory strong{display:block;margin-top:10px}
 .bridge-theory p{font-size:.84rem;line-height:1.6;margin:5px 0}
-.bridge-theory small{font-size:.77rem;color:#71759b}
+.bridge-theory small{font-size:.77rem;color:#5d7d84}
 .bridge-saved{font-size:.87rem;color:#256f55;font-weight:700}
 .bridge-review-combination{font-size:1.15rem!important;color:#236258!important;padding:12px;background:#f1faf6;border-radius:12px}
 .bridge-review-name{margin:0;padding:13px 15px;border-inline-start:3px solid #7da99f;background:#f3faf7;border-radius:12px;color:#285c57;font-weight:750}
@@ -186,11 +186,11 @@
 .bridge-chat-client{margin-inline-end:auto}
 .bridge-chat-therapist{margin-inline-start:auto;flex-direction:row-reverse}
 .bridge-chat-avatar{width:35px;height:35px;flex:0 0 35px;border-radius:50%;background:#d4eae2;color:#21594e;display:grid;place-items:center;font-size:.88rem;font-weight:800}
-.bridge-chat-therapist .bridge-chat-avatar{background:#e8e2fa;color:#64519c}
+.bridge-chat-therapist .bridge-chat-avatar{background:#c6ecf5;color:#39636e}
 .bridge-chat-content{display:grid;gap:5px;min-width:0;background:#edf6f1;border:1px solid #d2e6dc;border-radius:14px 14px 4px 14px;padding:10px 13px}
-.bridge-chat-therapist .bridge-chat-content{background:#f2effb;border-color:#dfd8f0;border-radius:14px 14px 14px 4px}
+.bridge-chat-therapist .bridge-chat-content{background:#e3f4f8;border-color:#c3e1e8;border-radius:14px 14px 14px 4px}
 .bridge-chat-speaker{font-size:.73rem;color:#5c8579;font-weight:750}
-.bridge-chat-therapist .bridge-chat-speaker{color:#726196}
+.bridge-chat-therapist .bridge-chat-speaker{color:#4d6f78}
 .bridge-chat-content p{margin:0;font-size:.94rem;line-height:1.62;color:#243f42;overflow-wrap:anywhere}
 .bridge-case-question{font-size:clamp(1.09rem,3vw,1.34rem);font-weight:750;line-height:1.45;margin:0;padding-top:8px;border-top:1px solid #e7edeb}
 .bridge-case-choices{display:grid;gap:9px}
@@ -244,9 +244,9 @@
 .bridge-chat-speaker{font-size:.74rem;font-weight:750;color:#557b70}
 .bridge-chat-content p{margin:0;color:#214344;line-height:1.65;overflow-wrap:anywhere;font-size:.96rem}
 .bridge-chat-therapist{margin-inline-start:clamp(4px,6%,43px)}
-.bridge-chat-therapist .bridge-chat-avatar{background:#eee8fa;color:#7055a0}
-.bridge-chat-therapist .bridge-chat-content{background:#f6f3fc;border-color:#e8e0f4}
-.bridge-chat-therapist .bridge-chat-speaker{color:#75668d}
+.bridge-chat-therapist .bridge-chat-avatar{background:#d5eff6;color:#3e6974}
+.bridge-chat-therapist .bridge-chat-content{background:#eaf7fa;border-color:#cfe8ee}
+.bridge-chat-therapist .bridge-chat-speaker{color:#577178}
 .bridge-case-question{font-size:1.2rem;margin:4px 2px 0;color:#163f40}
 .bridge-case-choices{display:grid;gap:9px}
 .bridge-case-choices button{background:#fff;color:#285553;border:1px solid #cadcd7;border-radius:13px;padding:14px 15px;min-height:58px;display:flex;align-items:center;justify-content:space-between;text-align:start;gap:13px;line-height:1.5;box-shadow:0 3px 10px #1f5e4b0a}

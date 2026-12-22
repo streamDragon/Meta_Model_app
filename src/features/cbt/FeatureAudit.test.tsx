@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
+import '../../test/preloadScreens';
 import { RealityExperiment } from './RealityExperiment';
 import { ActivationBuilder } from './ActivationBuilder';
 import { loadCbtSessions } from './cbtStorage';

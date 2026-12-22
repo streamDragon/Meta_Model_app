@@ -1,13 +1,43 @@
-import { access, cp, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, cp, copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
 
 const STATIC_DIRS = ['assets', 'data', 'js', 'css', 'auth', 'lab', 'worksheets'];
-// Unreferenced heavy explainer videos stay in the workspace for archival review,
-// but are excluded from dist/ so deployments remain lightweight.
-const EXCLUDED_ASSET_SUBPATHS = [path.join('assets', 'Video_META_MODEL')];
+// Large originals that no live page references. They stay in the repository,
+// but are not deployed. If a page starts using one, remove it from this list.
+const EXCLUDED_ASSETS = [
+  'Video_META_MODEL',
+  'ANGER',
+  'iceberg_lego.png',
+  'triples-kids.png',
+  'triples-kids.jpg.png',
+  'images/iceberg_lego.png',
+  'images/bandler_grinder_icon.jpg',
+  'images/initial-image-vs-deep-structure',
+  'images/tools',
+  'images/classic-scenes/מאגר.webp',
+  'images/scenario-trainer/scenes/iceberg_lego.png',
+  'images/scenario-trainer/scenes/triples-kids.jpg.png',
+  'audio/The_Inner_Task.mp3',
+  'audio/alchemy-of-thought.mp3',
+  'audio/mind-alchemy.mp3',
+  'audio/the-flawed-map.mp3',
+].map((entry) => path.join('assets', ...entry.split('/')));
+const EXCLUDED_ASSET_PATTERNS = [
+  /^assets\/images\/TEACHER_(avatar|bolb)/,
+  /^assets\/images\/classic-scenes\/(despair|withdrawal|unnamed)/,
+  /^assets\/images\/prismlab\/(context-therapy-room[^.]+\.webp|prompts-v2-updated\.md)$/,
+];
+
+function isExcluded(relative) {
+  const posix = relative.split(path.sep).join('/');
+  return (
+    EXCLUDED_ASSETS.some((entry) => relative === entry || relative.startsWith(entry + path.sep)) ||
+    EXCLUDED_ASSET_PATTERNS.some((pattern) => pattern.test(posix))
+  );
+}
 const STATIC_FILES = [
   'version.json',
   'breen_table_lab.html',
@@ -38,12 +68,7 @@ async function copyStaticDir(dirName) {
   await cp(from, path.join(DIST_DIR, dirName), {
     recursive: true,
     force: true,
-    filter: (source) => {
-      const relative = path.relative(ROOT, source);
-      return !EXCLUDED_ASSET_SUBPATHS.some(
-        (excluded) => relative === excluded || relative.startsWith(excluded + path.sep),
-      );
-    },
+    filter: (source) => !isExcluded(path.relative(ROOT, source)),
   });
   return true;
 }
@@ -68,15 +93,6 @@ async function run() {
   for (const fileName of STATIC_FILES) {
     if (await copyStaticFile(fileName)) copiedFiles.push(fileName);
   }
-
-  // The React app and preserved tools read the same core categories and
-  // examples after deployment. Preserve the legacy blueprint/prism fields.
-  const core = JSON.parse(await readFile(path.join(ROOT, 'packs/meta-model-core.json'), 'utf8'));
-  const legacyPath = path.join(DIST_DIR, 'data/meta-model-violations.json');
-  const legacy = JSON.parse(await readFile(legacyPath, 'utf8'));
-  await writeFile(legacyPath, JSON.stringify({ ...legacy,
-    categories: core.categories, practice_statements: core.practice_statements,
-  }, null, 2) + '\n');
 
   console.log(`Copied legacy static folders to dist: ${copiedDirs.join(', ') || 'none'}`);
   console.log(`Copied legacy static files to dist: ${copiedFiles.join(', ') || 'none'}`);

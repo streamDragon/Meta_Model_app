@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useProgress } from '../../store/useProgress';
 import { XP_REWARDS } from '../../store/progress';
 
@@ -60,8 +60,7 @@ const SCENARIOS: Record<ScenarioId, Scenario> = {
 };
 
 export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onReturn: () => void; onStop: () => void; standalone?: boolean }) {
-  const { addXP, recordSession } = useProgress();
-  const awardedScenarios = useRef<Set<ScenarioId>>(new Set());
+  const { addXP, recordSession, claim } = useProgress();
   const [scenarioId, setScenarioId] = useState<ScenarioId>('attack');
   const [choiceIndex, setChoiceIndex] = useState<number | null>(null);
   const [check, setCheck] = useState<'continue' | 'pause' | 'stop' | null>(null);
@@ -70,8 +69,8 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
 
   function chooseCheck(nextCheck: 'continue' | 'pause' | 'stop') {
     setCheck(nextCheck);
-    if (!awardedScenarios.current.has(scenarioId)) {
-      awardedScenarios.current.add(scenarioId);
+    // Shared key: the same scenario also opens inside the sleight-of-mouth simulator.
+    if (claim(`rupture:${scenarioId}`)) {
       addXP(XP_REWARDS.ruptureScenarioComplete);
       recordSession();
     }

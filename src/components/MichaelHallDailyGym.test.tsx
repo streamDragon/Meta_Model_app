@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render as rtlRender, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { ProgressProvider } from '../store/useProgress';
 import { MichaelHallDailyGym } from './MichaelHallDailyGym';
 import { michaelHallDailyCards } from '../data/michaelHallDailyCards';
 
@@ -9,6 +10,8 @@ const STORAGE_KEY = 'michaelHallDailyGym:v1';
 beforeEach(() => {
   window.localStorage.clear();
 });
+
+const render = (ui: React.ReactElement) => rtlRender(<ProgressProvider>{ui}</ProgressProvider>);
 
 afterEach(cleanup);
 

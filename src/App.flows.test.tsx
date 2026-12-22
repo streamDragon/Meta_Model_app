@@ -4,6 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, beforeAll } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
+import './test/preloadScreens';
 import { content } from './data/content';
 import { CATEGORY_LABELS } from './lib/trainer';
 import { hiddenFamilies } from './lib/violationLayers';
@@ -200,6 +201,25 @@ describe('Layered Trainer flow', () => {
 
     expect(within(section).getByText(/חצי תשובה/)).toBeTruthy();
     expect(storedProgress().xp).toBe(5);
+  });
+});
+
+describe('Rupture workshop reward', () => {
+  it('pays once per scenario even after leaving and reopening the workshop', () => {
+    window.location.hash = 'rupture-workshop';
+    render(<App />);
+    const section = document.getElementById('rupture-workshop')!;
+    const finish = () => {
+      fireEvent.click(section.querySelector('.som-rupture-options button')!);
+      fireEvent.click(within(section).getByRole('button', { name: 'לבדוק אם מתאים להמשיך' }));
+    };
+    finish();
+    expect(storedProgress().xp).toBe(10);
+    const tabs = section.querySelectorAll<HTMLButtonElement>('.som-rupture-case-tabs button');
+    fireEvent.click(tabs[1]);
+    fireEvent.click(tabs[0]);
+    finish();
+    expect(storedProgress().xp).toBe(10);
   });
 });
 

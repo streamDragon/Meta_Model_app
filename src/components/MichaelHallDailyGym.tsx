@@ -3,6 +3,8 @@ import {
   michaelHallDailyCards,
   type MichaelHallDailyCard,
 } from '../data/michaelHallDailyCards';
+import { XP_REWARDS } from '../store/progress';
+import { useProgress } from '../store/useProgress';
 import './michael-hall-daily-gym.css';
 
 const STORAGE_KEY = 'michaelHallDailyGym:v1';
@@ -121,6 +123,7 @@ function nextStreak(prev: MichaelHallDailyGymState): {
 }
 
 export function MichaelHallDailyGym() {
+  const { addXP, recordSession } = useProgress();
   const [gymState, setGymState] = useState<MichaelHallDailyGymState>(loadGymState);
 
   const currentIndex = useMemo(() => {
@@ -175,6 +178,8 @@ export function MichaelHallDailyGym() {
         ...nextStreak(prev),
       };
     });
+    addXP(XP_REWARDS.meaningCardComplete);
+    recordSession();
     setJustCompleted(true);
   };
 

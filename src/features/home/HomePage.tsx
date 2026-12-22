@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { FEATURES, NAV_GROUPS } from '../../registry';
+import { Icon } from '../../components/Icon';
+import { SPACES } from '../../spaces';
 import { BRIDGE_UPDATED_EVENT, dueBridgeReviews, loadBridgeCards } from '../../store/bridgeStore';
 import { CourseDoor } from './CourseDoor';
+import { HeroLever } from './HeroLever';
+import { PathChooser } from './PathChooser';
+import './home.css';
 import { dueReviews, isoDay, loadDailyState } from '../../lib/dailySet';
 import { CONVERSATION_SKILLS } from '../../data/conversationSkills';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
@@ -34,37 +38,23 @@ export function HomePage() {
   const today = isoDay();
   const dailyDone = daily.completedDays.includes(today);
   const dailyDue = dueReviews(daily, today).length;
-  const tools = (group: string) => FEATURES.filter((f) => f.navGroup === group && !['home', 'conversation'].includes(f.id));
-  const toolList = (group: string) => <div className="home-tool-list">{tools(group).map((f) => <button type="button" className="home-tool" key={f.id} onClick={() => go(f.id)}><span className="home-tool-icon" aria-hidden="true">{f.icon}</span><span className="home-tool-text"><strong>{f.navLabel}</strong><small>{f.shortDescription}</small></span></button>)}</div>;
 
-  return <div className="learning-page">
-    <header className="home-hero learning-heading">
-      <span className="learning-eyebrow">תוכנית התרגול שלי</span>
-      <h2>לדעת זה קל. לעשות את זה בזמן אמת — זה אימון.</h2>
-    </header>
-    {isNew && <CourseDoor />}
-    <section className="card learning-featured home-daily">
+  return <div className="learning-page home">
+    <HeroLever />
+    <PathChooser />
+    <section className="home-today" aria-labelledby="today-title">
       <div>
-        <span className="learning-eyebrow">האימון של היום · כשש דקות</span>
-        <h3>{dailyDone ? 'הסט של היום הושלם ✓' : 'זיהוי, שאלה למטרה, וניסוח שאלה משלכם'}</h3>
-        <p>{dailyDue ? `${dailyDue} משפטים מחכים לחזרה היום.` : 'שמונה פריטים קצרים, אחד בכל מסך.'}</p>
+        <h2 id="today-title">{dailyDone ? 'הסט של היום הושלם' : 'שש דקות להיום'}</h2>
+        <p>{dailyDue ? `${dailyDue} משפטים מחכים לחזרה.` : 'שמונה פריטים: לזהות, לשאול, ולנסח שאלה משלכם.'}</p>
       </div>
       <div className="learning-actions">
-        <button className="btn btn-primary" onClick={() => go('daily-set')}>{dailyDone ? 'עוד סט' : 'להתחיל'}</button>
+        <button className="btn btn-primary" onClick={() => go('daily-set')}>{dailyDone ? 'עוד סט' : 'לסט היומי'}</button>
         {!isNew && <button className="btn btn-secondary" onClick={() => go('conversation')}>אימון שיחה: {recommended.title}</button>}
-      </div>
-    </section>
-    <section className="card learning-featured home-bridge">
-      <div>
-        <span className="learning-eyebrow">Double Bind · אימון שיחה</span>
-        <h3>כשגם הבחירה וגם הדרך לצאת ממנה חסומות</h3>
-        <p>{bridgeDue > 0 ? bridgeDue + ' חזרות ממתינות לכרטיסי הגשר שלך.' : 'לזהות מסרים סותרים, לתת מקום לאמת החלקית בכל צד ולפתוח את המסגרת.'}</p>
-      </div>
-      <div className="learning-actions">
-        <button type="button" className="btn btn-primary" onClick={() => go('bridge')}>{bridgeDue > 0 ? 'לחזרה על התרגול' : 'לתרגול מלכוד כפול'}</button>
+        {bridgeDue > 0 && <button type="button" className="btn btn-secondary" onClick={() => go('bridge')}>{bridgeDue} חזרות במלכוד כפול</button>}
       </div>
     </section>
     {pending && pendingScenario && <section className="card learning-transfer"><h3>מהתרגיל לחיים</h3><p>{pendingScenario.transferCue}</p><p className="learning-muted">בשיחה יומיומית שמתאימה לכך, ובהסכמת האדם. אפשר לבחור להקשיב בלבד.</p><div className="learning-actions"><button className="btn btn-primary" onClick={() => markTransfer(pending.id, 'tried')}>ניסיתי בשיחה</button><button className="btn btn-secondary" onClick={() => markTransfer(pending.id, 'not-yet')}>לא התאים הפעם</button></div><p className="learning-muted">זהו דיווח עצמי על ניסיון, ללא ציון וללא שמירת פרטי השיחה.</p></section>}
+    <div className="home-folds">
     <details className="home-fold">
       <summary><strong>מה אנחנו מתרגלים?</strong><span>{practised === 0 ? `${CONVERSATION_SKILLS.length} מיומנויות שיחה` : `${practised} מתוך ${CONVERSATION_SKILLS.length} תורגלו${due ? ` · ${due} לחזרה` : ''}`}</span></summary>
       <div className="learning-skill-list">{CONVERSATION_SKILLS.map((skill) => {
@@ -73,10 +63,13 @@ export function HomePage() {
       })}</div>
       <p className="learning-muted">המעקב מציג ביצוע בתרגילים. חזרות מתוזמנות לפי כלל למידה פשוט; אינן מבחן הסמכה או הוכחה להטמעה.</p>
     </details>
-    <section aria-labelledby="tools-heading" className="home-tools"><h3 id="tools-heading">{NAV_GROUPS[0].label}</h3>{toolList('core')}</section>
-    {NAV_GROUPS.slice(1).map((group) => <details className="home-fold" key={group.id}><summary><strong>{group.label}</strong><span>{tools(group.id).length} כלים</span></summary>{toolList(group.id)}</details>)}
-    {!isNew && <details className="home-fold"><summary><strong>מסלול לפי קורס</strong><span>מטה-מודל · שפת ההשפעה</span></summary><CourseDoor /></details>}
-    <div className="learning-summary"><span>{progress.sessions} אימונים הושלמו</span><span>{progress.xp} נקודות תרגול</span><span>{learning.sessions.filter((s) => s.transfer === 'tried').length} ניסיונות בשיחה (דיווח עצמי)</span></div>
+    <details className="home-fold"><summary><strong>לומדים בקורס?</strong><span>לפתוח לפי הפרק</span></summary><CourseDoor /></details>
+    <details className="home-fold">
+      <summary><strong>כל המרחבים</strong><span>{SPACES.length - 1} מרחבים</span></summary>
+      <div className="home-tool-list">{SPACES.filter((space) => space.id !== 'home').map((space) => <button type="button" className="home-tool" key={space.id} onClick={() => go(space.tabs[0].id)}><Icon name={space.icon} /><span className="home-tool-text"><strong>{space.label}</strong><small>{space.hint}</small></span></button>)}</div>
+    </details>
+    </div>
+    {!isNew && <div className="learning-summary"><span>{progress.sessions} אימונים הושלמו</span><span>{progress.xp} נקודות תרגול</span><span>{learning.sessions.filter((s) => s.transfer === 'tried').length} ניסיונות בשיחה (דיווח עצמי)</span></div>}
     <p className="learning-muted">המעקב נשמר בדפדפן הזה. ניסוח חופשי באימון אינו נשמר.</p>
     {!stored && <p role="alert">הדפדפן לא אפשר לשמור את המעקב. הוא זמין כרגע עד סגירת העמוד.</p>}
   </div>;

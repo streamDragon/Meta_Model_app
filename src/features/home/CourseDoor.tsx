@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './course-door.css';
 
-type CourseDoorView = 'entrance' | 'course-select' | 'shfat-hashpaa';
+type CourseDoorView = 'course-select' | 'shfat-hashpaa';
 
 type ShfatSection = {
   number: string;
@@ -43,53 +43,15 @@ function navigateTo(tab: string) {
   window.location.hash = tab;
 }
 
-function continueAsNewUser() {
-  navigateTo('conversation');
-}
-
 export function CourseDoor() {
-  const [view, setView] = useState<CourseDoorView>('entrance');
+  const [view, setView] = useState<CourseDoorView>('course-select');
 
   return (
-    <section className="course-door" aria-label="בחירת מסלול כניסה">
-      {view === 'entrance' && (
-        <>
-          <div className="course-door-heading">
-            <span>מאיפה מתחילים?</span>
-            <h1>איך תרצה להתחיל?</h1>
-            <p>אימון שיחה קצר או מסלול לפי הקורס שלך.</p>
-          </div>
-
-          <div className="course-door-choice-grid">
-            <button type="button" className="course-door-choice" onClick={continueAsNewUser}>
-              <span className="course-door-choice-kicker">בלי ידע מוקדם</span>
-              <strong>אני חדש</strong>
-              <small>אני רוצה להשתפר בשיחות ולהתחיל ממשהו פשוט וברור.</small>
-              <span className="course-door-action">התחל מהחיים עצמם ←</span>
-            </button>
-
-            <button
-              type="button"
-              className="course-door-choice course-door-choice-course"
-              onClick={() => setView('course-select')}
-            >
-              <span className="course-door-choice-kicker">מסלול מסודר</span>
-              <strong>אני תלמיד בקורס</strong>
-              <small>אני רוצה להגיע לפרק שאני לומד ולפתוח את האימון המתאים.</small>
-              <span className="course-door-action">בחר קורס ←</span>
-            </button>
-          </div>
-        </>
-      )}
-
+    <section className="course-door" aria-label="מסלול לפי קורס">
       {view === 'course-select' && (
         <div className="course-door-panel">
           <div className="course-door-panel-head">
-            <button type="button" className="course-door-back" onClick={() => setView('entrance')}>
-              חזרה
-            </button>
             <div>
-              <span>לתלמידי הקורסים</span>
               <h2>איזה קורס אתם לומדים עכשיו?</h2>
             </div>
           </div>

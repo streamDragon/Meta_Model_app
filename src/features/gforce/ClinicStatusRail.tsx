@@ -9,7 +9,7 @@ type MeterId = 'rapport' | 'load' | 'energy';
 const METERS: { id: MeterId; title: string; symbol: string; color: string }[] = [
   { id: 'rapport', title: 'קשר', symbol: '🤝', color: '#36a66f' },
   { id: 'load', title: 'עומס', symbol: '🧠', color: '#e7a91c' },
-  { id: 'energy', title: 'אנרגיה', symbol: '⚡', color: '#6654df' },
+  { id: 'energy', title: 'אנרגיה', symbol: '⚡', color: '#1a748a' },
 ];
 
 function meterMeaning(id: MeterId, value: number): string {
@@ -64,7 +64,7 @@ export function ClinicStatusRail({
       <span className="clinic-status-rail-heading" aria-hidden="true">מצב</span>
       {METERS.map(({ id, title, symbol, color }) => {
         const value = session[id];
-        const style: CSSProperties = { background: `conic-gradient(${color} ${value * 20}%, #e3e5f0 0)` };
+        const style: CSSProperties = { background: `conic-gradient(${color} ${value * 20}%, #dae8eb 0)` };
         return <button
           key={id}
           type="button"

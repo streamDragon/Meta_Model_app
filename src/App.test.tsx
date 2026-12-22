@@ -2,50 +2,63 @@
 import { describe, expect, it, vi, beforeAll, afterEach } from 'vitest';
 import { render, screen, fireEvent, within, cleanup } from '@testing-library/react';
 import App from './App';
+import './test/preloadScreens';
 import { content } from './data/content';
 import { CATEGORY_LABELS } from './lib/trainer';
 import { hiddenFamilies } from './lib/violationLayers';
-import { FEATURES } from './registry';
+import { SPACES } from './spaces';
+import { PATHS } from './data/paths';
 
 beforeAll(() => {
   window.scrollTo = vi.fn();
 });
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); window.localStorage.clear(); });
 
 describe('App shell', () => {
-  it('renders the brand, all registry nav links and the home screen', () => {
+  it('renders the brand, every space in the navigation and the home screen', () => {
     render(<App />);
     // Brand appears in both the desktop rail and the mobile topbar.
     expect(screen.getAllByText('Meta Model Gym').length).toBeGreaterThanOrEqual(1);
 
     const tabs = screen.getByLabelText('מסכי האפליקציה');
-    for (const f of FEATURES) {
-      expect(within(tabs).getByText(f.navLabel)).toBeTruthy();
+    for (const space of SPACES) {
+      expect(within(tabs).getByText(space.label)).toBeTruthy();
     }
 
-    expect(screen.getByText('לדעת זה קל. לעשות את זה בזמן אמת — זה אימון.')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'שינוי של מילה אחת משנה את כל התמונה' })).toBeTruthy();
   });
 
-  it('shows a two-door entrance and opens course selection', () => {
+  it('offers four reasons to start and opens the first step of the chosen path', () => {
     window.location.hash = 'home';
     render(<App />);
+    for (const path of PATHS) expect(screen.getByRole('button', { name: new RegExp(path.title) })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /כלים למטפל/ }));
+    expect(window.location.hash).toBe('#levers-lab');
+  });
 
-    expect(screen.getByRole('button', { name: /אני חדש/ })).toBeTruthy();
-    const courseDoor = screen.getByRole('button', { name: /אני תלמיד בקורס/ });
-    expect(courseDoor).toBeTruthy();
+  it('carries the chosen path across screens and marks steps as done', async () => {
+    window.location.hash = 'home';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /כלים למטפל/ }));
+    const strip = await screen.findByRole('navigation', { name: 'המסלול: כלים למטפל' });
+    fireEvent.click(within(strip).getByRole('button', { name: /סיימתי, הלאה: פריימינג/ }));
+    expect(window.location.hash).toBe('#framing');
+    expect(JSON.parse(window.localStorage.getItem('learningPath:v1')!).done.therapist).toEqual(['levers-lab']);
+  });
 
-    fireEvent.click(courseDoor);
-
-    expect(screen.getByText('מטה-מודל')).toBeTruthy();
-    expect(screen.getByText('שפת ההשפעה')).toBeTruthy();
+  it('shows sibling screens as tabs of one space', async () => {
+    window.location.hash = 'practice';
+    render(<App />);
+    const tabs = screen.getByRole('navigation', { name: 'בתוך מטה-מודל' });
+    fireEvent.click(within(tabs).getByText('מילון התבניות'));
+    expect(window.location.hash).toBe('#categories');
   });
 
   it('shows the five Shfat HaHashpaa sections in course order', () => {
     window.location.hash = 'home';
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /אני תלמיד בקורס/ }));
     fireEvent.click(screen.getByRole('button', { name: /פתח את מסלול שפת ההשפעה/ }));
 
     const map = screen.getByTestId('shfat-course-map');
@@ -65,7 +78,6 @@ describe('App shell', () => {
   it('opens Sleight of Mouth from the same course entrance and same origin', () => {
     window.location.hash = 'home';
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /אני תלמיד בקורס/ }));
     const originBefore = window.location.origin;
     const card = screen.getByTestId('course-card-sleight');
     fireEvent.click(within(card).getByRole('button', { name: 'פתח אימון זריזות לשון' }));
@@ -76,7 +88,6 @@ describe('App shell', () => {
   it('opens COACH / CRASH as an internal Meta Model route', () => {
     window.location.hash = 'home';
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /אני תלמיד בקורס/ }));
     const card = screen.getByTestId('course-card-coach-crash');
     fireEvent.click(within(card).getByRole('button', { name: 'פתח COACH / CRASH' }));
     expect(window.location.hash).toBe('#coach-crash-gym');
@@ -86,7 +97,6 @@ describe('App shell', () => {
     window.location.hash = 'home';
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /אני תלמיד בקורס/ }));
     const metaCourse = screen.getByTestId('course-card-meta-model');
     fireEvent.click(within(metaCourse).getByRole('button', { name: 'פתח מילון' }));
 
@@ -97,7 +107,7 @@ describe('App shell', () => {
     window.location.hash = '';
     render(<App />);
     const tabs = screen.getByLabelText('מסכי האפליקציה');
-    fireEvent.click(within(tabs).getByText('מעבדת פריזמות'));
+    fireEvent.click(within(tabs).getByText('מפות עומק'));
     expect(window.location.hash).toBe('#prismlab');
   });
 

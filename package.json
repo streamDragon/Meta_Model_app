@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/write-version.mjs",
-    "build": "tsc && vite build && node scripts/prepare-dist.mjs",
+    "build": "tsc && vite build && node scripts/prepare-dist.mjs && node scripts/check-dist.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:all": "vitest run",
     "validate:michael-hall": "node scripts/validate-michael-hall-daily-cards.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/heebo": "^5.3.1",
+    "@fontsource/suez-one": "^5.3.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

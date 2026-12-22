@@ -22,6 +22,8 @@ interface ProgressContextValue {
   progress: UserProgress;
   addXP: (amount: number) => void;
   recordSession: () => void;
+  /** True the first time a key is claimed in this visit. Stops one exercise paying twice from two screens. */
+  claim: (key: string) => boolean;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -83,9 +85,16 @@ export function ProgressProvider({
       });
   }, []);
 
+  const claimed = useRef(new Set<string>());
+  const claim = useCallback((key: string) => {
+    if (claimed.current.has(key)) return false;
+    claimed.current.add(key);
+    return true;
+  }, []);
+
   const value = useMemo(
-    () => ({ progress, addXP, recordSession }),
-    [progress, addXP, recordSession],
+    () => ({ progress, addXP, recordSession, claim }),
+    [progress, addXP, recordSession, claim],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../../App';
+import '../../test/preloadScreens';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
 import { LEARNING_KEY } from '../../lib/conversationLearning';
 import { STARTING_CONNECTION } from '../../lib/conversationMomentum';

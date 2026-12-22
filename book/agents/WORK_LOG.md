@@ -37,3 +37,13 @@
 - Reverified duplicate JSON blob identities and absence of code references to the removed filenames; checked the changed-file allowlist and scanned added lines for common secret/private-link patterns (no matches).
 - Re-ran TypeScript, Vitest (40 files / 235 tests), server tests (8/8), Michael Hall validation, and the production build: all passed. dist is 93.86 MiB; heavy video directory is absent from dist. Vite reported a non-blocking large bundle warning.
 - Restored generated version.json after build. Prepared one commit for both phases on main; remote push and deployment status are verified separately after commit.
+
+## 2026-12-22: Unified app, learning paths and the levers lab
+- Owner lifted the "no new features" limit and asked for a full visual and structural upgrade.
+- Fixed blank page on `/feature/<id>`: Vite `base` is now `/`; `scripts/check-dist.mjs` guards it in every build.
+- Removed 45 legacy JS/CSS/data files that no page loads (including `js/app.js`) and `src/data/framingDemo.ts`. Evidence: static reference scan plus browser network trace of all 12 legacy pages. Recoverable from Git history before this date.
+- `scripts/prepare-dist.mjs` no longer deploys large unreferenced images and audio; the files stay in the repository.
+- Screens load on demand (`src/lib/lazyScreen.ts`). Navigation is grouped in `src/spaces.ts`; four learning paths in `src/data/paths.ts`.
+- New `levers-lab`: authored teaching model, [AI ASSISTED DRAFT] texts and rules, pending the owner's professional review. `sourceValidation: placeholder`.
+- Fixes: streak uses the local day instead of UTC; a rupture scenario pays XP once across both entrances; the Michael Hall card now awards XP.
+- Verification and push status: see the commit and CI run.

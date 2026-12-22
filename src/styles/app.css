@@ -1,6 +1,6 @@
 /* ============================================================
    Meta Model Gym — design system (Phase 2)
-   RTL-first, token-based. Hebrew webfont: Heebo (loaded in index.html).
+   RTL-first, token-based. Hebrew webfont: Heebo (self-hosted, see main.tsx).
    ============================================================ */
 
 * {
@@ -11,7 +11,8 @@
 
 :root {
   /* type */
-  --font-sans: 'Heebo', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Suez One', 'Heebo Variable', serif;
+  --font-sans: 'Heebo Variable', 'Heebo', 'Segoe UI', Tahoma, sans-serif;
   --fs-xs: 0.78rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
@@ -20,20 +21,23 @@
   --fs-2xl: 2rem;
 
   /* palette */
-  --bg: #eef1fa;
+  --bg: #e8f0ee;
+  --see: #1f6fd0;
+  --hear: #8a3b86;
+  --feel: #c9432b;
   --surface: #ffffff;
-  --surface-2: #f6f8ff;
-  --ink: #20263d;
-  --ink-soft: #5b637c;
-  --line: #e2e7f5;
+  --surface-2: #f3f8f6;
+  --ink: #12303a;
+  --ink-soft: #4c666e;
+  --line: #d3e0dd;
 
-  --primary: #5b4df0;
-  --primary-deep: #4435c8;
-  --primary-soft: #edeafe;
-  --accent: #00b3a4;
-  --accent-soft: #dcf6f3;
-  --warm: #f59e2d;
-  --warm-soft: #fdf0dc;
+  --primary: #0b5f73;
+  --primary-deep: #08485a;
+  --primary-soft: #d9ecef;
+  --accent: #f2a900;
+  --accent-soft: #fff0c7;
+  --warm: #f2a900;
+  --warm-soft: #fff0c7;
   --danger: #e5484d;
   --danger-soft: #fdebec;
   --success: #2ea36b;
@@ -47,8 +51,8 @@
   --generalization: #f59e2d;
   --generalization-soft: #fdf0dc;
 
-  --grad-hero: linear-gradient(130deg, #5b4df0 0%, #7a5cf5 45%, #00b3a4 100%);
-  --grad-rail: linear-gradient(180deg, #221c52 0%, #181440 60%, #131036 100%);
+  --grad-hero: linear-gradient(130deg, #08485a, #0b5f73);
+  --grad-rail: #0a303c;
 
   /* shape + depth */
   --r-sm: 8px;
@@ -56,7 +60,7 @@
   --r-lg: 20px;
   --shadow-sm: 0 1px 3px rgba(32, 38, 61, 0.07);
   --shadow-md: 0 6px 20px rgba(32, 38, 61, 0.09);
-  --shadow-lg: 0 16px 44px rgba(43, 35, 120, 0.16);
+  --shadow-lg: 0 16px 44px rgba(10, 48, 60, 0.16);
 
   /* spacing */
   --sp-1: 4px;
@@ -74,10 +78,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--ink);
-  background:
-    radial-gradient(900px 420px at 12% -5%, rgba(91, 77, 240, 0.1), transparent 60%),
-    radial-gradient(700px 380px at 95% 8%, rgba(0, 179, 164, 0.1), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   min-height: 100vh;
   line-height: 1.55;
 }
@@ -109,7 +110,7 @@ body {
 
 .side-rail {
   background: var(--grad-rail);
-  color: #e9e7ff;
+  color: #cfeff7;
   padding: var(--sp-5) var(--sp-4);
   display: flex;
   flex-direction: column;
@@ -145,7 +146,7 @@ body {
 
 .rail-tagline {
   font-size: var(--fs-xs);
-  color: #b9b4e8;
+  color: #7bc4d7;
 }
 
 .rail-nav {
@@ -161,7 +162,7 @@ body {
   width: 100%;
   border: none;
   background: transparent;
-  color: #cfcbf2;
+  color: #9ed8e7;
   font-family: inherit;
   font-size: var(--fs-md);
   padding: 10px 12px;
@@ -228,13 +229,13 @@ body {
 
 .rail-progress-item span {
   font-size: var(--fs-xs);
-  color: #b9b4e8;
+  color: #7bc4d7;
 }
 
 .sound-toggle {
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: transparent;
-  color: #cfcbf2;
+  color: #9ed8e7;
   font-family: inherit;
   font-size: var(--fs-sm);
   border-radius: var(--r-sm);
@@ -311,7 +312,7 @@ body {
 .app-toast .close-hint {
   background: transparent;
   border: none;
-  color: #cfcbf2;
+  color: #9ed8e7;
   cursor: pointer;
   font-size: var(--fs-md);
   line-height: 1;
@@ -405,7 +406,7 @@ body {
 .btn-primary {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(91, 77, 240, 0.35);
+  box-shadow: 0 4px 14px rgba(11, 95, 115, 0.35);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -547,7 +548,7 @@ input[type='range'] {
 
 .home-hero p {
   max-width: 640px;
-  color: #efedff;
+  color: #dbf3f9;
 }
 
 .hero-actions {
@@ -1634,7 +1635,7 @@ input[type='range'] {
 
 .anchor-box {
   background: var(--primary-soft);
-  border: 1px solid #d8d2fb;
+  border: 1px solid #a3e1f0;
   border-radius: var(--r-md);
   padding: var(--sp-3) var(--sp-4);
   margin: var(--sp-3) 0 var(--sp-4);
@@ -1787,7 +1788,7 @@ input[type='range'] {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  background: linear-gradient(130deg, #8338ec, #5b4df0);
+  background: linear-gradient(130deg, #167188, #167188);
   color: #fff;
   border-radius: var(--r-md);
   padding: var(--sp-4) var(--sp-5);
@@ -2158,7 +2159,7 @@ input[type='range'] {
 
   .mobile-topbar small {
     display: block;
-    color: #b9b4e8;
+    color: #7bc4d7;
     font-size: var(--fs-xs);
   }
 

@@ -1,33 +1,29 @@
-import type { ComponentType } from 'react';
-import { ConversationGymPage } from './features/trainer/ConversationGymPage';
-import { SleightOfMouthPage } from './features/sleight/SleightOfMouthPage';
-import { RuptureWorkshopPage } from './features/sleight/RuptureWorkshopPage';
-import { CoachCrashGym } from './features/coachcrash/CoachCrashGym';
-import { BodyCueLab } from './features/coachcrash/BodyCueLab';
-import { HiddenBeliefXrayPage } from './features/hiddenbelief/HiddenBeliefXrayPage';
-import { BridgePage } from './features/bridge/BridgePage';
-import { FramingToolPage } from './features/framing/FramingToolPage';
-import { DailySetPage } from './features/daily/DailySetPage';
-import { HomePage } from './features/home/HomePage';
-import { CategoriesPage } from './features/categories/CategoriesPage';
-import { TrainerPage } from './features/trainer/TrainerPage';
-import { GuidedMetaGym } from './features/trainer/GuidedMetaGym';
-import { BlueprintPage } from './features/blueprint/BlueprintPage';
-import { GForceActionMapPage } from './features/gforce/GForceActionMapPage';
-import { GForceClinicPage } from './features/gforce/GForceClinicPage';
-import { PrismLabPage } from './features/prismlab/PrismLabPage';
-import { ValuesLabPage } from './features/valueslab/ValuesLabPage';
-import { BeliefsRealityLab } from './features/cbt/BeliefsRealityLab';
-import { AboutPage } from './features/about/AboutPage';
-import { MichaelHallDailyGym } from './components/MichaelHallDailyGym';
-import { LegacyToolsPage } from './features/legacy/LegacyToolsPage';
+import { lazyScreen, type Screen } from './lib/lazyScreen';
 
-export const NAV_GROUPS = [
-  { id: 'core', label: 'ללמוד ולתרגל' },
-  { id: 'labs', label: 'מעבדות להעמקה' },
-  { id: 'resources', label: 'מקורות וכלים נוספים' },
-] as const;
-export type NavGroup = typeof NAV_GROUPS[number]['id'];
+const ConversationGymPage = lazyScreen(() => import('./features/trainer/ConversationGymPage').then((m) => m.ConversationGymPage));
+const SleightOfMouthPage = lazyScreen(() => import('./features/sleight/SleightOfMouthPage').then((m) => m.SleightOfMouthPage));
+const RuptureWorkshopPage = lazyScreen(() => import('./features/sleight/RuptureWorkshopPage').then((m) => m.RuptureWorkshopPage));
+const CoachCrashGym = lazyScreen(() => import('./features/coachcrash/CoachCrashGym').then((m) => m.CoachCrashGym));
+const BodyCueLab = lazyScreen(() => import('./features/coachcrash/BodyCueLab').then((m) => m.BodyCueLab));
+const HiddenBeliefXrayPage = lazyScreen(() => import('./features/hiddenbelief/HiddenBeliefXrayPage').then((m) => m.HiddenBeliefXrayPage));
+const BridgePage = lazyScreen(() => import('./features/bridge/BridgePage').then((m) => m.BridgePage));
+const FramingToolPage = lazyScreen(() => import('./features/framing/FramingToolPage').then((m) => m.FramingToolPage));
+const DailySetPage = lazyScreen(() => import('./features/daily/DailySetPage').then((m) => m.DailySetPage));
+const HomePage = lazyScreen(() => import('./features/home/HomePage').then((m) => m.HomePage));
+const CategoriesPage = lazyScreen(() => import('./features/categories/CategoriesPage').then((m) => m.CategoriesPage));
+const TrainerPage = lazyScreen(() => import('./features/trainer/TrainerPage').then((m) => m.TrainerPage));
+const GuidedMetaGym = lazyScreen(() => import('./features/trainer/GuidedMetaGym').then((m) => m.GuidedMetaGym));
+const BlueprintPage = lazyScreen(() => import('./features/blueprint/BlueprintPage').then((m) => m.BlueprintPage));
+const GForceActionMapPage = lazyScreen(() => import('./features/gforce/GForceActionMapPage').then((m) => m.GForceActionMapPage));
+const GForceClinicPage = lazyScreen(() => import('./features/gforce/GForceClinicPage').then((m) => m.GForceClinicPage));
+const PrismLabPage = lazyScreen(() => import('./features/prismlab/PrismLabPage').then((m) => m.PrismLabPage));
+const ValuesLabPage = lazyScreen(() => import('./features/valueslab/ValuesLabPage').then((m) => m.ValuesLabPage));
+const BeliefsRealityLab = lazyScreen(() => import('./features/cbt/BeliefsRealityLab').then((m) => m.BeliefsRealityLab));
+const AboutPage = lazyScreen(() => import('./features/about/AboutPage').then((m) => m.AboutPage));
+const MichaelHallDailyGym = lazyScreen(() => import('./components/MichaelHallDailyGym').then((m) => m.MichaelHallDailyGym));
+const LegacyToolsPage = lazyScreen(() => import('./features/legacy/LegacyToolsPage').then((m) => m.LegacyToolsPage));
+const LeversLab = lazyScreen(() => import('./features/levers/LeversLab').then((m) => m.LeversLab));
+
 export type Support = 'full' | 'partial' | 'none';
 export type FeatureStatus = 'production' | 'beta' | 'prototype' | 'broken';
 export type TheoryFamily =
@@ -46,7 +42,6 @@ export type TheoryFamily =
 
 export interface FeatureDef {
   id: string;
-  navGroup: NavGroup;
   title: string;
   shortDescription: string;
   theoryFamily: TheoryFamily;
@@ -56,12 +51,11 @@ export interface FeatureDef {
   mobileSupport: Support;
   dataSource: string;
   route: string; // hash route, e.g. '#practice'
-  component: ComponentType;
+  component: Screen;
   status: FeatureStatus;
   sourceValidation: 'verified' | 'placeholder';
   navLabel: string;
   icon: string;
-  inBottomNav: boolean;
   /** Copy for the graceful mobile fallback screen (used when mobileSupport === 'none'). */
   mobileFallback?: {
     why: string;
@@ -69,12 +63,10 @@ export interface FeatureDef {
   };
 }
 
-// Single source of truth for navigation, dashboard cards and (later)
-// mobile fallback screens. Audit §8.3.
+// Every screen in the app. How screens are grouped in the navigation lives in spaces.ts.
 export const FEATURES: FeatureDef[] = [
   {
     id: 'home',
-    navGroup: 'core',
     title: 'בית',
     shortDescription: 'תוכנית תרגול, מעקב לפי מיומנות ויישום בשיחה',
     theoryFamily: 'dashboard',
@@ -89,58 +81,74 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'בית',
     icon: '🏠',
-    inBottomNav: true,
   },
   {
-    id: 'daily-set', navGroup: 'core', title: 'האימון של היום',
+    id: 'levers-lab',
+    title: 'מעבדת המנופים',
+    shortDescription: 'מזיזים מילה, טון או תמונה פנימית ורואים איך משתנה העולם שהאדם רואה, שומע ומרגיש',
+    theoryFamily: 'sensory',
+    skillTrained: 'לראות קשר בין פעולה קטנה בשיחה לבין תמונת העולם שנבנית סביבה',
+    difficulty: 1,
+    desktopSupport: 'full',
+    mobileSupport: 'full',
+    dataSource: 'src/features/levers/leverCases.ts + leverEngine.ts',
+    route: '#levers-lab',
+    component: LeversLab,
+    status: 'beta',
+    sourceValidation: 'placeholder',
+    navLabel: 'מעבדת המנופים',
+    icon: '🎚️',
+  },
+  {
+    id: 'daily-set', title: 'האימון של היום',
     shortDescription: 'סט קצר של 8 פריטים: זיהוי, שאלה למטרה, ניסוח משלכם וחזרה על טעות',
     theoryFamily: 'meta-model', skillTrained: 'זיהוי, בחירת שאלה וניסוח שאלה משלכם',
     difficulty: 1, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'packs/meta-model-core.json#practice_statements', route: '#daily-set',
     component: DailySetPage, status: 'beta', sourceValidation: 'verified',
-    navLabel: 'האימון של היום', icon: '🏋️', inBottomNav: false,
+    navLabel: 'האימון של היום', icon: '🏋️',
   },
   {
-    id: 'conversation', navGroup: 'core', title: 'אימון שיחה',
+    id: 'conversation', title: 'אימון שיחה',
     shortDescription: 'הקשבה, בירור, הסכמה, תזמון וצעד בתוך סיטואציה יומיומית',
     theoryFamily: 'meta-model', skillTrained: 'בחירת תגובה לפי המטרה וההקשר',
     difficulty: 2, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/data/conversationScenarios.ts', route: '#conversation',
     component: ConversationGymPage, status: 'beta', sourceValidation: 'placeholder',
-    navLabel: 'אימון שיחה', icon: '💬', inBottomNav: true,
+    navLabel: 'אימון שיחה', icon: '💬',
   },
   {
-    id: 'bridge', navGroup: 'core', title: 'התמודדות עם Double Bind · יציאה ממלכוד כפול',
+    id: 'bridge', title: 'התמודדות עם Double Bind · יציאה ממלכוד כפול',
     shortDescription: 'מסרים סותרים, מחסום ליציאה מהשדה, אמת חלקית ומטא־תקשורת',
     theoryFamily: 'values-criteria', skillTrained: 'לזהות Double Bind ולפתוח את המסגרת לפני חיבור אפשרי',
     difficulty: 1, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/features/bridge/bridgeEngine.ts + src/store/bridgeStore.ts',
     route: '#bridge', component: BridgePage,
     status: 'beta', sourceValidation: 'placeholder',
-    navLabel: 'מלכוד כפול', icon: '🧩', inBottomNav: false,
+    navLabel: 'מלכוד כפול', icon: '🧩',
   },
   {
-    id: 'sleight-workshop', navGroup: 'core', title: 'זריזות לשון וסדנת פיצוצים',
+    id: 'sleight-workshop', title: 'זריזות לשון וסדנת פיצוצים',
     shortDescription: 'סימולטור שיחה: מקרה, שאלות מטה־מודל, 14 תבניות דילטס, שבעה כיווני Mind-Lines ותיקון התנגדויות',
     theoryFamily: 'reframing', skillTrained: 'בירור אמונה, אתגור, כיול ותיקון קרע בקשר',
     difficulty: 3, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/data/sleightConversation.ts + src/features/sleight/simulation.ts',
     route: '#sleight-workshop', component: SleightOfMouthPage,
     status: 'production', sourceValidation: 'verified',
-    navLabel: 'זריזות לשון', icon: '🌀', inBottomNav: false,
+    navLabel: 'זריזות לשון', icon: '🌀',
   },
   {
-    id: 'rupture-workshop', navGroup: 'core', title: 'סדנת פיצוצים והתנגדויות',
+    id: 'rupture-workshop', title: 'סדנת פיצוצים והתנגדויות',
     shortDescription: 'אימון בתיקון עימות, נסיגה, הצפה, תקיעות והצטרפות מוגזמת',
     theoryFamily: 'reframing', skillTrained: 'תיקון קשר, לקיחת אחריות, התאמת הקצב והשיחה',
     difficulty: 3, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/features/sleight/RuptureWorkshop.tsx',
     route: '#rupture-workshop', component: RuptureWorkshopPage,
     status: 'production', sourceValidation: 'verified',
-    navLabel: 'סדנת פיצוצים', icon: '🧯', inBottomNav: false,
+    navLabel: 'סדנת פיצוצים', icon: '🧯',
   },
   {
-    id: 'coach-crash-gym', navGroup: 'core', title: 'COACH / CRASH · תנועות מעבר וקשב',
+    id: 'coach-crash-gym', title: 'COACH / CRASH · תנועות מעבר וקשב',
     shortDescription: 'חמש תנועות מעבר כפי שהודגמו בשיעור, ברצף רגיל ובריכוז עדין; עם הרחבות תרגול באפליקציה',
     theoryFamily: 'coach-crash',
     skillTrained: 'הכרת תנועות המעבר, קשב, החזקה ותרגול רציף; יישום בחיים כהרחבה נפרדת',
@@ -148,10 +156,10 @@ export const FEATURES: FeatureDef[] = [
     dataSource: 'src/features/coachcrash/CoachCrashGym.tsx',
     route: '#coach-crash-gym', component: CoachCrashGym,
     status: 'beta', sourceValidation: 'placeholder',
-    navLabel: 'COACH / CRASH', icon: '🧍', inBottomNav: false,
+    navLabel: 'COACH / CRASH', icon: '🧍',
   },
   {
-    id: 'body-cue-lab', navGroup: 'core', title: 'מעבדת התבוננות בגוף',
+    id: 'body-cue-lab', title: 'מעבדת התבוננות בגוף',
     shortDescription: '20 מצבי תרגול להתבוננות בסימני גוף, הפרדה בין תצפית לפרשנות ותשומת לב למשאבים',
     theoryFamily: 'coach-crash',
     skillTrained: 'זיהוי תצפיות גופניות והימנעות מהסקת מסקנות אוטומטיות על רגשות וכוונות',
@@ -159,30 +167,29 @@ export const FEATURES: FeatureDef[] = [
     dataSource: 'src/features/coachcrash/bodyCueCases.ts',
     route: '#body-cue-lab', component: BodyCueLab,
     status: 'beta', sourceValidation: 'placeholder',
-    navLabel: 'התבוננות בגוף', icon: '🧍', inBottomNav: false,
+    navLabel: 'התבוננות בגוף', icon: '🧍',
   },
   {
-    id: 'hidden-belief-xray', navGroup: 'labs', title: 'רנטגן אמונות נסתרות',
+    id: 'hidden-belief-xray', title: 'רנטגן אמונות נסתרות',
     shortDescription: 'השערות על קשרי משמעות בין משפטים, עם ראיות ושאלות לבדיקה',
     theoryFamily: 'meta-model', skillTrained: 'זיהוי פערים בין משפטים והצעת שאלת בירור ללא אבחון',
     difficulty: 3, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/features/hiddenbelief/hiddenBeliefEngine.ts',
     route: '#hidden-belief-xray', component: HiddenBeliefXrayPage,
     status: 'beta', sourceValidation: 'placeholder',
-    navLabel: 'אמונות נסתרות', icon: '🔬', inBottomNav: false,
+    navLabel: 'אמונות נסתרות', icon: '🔬',
   },
   {
-    id: 'framing', navGroup: 'core', title: 'פריימינג טול',
+    id: 'framing', title: 'פריימינג טול',
     shortDescription: 'לחשוף את מפת האדם בלי לאתגר את דבריו',
     theoryFamily: 'meta-model', skillTrained: 'בניית תמונת ההקשר, כוונה, תוצאה וודאות',
     difficulty: 2, desktopSupport: 'full', mobileSupport: 'full',
-    dataSource: 'src/data/framingDemo.ts', route: '#framing',
+    dataSource: 'src/data/framingCrossGame.ts', route: '#framing',
     component: FramingToolPage, status: 'beta', sourceValidation: 'verified',
-    navLabel: 'פריימינג טול', icon: '🗺️', inBottomNav: false,
+    navLabel: 'פריימינג טול', icon: '🗺️',
   },
   {
     id: 'categories',
-    navGroup: 'core',
     title: 'קטגוריות',
     shortDescription: 'שלוש משפחות ההפרה: מחיקה, עיוות והכללה — עם דוגמאות ושאלות',
     theoryFamily: 'meta-model',
@@ -197,11 +204,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'קטגוריות',
     icon: '📚',
-    inBottomNav: false,
   },
   {
     id: 'practice',
-    navGroup: 'core',
     title: 'תרגול',
     shortDescription: 'זיהוי מהיר של סוג ההפרה עם משוב מיידי ו-XP',
     theoryFamily: 'meta-model',
@@ -216,20 +221,18 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'תרגול זיהוי',
     icon: '🎯',
-    inBottomNav: true,
   },
   {
-    id: 'guided-meta-gym', navGroup: 'core', title: 'מעבדת מטה מודל מונחית',
+    id: 'guided-meta-gym', title: 'מעבדת מטה מודל מונחית',
     shortDescription: 'משחק NLP מטרתי: בירור, שיקוף ואתגור עם מדריכה',
     theoryFamily: 'meta-model', skillTrained: 'בחירת שאלה לפי מטרת השיחה',
     difficulty: 2, desktopSupport: 'full', mobileSupport: 'full',
     dataSource: 'src/features/trainer/GuidedMetaGym.tsx', route: '#guided-meta-gym',
     component: GuidedMetaGym, status: 'beta', sourceValidation: 'verified',
-    navLabel: 'מטה מודל מונחה', icon: '🎮', inBottomNav: true,
+    navLabel: 'מטה מודל מונחה', icon: '🎮',
   },
   {
     id: 'michael-hall-daily-gym',
-    navGroup: 'labs',
     title: 'חדר אימון יומי - מייקל הול',
     shortDescription:
       'כרטיס יומי קצר של Neuro-Semantics: תמצית, שאלה, תרגילים, יישום והערות אישיות',
@@ -245,11 +248,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'placeholder',
     navLabel: 'אימון משמעות יומי',
     icon: 'NS',
-    inBottomNav: false,
   },
   {
     id: 'blueprint',
-    navGroup: 'core',
     title: 'בונה צעדים',
     shortDescription: 'הפיכת כוונה עמומה לתוכנית ביצוע עם צעד ראשון ו-Plan B',
     theoryFamily: 'meta-model',
@@ -264,11 +265,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'בונה צעדים',
     icon: '🏗️',
-    inBottomNav: false,
   },
   {
     id: 'gforce-clinic',
-    navGroup: 'core',
     title: 'קליניקת G-Force · לגלות את המפה',
     shortDescription: 'משחק מטפל מול מטופל בדיוני: שאלות מסתעפות, מידע חושי ומפת תמונות שנחשפת מתוך השיחה',
     theoryFamily: 'gforce',
@@ -283,11 +282,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'קליניקת G-Force',
     icon: '🧩',
-    inBottomNav: false,
   },
   {
     id: 'gforce-manual-map',
-    navGroup: 'labs',
     title: 'מפת פעולות אישית · כלי ישן',
     shortDescription: 'עורך מפה ידני שנשאר זמין למי שכבר שמר מפה במכשיר',
     theoryFamily: 'gforce',
@@ -302,11 +299,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'מפת פעולות ידנית',
     icon: '🗺️',
-    inBottomNav: false,
   },
   {
     id: 'prismlab',
-    navGroup: 'labs',
     title: 'מעבדת פריזמות',
     shortDescription: 'משפט אחד, עדשה אחת ושאלת בירור לפי שכבה רלוונטית',
     theoryFamily: 'prisms',
@@ -323,11 +318,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'placeholder',
     navLabel: 'מעבדת פריזמות',
     icon: '🔍',
-    inBottomNav: false,
   },
   {
     id: 'valueslab',
-    navGroup: 'labs',
     title: 'מעבדת ערכים ואילוצים',
     shortDescription: '"אני רוצה ___ אבל ___" — מיפוי אילוצים סמויים, התנגשויות ובחירת צעד כשיש תנאים מתנגשים',
     theoryFamily: 'values-criteria',
@@ -342,7 +335,6 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'מעבדת ערכים',
     icon: '💎',
-    inBottomNav: false,
     mobileFallback: {
       why: 'מפת שתי הקומות המלאה צריכה מסך רחב; בנייד עובדים במצב אשף — כרטיס אחד בכל פעם.',
       stillCanDo: 'לדרג כרטיסי תרחיש באשף, לבדוק את המפה ולבחור צעד להמשך.',
@@ -350,7 +342,6 @@ export const FEATURES: FeatureDef[] = [
   },
   {
     id: 'beliefs-reality-lab',
-    navGroup: 'labs',
     title: 'מעבדת אמונות ומציאות',
     shortDescription:
       'קח משפט שתפס אותך, פתח אותו למפה, ובנה ניסוי קטן במקום להילחם במחשבה.',
@@ -366,7 +357,6 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'placeholder',
     navLabel: 'אמונות ומציאות',
     icon: 'CBT',
-    inBottomNav: false,
     mobileFallback: {
       why:
         'המעבדה המלאה זמינה במחשב כי היא צריכה מרחב עבודה רחב: מפה, שאלות, ניסוי והיסטוריה באותו מסך. בנייד אפשר להמשיך עם שאלות קצרות, תרגול יומי ושמירת תובנות.',
@@ -376,7 +366,6 @@ export const FEATURES: FeatureDef[] = [
   },
   {
     id: 'about',
-    navGroup: 'resources',
     title: 'על הפרויקט',
     shortDescription: 'מה לומדים כאן, איך עובדים ומה הגבולות של הכלי',
     theoryFamily: 'dashboard',
@@ -391,11 +380,9 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'על הפרויקט',
     icon: 'ℹ️',
-    inBottomNav: false,
   },
   {
     id: 'legacy-tools',
-    navGroup: 'resources',
     title: 'כלים שמורים',
     shortDescription: 'כלים נוספים וארכיון תרגילים',
     theoryFamily: 'dashboard',
@@ -410,7 +397,6 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'כלים שמורים',
     icon: '🧰',
-    inBottomNav: false,
   },
 ];
 

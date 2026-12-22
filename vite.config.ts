@@ -2,9 +2,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// base: './' keeps the build deployable on GitHub Pages (relative asset paths).
+// Root-absolute asset paths: /feature/<id> links are rewritten to index.html, and
+// relative paths would look for the bundle under /feature/assets/ (blank page).
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   test: {
     environment: 'node',

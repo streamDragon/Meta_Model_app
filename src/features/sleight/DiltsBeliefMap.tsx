@@ -42,7 +42,7 @@ export function certaintyColor(value: number): { fill: string; stroke: string; t
   return {
     fill: `hsl(256 75% ${Math.round((97 - n * 5.3) * 10) / 10}%)`,
     stroke: `hsl(254 46% ${Math.round((76 - n * 3.7) * 10) / 10}%)`,
-    text: n >= 7 ? '#ffffff' : '#272642',
+    text: n >= 7 ? '#ffffff' : '#1b2b30',
   };
 }
 
@@ -89,8 +89,8 @@ export function BeliefDiagram({
             className="som-diagram-belief"
             style={{
               background: belief ? beliefColor.fill : '#fff',
-              borderColor: belief ? beliefColor.stroke : '#313245',
-              color: belief ? beliefColor.text : '#272642',
+              borderColor: belief ? beliefColor.stroke : '#283639',
+              color: belief ? beliefColor.text : '#1b2b30',
             }}
           >
             <small>האמונה המרכזית</small>
@@ -100,8 +100,8 @@ export function BeliefDiagram({
         </div>
 
         <svg className="som-diagram-connectors" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M300 1 V16 M100 30 V21 H500 V30 M300 16 V30" fill="none" stroke="#27283e" strokeWidth="2.3" />
-          <path d="m94 25 6 6 6-6 M294 25 6 6 6-6 M494 25 6 6 6-6" fill="none" stroke="#27283e" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M300 1 V16 M100 30 V21 H500 V30 M300 16 V30" fill="none" stroke="#1e2c30" strokeWidth="2.3" />
+          <path d="m94 25 6 6 6-6 M294 25 6 6 6-6 M494 25 6 6 6-6" fill="none" stroke="#1e2c30" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
 
         {rows.map((row, rowIndex) => (
@@ -129,8 +129,8 @@ export function BeliefDiagram({
                     ].filter(Boolean).join(' ')}
                     style={{
                       background: valueColor?.fill || '#fffefc',
-                      borderColor: valueColor?.stroke || '#363a4d',
-                      color: valueColor?.text || '#28283a',
+                      borderColor: valueColor?.stroke || '#2e3d41',
+                      color: valueColor?.text || '#202c2e',
                     }}
                     data-testid={'map-node-' + move.id}
                     data-certainty={isMeasured ? String(certainty) : 'unmeasured'}

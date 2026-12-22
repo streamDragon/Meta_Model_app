@@ -1,5 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import { FEATURES, NAV_GROUPS } from './registry';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { FEATURES, getFeature } from './registry';
+import { SPACE_GROUPS, SPACES, spaceOf, type Space } from './spaces';
+import { Icon } from './components/Icon';
+import { PathStrip, SpaceTabs } from './components/PathStrip';
+import { ScreenBoundary } from './components/ScreenBoundary';
+import { LearningPathProvider } from './store/learningPath';
 import { resolveRoute } from './lib/navigation';
 import { ConversationLearningProvider } from './store/conversationLearning';
 import { MobileFallback } from './components/MobileFallback';
@@ -115,7 +120,12 @@ function RailProgress() {
 function AppShell() {
   const { activeTab, navigate } = useHashRoute();
   const [moreOpen, setMoreOpen] = useState(false);
-  const activeInBottomNav = FEATURES.some((f) => f.inBottomNav && f.id === activeTab);
+  const activeSpace = spaceOf(activeTab);
+  // Returning to a space reopens the tab the person used last.
+  const [lastTab, setLastTab] = useState<Record<string, string>>({});
+  useEffect(() => setLastTab((old) => ({ ...old, [spaceOf(activeTab).id]: activeTab })), [activeTab]);
+  const openSpace = (space: Space) => { setMoreOpen(false); navigate(lastTab[space.id] ?? space.tabs[0].id); };
+  const warmUp = (space: Space) => { getFeature(space.tabs[0].id)?.component.preload().catch(() => undefined); };
 
   useEffect(() => {
     if (!moreOpen) return;
@@ -137,61 +147,49 @@ function AppShell() {
     <div className="app-layout">
       <aside className="side-rail">
         <div className="rail-brand">
-          <span className="rail-logo" aria-hidden="true">
-            🧠
-          </span>
+          <span className="rail-logo"><Icon name="levers" size={28} /></span>
           <div>
             <div className="rail-title">Meta Model Gym</div>
-            <div className="rail-tagline">מעבדת שפה לאימון קוגניטיבי</div>
+            <div className="rail-tagline">מילים, תמונות עולם ושיחה</div>
           </div>
         </div>
 
         <nav className="rail-nav" aria-label="מסכי האפליקציה">
-          {NAV_GROUPS.map((group) => {
-            const links = FEATURES.filter((f) => f.navGroup === group.id).map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              className={`rail-link ${activeTab === f.id ? 'active' : ''}`}
-              data-tab={f.id}
-              aria-current={activeTab === f.id ? 'page' : undefined}
-              onClick={() => navigate(f.id)}
-            >
-              <span className="rail-icon" aria-hidden="true">
-                {f.icon}
-              </span>
-              <span className="rail-label">{f.navLabel}</span>
-              {f.status !== 'production' && (
-                <span className="status-chip">{f.status}</span>
-              )}
-            </button>
-            ));
-            return group.id === 'core' ? (
-              <div key={group.id}><span className="rail-group-label">{group.label}</span>{links}</div>
-            ) : (
-              <details className="rail-more" key={group.id} open={FEATURES.some((f) => f.navGroup === group.id && f.id === activeTab)}>
-                <summary>{group.label}</summary>{links}
-              </details>
-            );
-          })}
+          {SPACE_GROUPS.map((group) => (
+            <div key={group.id} className="rail-group">
+              <span className="rail-group-label">{group.label}</span>
+              {SPACES.filter((space) => space.group === group.id).map((space) => (
+                <button
+                  key={space.id}
+                  type="button"
+                  className={`rail-link ${activeSpace.id === space.id ? 'active' : ''}`}
+                  aria-current={activeSpace.id === space.id ? 'page' : undefined}
+                  onClick={() => openSpace(space)}
+                  onPointerEnter={() => warmUp(space)}
+                  onFocus={() => warmUp(space)}
+                >
+                  <Icon name={space.icon} />
+                  <span className="rail-label">{space.label}</span>
+                </button>
+              ))}
+            </div>
+          ))}
         </nav>
 
         <RailProgress />
 
         <button type="button" className="sound-toggle" onClick={sound.toggle}>
-          <span aria-hidden="true">{sound.enabled ? '🔊' : '🔇'}</span>
+          <Icon name={sound.enabled ? 'sound' : 'mute'} size={18} />
           <span>{sound.enabled ? 'צלילים פעילים' : 'צלילים כבויים'}</span>
         </button>
       </aside>
 
       <div className="workspace-wrap">
         <header className="mobile-topbar">
-          <span className="topbar-logo" aria-hidden="true">
-            🧠
-          </span>
+          <span className="topbar-logo"><Icon name="levers" size={24} /></span>
           <div>
             <strong>Meta Model Gym</strong>
-            <small>מעבדת שפה לאימון קוגניטיבי</small>
+            <small>{activeSpace.label}</small>
           </div>
         </header>
 
@@ -205,6 +203,8 @@ function AppShell() {
         )}
 
         <main className="workspace">
+          <SpaceTabs label={activeSpace.label} tabs={activeSpace.tabs} activeId={activeTab} />
+          <PathStrip featureId={activeTab} />
           {/* All features stay mounted (like the legacy tab system) so
               in-progress trainer/blueprint/prism state survives tab switches. */}
           {FEATURES.map((f) => {
@@ -220,7 +220,11 @@ function AppShell() {
                 className={`tab-content ${activeTab === f.id ? 'active' : ''}`}
                 hidden={activeTab !== f.id}
               >
-                {showFallback ? <MobileFallback feature={f} /> : <Feature />}
+                {showFallback ? <MobileFallback feature={f} /> : (
+                  <ScreenBoundary>
+                    <Suspense fallback={<p className="screen-loading" role="status">פותחים את {f.title}…</p>}><Feature /></Suspense>
+                  </ScreenBoundary>
+                )}
               </section>
             );
           })}
@@ -229,27 +233,26 @@ function AppShell() {
         <WhyItMatters featureId={activeTab} />
 
         <nav className="bottom-nav" aria-label="ניווט מהיר במובייל">
-          {FEATURES.filter((f) => f.inBottomNav).map((f) => (
+          {SPACES.filter((space) => space.inBottomNav).map((space) => (
             <button
-              key={f.id}
+              key={space.id}
               type="button"
-              className={`bottom-nav-btn ${activeTab === f.id && !moreOpen ? 'active' : ''}`}
-              data-tab={f.id}
-              aria-current={activeTab === f.id ? 'page' : undefined}
-              onClick={() => { setMoreOpen(false); navigate(f.id); }}
+              className={`bottom-nav-btn ${activeSpace.id === space.id && !moreOpen ? 'active' : ''}`}
+              aria-current={activeSpace.id === space.id ? 'page' : undefined}
+              onClick={() => openSpace(space)}
             >
-              <span aria-hidden="true">{f.icon}</span>
-              <strong>{f.navLabel}</strong>
+              <Icon name={space.icon} />
+              <strong>{space.label}</strong>
             </button>
           ))}
           <button
             type="button"
-            className={`bottom-nav-btn ${moreOpen || !activeInBottomNav ? 'active' : ''}`}
+            className={`bottom-nav-btn ${moreOpen || !activeSpace.inBottomNav ? 'active' : ''}`}
             aria-expanded={moreOpen}
             aria-controls="more-sheet"
             onClick={() => setMoreOpen((open) => !open)}
           >
-            <span aria-hidden="true">☰</span>
+            <Icon name="menu" />
             <strong>עוד</strong>
           </button>
         </nav>
@@ -270,23 +273,23 @@ function AppShell() {
                   ✕
                 </button>
               </div>
-              {NAV_GROUPS.map((group) => {
-                const items = FEATURES.filter((f) => f.navGroup === group.id && !f.inBottomNav);
+              {SPACE_GROUPS.map((group) => {
+                const items = SPACES.filter((space) => space.group === group.id && !space.inBottomNav);
                 if (items.length === 0) return null;
                 return (
                   <section key={group.id} className="more-sheet-group">
                     <h2>{group.label}</h2>
-                    {items.map((f) => (
+                    {items.map((space) => (
                       <button
-                        key={f.id}
+                        key={space.id}
                         type="button"
-                        className={`more-sheet-item ${activeTab === f.id ? 'active' : ''}`}
-                        onClick={() => { setMoreOpen(false); navigate(f.id); }}
+                        className={`more-sheet-item ${activeSpace.id === space.id ? 'active' : ''}`}
+                        onClick={() => openSpace(space)}
                       >
-                        <span className="more-sheet-icon" aria-hidden="true">{f.icon}</span>
+                        <span className="more-sheet-icon"><Icon name={space.icon} /></span>
                         <span className="more-sheet-text">
-                          <strong>{f.navLabel}</strong>
-                          <small>{f.shortDescription}</small>
+                          <strong>{space.label}</strong>
+                          <small>{space.hint}</small>
                         </span>
                       </button>
                     ))}
@@ -314,7 +317,9 @@ function AppWithProviders() {
     <ProgressProvider onBadges={onBadges}>
       <ConversationLearningProvider>
         <PracticeLaunchProvider>
-          <AppShell />
+          <LearningPathProvider>
+            <AppShell />
+          </LearningPathProvider>
         </PracticeLaunchProvider>
       </ConversationLearningProvider>
     </ProgressProvider>

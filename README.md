@@ -19,15 +19,21 @@
 
 ## ✨ מה יש באפליקציה
 
-| פיצ'ר | מה מתרגלים | סטטוס |
-| --- | --- | --- |
-| **קטגוריות** | שלוש משפחות ההפרה (מחיקה, עיוות, הכללה) עם 11 תתי-דפוסים | production |
-| **תרגול (Trainer)** | זיהוי מהיר של סוג ההפרה — MCQ עם משוב, רמזים ו-XP | production |
-| **Blueprint Builder** | הפיכת פעולה עמומה לתוכנית: צעד ראשון, תנאים, Plan B | production |
-| **מעבדת פריזמות** | סריקת משפט דרך פריזמה בחמש שכבות + המלצת Pivot | beta |
-| **מעבדת ערכים ואילוצים** | `אני רוצה ___ אבל ___` — מפת שתי קומות, התנגשויות ואבחון | beta |
-| **כלים שמורים** | קישורים לכלים סטטיים טובים שנשמרו מהגרסה הפרודקשנית | production |
-| **בית / התקדמות** | Streak, XP, תגים, סשנים ומשימה הבאה | production |
+| מרחב | מסכים (לשוניות) |
+| --- | --- |
+| **בית** | ארבעה מסלולים: לתקשר טוב יותר, לתרגל, כלים למטפל, להבין את התיאוריה |
+| **מנופים** | `levers-lab`: שינוי במילה, בפעולת המטפל או בתמונה הפנימית משנה את תמונת העולם (VAK) |
+| **מטה-מודל** | `daily-set`, `guided-meta-gym`, `practice`, `categories` |
+| **שיחה** | `conversation`, `bridge` |
+| **זריזות לשון** | `sleight-workshop`, `rupture-workshop` |
+| **קליניקה** | `framing`, `gforce-clinic`, `gforce-manual-map` |
+| **מפות עומק** | `prismlab`, `valueslab`, `hidden-belief-xray` |
+| **ממחשבה לצעד** | `beliefs-reality-lab`, `blueprint`, `michael-hall-daily-gym` |
+| **גוף וקשב** | `coach-crash-gym`, `body-cue-lab` |
+| **עוד** | `legacy-tools`, `about` |
+
+מוסיפים מסך ב־`src/registry.ts`, ומשבצים אותו במרחב ב־`src/spaces.ts`. המסלולים מוגדרים ב־`src/data/paths.ts`.
+כללי מעבדת המנופים הם מודל לימודי שנכתב מראש (`src/features/levers/leverEngine.ts`), לא מדידה ולא ניבוי.
 
 כל תרגולי הליבה עובדים **באופן מקומי ללא AI** מתוך חבילות JSON מובנות (`packs/`) ומודולי תוכן ב-`src/data/` שאפשר להחליף ולהרחיב.  
 קיים בנוסף מודול AI אופציונלי ב-`api/hidden-belief.mjs` (דרך `server/hidden-belief-core.mjs` ו-Vercel AI Gateway) עבור **רנטגן אמונות נסתרות** — הוא כבוי כברירת מחדל (fail-closed) ומופעל רק כשמוגדרים משתני הסביבה והבקרות הנדרשות.
@@ -60,7 +66,8 @@ Meta_Model_app/
 ├── src/
 │   ├── main.tsx            # bootstrap
 │   ├── App.tsx             # מעטפת האפליקציה: ניווט, splash, providers
-│   ├── registry.ts         # רישום הפיצ'רים — מקור אמת יחיד לניווט ולסטטוסים
+│   ├── registry.ts         # כל המסכים (נטענים לפי דרישה)
+│   ├── spaces.ts           # קיבוץ המסכים למרחבים ולניווט
 │   ├── types.ts            # טיפוסי חבילות התוכן
 │   ├── features/           # עמוד לכל פיצ'ר (home, categories, trainer, ...)
 │   ├── lib/                # לוגיקה טהורה: trainer, pivot, blueprint, valuesLab

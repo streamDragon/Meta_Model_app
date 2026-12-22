@@ -37,6 +37,8 @@ export const XP_REWARDS = {
   framingComplete: 20,
   gforceClinicComplete: 20,
   hiddenBeliefXrayComplete: 15,
+  leverComplete: 10,
+  meaningCardComplete: 10,
 } as const;
 
 export function emptyProgress(): UserProgress {
@@ -57,8 +59,10 @@ export function normalizeProgress(value: unknown): UserProgress {
   };
 }
 
+/** The user's own calendar day. UTC would file practice after midnight in Israel under yesterday. */
 export function todayISO(now: Date = new Date()): string {
-  return now.toISOString().split('T')[0];
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 export function updateStreak(p: UserProgress, today: string): UserProgress {
@@ -137,11 +141,4 @@ export function applySession(
   const withSession = { ...p, sessions: p.sessions + 1 };
   const withStreak = updateStreak(withSession, todayISO(now));
   return checkBadges(withStreak, now);
-}
-
-export function nextMission(p: UserProgress): string {
-  if (p.sessions === 0) return 'התחל תרגול אחד כדי לפתוח רצף למידה.';
-  if (p.xp < 50) return 'צבור 50 XP דרך תרגול או Blueprint קצר.';
-  if (p.badges.length === 0) return 'השלם עוד סשן כדי לקבל תג ראשון.';
-  return 'בחר פריזמה או Blueprint כדי להעמיק את התרגול הבא.';
 }
