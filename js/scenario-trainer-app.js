@@ -277,7 +277,7 @@
     }
 
     function normalizeScenarioOption(raw, fallbackId, isGreen) {
-        const line = normalizeText(raw?.speakerLine || raw?.text || raw?.say, isGreen ? 'בוא/י נבדוק מה קורה כאן בפועל.' : 'אני מגיב/ה מתוך לחץ.');
+        const line = normalizeText(raw?.speakerLine || raw?.text || raw?.say, isGreen ? 'בואו נבדוק מה קורה כאן בפועל.' : 'אני מגיב/ה מתוך לחץ.');
         const why = normalizeText(
             isGreen ? (raw?.whyItWorks || raw?.feedback) : (raw?.whyItHurts || raw?.feedback),
             isGreen
@@ -930,7 +930,7 @@
     function startSelectedScenario() {
         syncSelectedScenarioId();
         if (!state.selectedScenarioId) {
-            showToast('בחר/י סיטואציה כדי להתחיל.');
+            showToast('בחרו סיטואציה כדי להתחיל.');
             return;
         }
         startSession({
@@ -961,12 +961,12 @@
     function buildGreenContinuation(scenario, turnIndex) {
         if (turnIndex === 1) {
             return {
-                playerLine: `בוא/י נעצור רגע על הדבר המדויק: ${normalizeText(scenario?.deepeningQuestion, 'מה בדיוק קורה כאן בפועל?')}`,
+                playerLine: `בואו נעצור רגע על הדבר המדויק: ${normalizeText(scenario?.deepeningQuestion, 'מה בדיוק קורה כאן בפועל?')}`,
                 otherReply: `מה שהכי חסר לי כרגע זה ${normalizeText(scenario?.metaModelCore?.hiddenGap, 'שעדיין לא ברור לי מה השלב הבא')}.`
             };
         }
         return {
-            playerLine: `אז נתקדם רק עם צעד אחד: ${normalizeText(scenario?.microPlan?.firstStep, 'בוא/י נתחיל מצעד קטן וברור.')}`,
+            playerLine: `אז נתקדם רק עם צעד אחד: ${normalizeText(scenario?.microPlan?.firstStep, 'בואו נתחיל מצעד קטן וברור.')}`,
             otherReply: `ככה זה כבר מרגיש יותר אפשרי. ${normalizeText(scenario?.microPlan?.successSign, 'עכשיו כבר רואים איך אפשר להתקדם.')}`
         };
     }
@@ -980,13 +980,13 @@
                 thirdOther: 'עכשיו זה כבר הפך להאשמה, לא לשיחה.'
             },
             control: {
-                secondPlayer: 'פשוט תעשה/י את זה עכשיו ודי עם כל זה.',
+                secondPlayer: 'פשוט תעשו את זה עכשיו ודי עם כל זה.',
                 secondOther: 'כשזה נשמע ככה אני רק נלחץ/ת יותר ולא מבין/ה מה לעשות.',
-                thirdPlayer: 'אין זמן להסברים, פשוט תגמור/י עם זה.',
+                thirdPlayer: 'אין זמן להסברים, פשוט תגמרו עם זה.',
                 thirdOther: 'אז שוב נשארתי בלי הבנה ובלי דרך להתחיל.'
             },
             rescue: {
-                secondPlayer: 'עזוב/י, אני כבר אטפל בזה בעצמי.',
+                secondPlayer: 'עזבו, אני כבר אטפל בזה בעצמי.',
                 secondOther: 'בסדר... אז אני כבר לא באמת חלק מהפתרון.',
                 thirdPlayer: 'עדיף שאני אעשה את זה לבד מאשר להיתקע כאן.',
                 thirdOther: 'ככה נשארתי בחוץ, וגם לא למדתי מה לעשות בפעם הבאה.'
@@ -994,7 +994,7 @@
             shutdown: {
                 secondPlayer: 'אין לי כוח לזה עכשיו, די.',
                 secondOther: 'אוקיי, אז גם לי אין איפה להמשיך מכאן.',
-                thirdPlayer: 'בוא/י נסגור את זה כאן.',
+                thirdPlayer: 'בואו נסגור את זה כאן.',
                 thirdOther: 'אז נשארנו בדיוק באותו מקום, רק יותר רחוקים.'
             },
             dismiss: {
@@ -1061,7 +1061,7 @@
             return {
                 status: 'idle',
                 headline: 'המסלול עוד פתוח',
-                summary: 'בחר/י תגובה רגשית מתחת למסך כדי לראות איך השיחה זזה.',
+                summary: 'בחרו תגובה רגשית מתחת למסך כדי לראות איך השיחה זזה.',
                 score: 0,
                 stars: 0
             };
@@ -1106,7 +1106,7 @@
 
     function openInvestigationScreen() {
         if (!state.activeScenario || !getConversationTrail().length) {
-            showToast('בחר/י לפחות תגובה אחת לפני שנכנסים לחקירה.');
+            showToast('בחרו לפחות תגובה אחת לפני שנכנסים לחקירה.');
             return;
         }
         openScreen(SCREEN_IDS.feedback);
@@ -1171,7 +1171,7 @@
         const scenario = state.activeScenario;
         const trail = getConversationTrail();
         if (!scenario || !trail.length) {
-            showToast('בחר/י קודם תגובה אחת, ואז אפשר להזרים פנימה שאלת מטה־מודל.');
+            showToast('בחרו קודם תגובה אחת, ואז אפשר להזרים פנימה שאלת מטה־מודל.');
             return;
         }
         if (isConversationComplete()) {
@@ -1738,7 +1738,7 @@
             <div class="scenario-home-section scenario-home-example">
               <h4>דוגמה קצרה</h4>
               <p class="scenario-home-example-title">${escapeHtml(previewScenario.sceneTitle)} · ${escapeHtml(previewScenario.domainLabel)}</p>
-              ${previewScenario.openingLine ? `<blockquote class="scenario-home-example-quote">"${escapeHtml(previewScenario.openingLine)}"</blockquote>` : ''}
+              ${previewScenario.openingLine ? `<blockquote class="scenario-home-example-quote">${escapeHtml(previewScenario.openingLine)}</blockquote>` : ''}
               <p class="scenario-home-example-note">בסשן אמיתי תראו 5 תגובות אפשריות ותבחרו אחת.</p>
             </div>` : ''}
 
@@ -2004,7 +2004,7 @@
                 <div class="scenario-play-choice-band">
                   <div class="scenario-play-choice-heading">
                     <span class="scenario-play-choice-kicker">מהלך אפשרי</span>
-                    <strong>מה תגיד/י עכשיו?</strong>
+                    <strong>מה תגידו עכשיו?</strong>
                   </div>
                   <div id="scenario-options-container" class="scenario-arc-options" role="list" aria-label="אפשרויות תגובה">
                     ${options.map((option, index) => renderArcOption(option, index, options)).join('')}
@@ -2078,7 +2078,7 @@
               </div>
               <div class="scenario-bubble scenario-bubble--system">
                 <span class="scenario-bubble-speaker">המסלול עוד פתוח</span>
-                <p>בחר/י תגובה רגשית למטה כדי לראות איך השיחה זזה, מה נסגר, ומה נפתח.</p>
+                <p>בחרו תגובה רגשית למטה כדי לראות איך השיחה זזה, מה נסגר, ומה נפתח.</p>
               </div>
             `;
         }
@@ -2104,7 +2104,7 @@
         const isFeedback = mode === 'feedback';
         const statusLine = isFeedback && selectedOption
             ? `נבחרה תגובה: ${getReactionButtonLabel(selectedOption)}`
-            : 'בחר/י תגובה רגשית קצרה וראה/י לאן השיחה הולכת.';
+            : 'בחרו תגובה רגשית קצרה וראו לאן השיחה הולכת.';
         return `
           <section class="scenario-runtime-shell" data-scenario-runtime="1" data-runtime-mode="${escapeHtml(mode)}" style="--scenario-progress:${escapeHtml(progress)}%">
             <article class="scenario-runtime-stage-panel scenario-story-stage" data-domain="${escapeHtml(scenario.domain)}">
@@ -2139,7 +2139,7 @@
             <article class="scenario-runtime-chat-panel" data-scenario-feedback-thread="${isFeedback ? '1' : '0'}">
               <div class="scenario-runtime-chat-head">
                 <p class="scenario-panel-kicker">מסלול השיחה</p>
-                <h3>${escapeHtml(isFeedback ? 'כאן רואים מה קורה כשמגיבים כך' : 'בחר/י תגובה כדי לפתוח את המסלול')}</h3>
+                <h3>${escapeHtml(isFeedback ? 'כאן רואים מה קורה כשמגיבים כך' : 'בחרו תגובה כדי לפתוח את המסלול')}</h3>
               </div>
               <div class="scenario-chat-shell">
                 <div class="scenario-chat-thread">
@@ -2180,7 +2180,7 @@
             chunks.push(`
               <div class="scenario-bubble scenario-bubble--system">
                 <span class="scenario-bubble-speaker">המסלול עוד פתוח</span>
-                <p>בחר/י תגובה רגשית מתחת למסך כדי לראות איך השיחה נפתחת, ננעלת או משנה כיוון.</p>
+                <p>בחרו תגובה רגשית מתחת למסך כדי לראות איך השיחה נפתחת, ננעלת או משנה כיוון.</p>
               </div>
             `);
         } else if (trail.length < DIALOGUE_MAX_TURNS) {
@@ -2226,7 +2226,7 @@
         const isComplete = isConversationComplete();
         const statusLine = trail.length
             ? `${outcome.headline} · מהלך ${Math.min(trail.length, DIALOGUE_MAX_TURNS)}/${DIALOGUE_MAX_TURNS}`
-            : 'בחר/י תגובה רגשית קצרה וראה/י איך השיחה מתחילה לזוז.';
+            : 'בחרו תגובה רגשית קצרה וראו איך השיחה מתחילה לזוז.';
         return `
           <section class="scenario-runtime-shell" data-scenario-runtime="1" data-runtime-mode="${escapeHtml(mode)}" style="--scenario-progress:${escapeHtml(progress)}%">
             <article class="scenario-runtime-stage-panel scenario-story-stage" data-domain="${escapeHtml(scenario.domain)}">
@@ -2478,7 +2478,7 @@
                 <p>${escapeHtml(previewScenario.contextIntro)}</p>
                 <p><strong>מה בודקים כאן:</strong> ${escapeHtml(previewScenario.learningFocus)}</p>
                 <p><strong>שאלת דיוק:</strong> ${escapeHtml(previewScenario.deepeningQuestion)}</p>
-                ${previewScenario.openingLine ? `<blockquote class="scenario-home-example-quote">"${escapeHtml(previewScenario.openingLine)}"</blockquote>` : ''}
+                ${previewScenario.openingLine ? `<blockquote class="scenario-home-example-quote">${escapeHtml(previewScenario.openingLine)}</blockquote>` : ''}
               </div>
               <div class="scenario-home-preview-media">
                 ${renderStageImage({ image: previewScenario.coverImage || previewScenario.sceneArt, title: previewScenario.sceneTitle }, previewScenario)}
@@ -2487,7 +2487,7 @@
 
             <div class="scenario-home-details-grid">
               <details class="scenario-home-details">
-                <summary>מה זה הפיצ'ר</summary>
+                <summary>מה זה הכלי</summary>
                 <div class="scenario-home-details-body">
                   <p>זהו אימון תגובה חי. לא עוד עמוד הסבר ארוך, אלא כניסה לסצנה, זיהוי עומס, ובחירת תגובה שבונה בהירות במקום לייצר עוד לחץ.</p>
                 </div>
@@ -2506,7 +2506,7 @@
               <details class="scenario-home-details">
                 <summary>דוגמה קצרה</summary>
                 <div class="scenario-home-details-body">
-                  <p>בשלב הריצה תרא/י סטייג' קבוע עם פריימים של הסיפור. הצ'יפים למטה מחליפים זווית הסתכלות בלי לפתוח בלוקים ענקיים ובלי לקפוץ במסך.</p>
+                  <p>בשלב הריצה תראו סטייג' קבוע עם פריימים של הסיפור. הצ'יפים למטה מחליפים זווית הסתכלות בלי לפתוח בלוקים ענקיים ובלי לקפוץ במסך.</p>
                 </div>
               </details>
               <details class="scenario-home-details">
@@ -2566,7 +2566,7 @@
             <section class="scenario-play-options-card">
               <div class="scenario-play-options-head">
                 <p class="scenario-panel-kicker">בחירת תגובה</p>
-                <h3>מה תגיד/י עכשיו?</h3>
+                <h3>מה תגידו עכשיו?</h3>
                 <p>הסיפור נשאר קבוע למעלה. התגובה שבוחרים כאן קובעת איך הסצנה תזוז הלאה.</p>
               </div>
               <div class="scenario-compact-options-grid">
@@ -2793,7 +2793,7 @@
             <p class="scenario-panel-kicker">היסטוריה</p>
             <h3>היסטוריית סצנות</h3>
             <div class="scenario-feedback-actions">
-              <button type="button" class="btn btn-secondary" data-scenario-action="export-history">ייצא JSON</button>
+              <button type="button" class="btn btn-secondary" data-scenario-action="export-history">הורדת ההיסטוריה</button>
               <button type="button" class="btn btn-secondary" data-scenario-action="clear-history">נקה היסטוריה</button>
               <button type="button" class="btn btn-primary" data-scenario-action="go-home">חזרה</button>
             </div>

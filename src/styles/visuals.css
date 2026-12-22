@@ -493,22 +493,8 @@
 }
 
 /* --- about intro video --- */
-.about-video {
-  margin-bottom: var(--sp-5);
-}
 
-.about-video h3 {
-  margin-bottom: var(--sp-3);
-}
 
-.about-video video {
-  width: 100%;
-  max-width: 640px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-md);
-  display: block;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .xp-pop {

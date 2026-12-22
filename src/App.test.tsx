@@ -59,7 +59,7 @@ describe('App shell', () => {
     window.location.hash = 'home';
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /פתח את מסלול שפת ההשפעה/ }));
+    fireEvent.click(screen.getByRole('button', { name: /פתחו את מסלול שפת ההשפעה/ }));
 
     const map = screen.getByTestId('shfat-course-map');
     const sectionTitles = within(map)
@@ -80,7 +80,7 @@ describe('App shell', () => {
     render(<App />);
     const originBefore = window.location.origin;
     const card = screen.getByTestId('course-card-sleight');
-    fireEvent.click(within(card).getByRole('button', { name: 'פתח אימון זריזות לשון' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'פתחו אימון זריזות לשון' }));
     expect(window.location.hash).toBe('#sleight-workshop');
     expect(window.location.origin).toBe(originBefore);
   });
@@ -89,7 +89,7 @@ describe('App shell', () => {
     window.location.hash = 'home';
     render(<App />);
     const card = screen.getByTestId('course-card-coach-crash');
-    fireEvent.click(within(card).getByRole('button', { name: 'פתח COACH / CRASH' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'פתחו COACH / CRASH' }));
     expect(window.location.hash).toBe('#coach-crash-gym');
   });
 
@@ -98,7 +98,7 @@ describe('App shell', () => {
     render(<App />);
 
     const metaCourse = screen.getByTestId('course-card-meta-model');
-    fireEvent.click(within(metaCourse).getByRole('button', { name: 'פתח מילון' }));
+    fireEvent.click(within(metaCourse).getByRole('button', { name: 'פתחו מילון' }));
 
     expect(window.location.hash).toBe('#categories');
   });
@@ -114,7 +114,7 @@ describe('App shell', () => {
   it('starts a trainer session and shows an MCQ with three options', () => {
     window.location.hash = 'practice';
     render(<App />);
-    fireEvent.click(screen.getByText('🎮 התחל תרגול'));
+    fireEvent.click(screen.getByText('🎮 התחילו תרגול'));
     expect(document.querySelector('#trainer-mode .question-text')?.textContent).toBeTruthy();
     const options = document.querySelectorAll('.mcq-option');
     expect(options.length).toBe(3);
@@ -124,7 +124,7 @@ describe('App shell', () => {
     window.localStorage.clear();
     window.location.hash = 'practice';
     render(<App />);
-    fireEvent.click(screen.getByText('🎮 התחל תרגול'));
+    fireEvent.click(screen.getByText('🎮 התחילו תרגול'));
 
     // Click the correct option (the trainer marks feedback as "נכון" only
     // when the right family is chosen) — try each option until feedback shows.

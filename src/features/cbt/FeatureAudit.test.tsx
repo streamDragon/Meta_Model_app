@@ -19,10 +19,10 @@ describe('feature purpose and continuity', () => {
   it('updates one experiment with observations and permits an unchanged belief without duplicate rewards', () => {
     const onAward = vi.fn(), onSaved = vi.fn();
     render(<RealityExperiment onAward={onAward} onSaved={onSaved} />);
-    const button = screen.getByText('שמור תוכנית לניסוי') as HTMLButtonElement;
+    const button = screen.getByText('שמרו תוכנית לניסוי') as HTMLButtonElement;
     expect(button.disabled).toBe(true);
     for (const [label, value] of [
-      ['מה אתה מצפה שיקרה?', 'אם אבקש עזרה לא יענו'],
+      ['מה אתם מצפים שיקרה?', 'אם אבקש עזרה לא יענו'],
       ['מה הפעולה הקטנה שתנסה?', 'אבקש מחבר עזרה במשימה'],
       ['מתי ואיפה?', 'מחר בבוקר בשיחה'],
       ['מה תבדוק בפועל?', 'התגובה לבקשה'],
@@ -31,7 +31,7 @@ describe('feature purpose and continuity', () => {
     const id = loadCbtSessions()[0].sessionId;
     fireEvent.change(screen.getByLabelText('מה ראית או שמעת בפועל?'), { target: { value: 'החבר אמר שלא יוכל מחר' } });
     fireEvent.change(screen.getByLabelText('מה למדת, ומה עדיין לא ברור?'), { target: { value: 'לא ברור אם זמן אחר יתאים' } });
-    fireEvent.click(screen.getByText('שמור תוצאה ולמידה'));
+    fireEvent.click(screen.getByText('שמרו תוצאה ולמידה'));
     const sessions = loadCbtSessions();
     expect(sessions).toHaveLength(1);
     expect(sessions[0]).toMatchObject({ sessionId: id, result: 'החבר אמר שלא יוכל מחר', beliefStrengthAfter: 70 });
@@ -47,20 +47,20 @@ describe('feature purpose and continuity', () => {
     window.location.hash = 'beliefs-reality-lab';
     render(<App />);
     const panel = document.getElementById('beliefs-reality-lab')!;
-    const thought = within(panel).getByLabelText('משפט שתפס אותך');
+    const thought = within(panel).getByLabelText('משפט שתפס אתכם');
     fireEvent.change(thought, { target: { value: 'אם אבקש עזרה לא יענו לי' } });
     fireEvent.click(within(panel).getByRole('tab', { name: 'ניסוי מציאות' }));
-    fireEvent.change(within(panel).getByLabelText('מה אתה מצפה שיקרה?'), { target: { value: 'טיוטת ניסוי' } });
+    fireEvent.change(within(panel).getByLabelText('מה אתם מצפים שיקרה?'), { target: { value: 'טיוטת ניסוי' } });
     fireEvent.click(within(panel).getByRole('tab', { name: 'מפת מחשבה' }));
     expect(thought).toHaveProperty('value', 'אם אבקש עזרה לא יענו לי');
     fireEvent.click(within(panel).getByRole('tab', { name: 'ניסוי מציאות' }));
-    expect(within(panel).getByLabelText('מה אתה מצפה שיקרה?')).toHaveProperty('value', 'טיוטת ניסוי');
+    expect(within(panel).getByLabelText('מה אתם מצפים שיקרה?')).toHaveProperty('value', 'טיוטת ניסוי');
     fireEvent.click(within(panel).getByRole('tab', { name: 'מפת מחשבה' }));
-    const next = within(panel).getByRole('button', { name: /המשך/ });
+    const next = within(panel).getByRole('button', { name: /המשיכו/ });
     fireEvent.click(next);
-    fireEvent.click(within(panel).getByRole('button', { name: 'פתח למפת מחשבה' }));
-    fireEvent.click(within(panel).getByText('המשך עם המחשבה הזו לניסוי'));
-    expect(within(panel).getByLabelText('מה אתה מצפה שיקרה?')).toHaveProperty('value', 'אם אבקש עזרה לא יענו לי');
+    fireEvent.click(within(panel).getByRole('button', { name: 'פתחו למפת מחשבה' }));
+    fireEvent.click(within(panel).getByText('המשיכו עם המחשבה הזו לניסוי'));
+    expect(within(panel).getByLabelText('מה אתם מצפים שיקרה?')).toHaveProperty('value', 'אם אבקש עזרה לא יענו לי');
   });
 
   it('awards a reported action once and blocks an empty action', () => {

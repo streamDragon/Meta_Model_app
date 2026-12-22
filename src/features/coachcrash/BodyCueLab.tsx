@@ -47,7 +47,7 @@ function DrawPerson({ pose, activeZone, highlight, size = 'full' }: { pose: Pose
     { zone: 'spine', x: cx, y: 225, label: 'גב' },
     { zone: 'legs', x: 185, y: 286, label: 'רגליים' },
   ];
-  return <svg className={'bodycue-person bodycue-person-' + size} viewBox="0 0 320 355" role="img" aria-label="איור דמות בתנוחה לצפייה">
+  return <svg className={'bodycue-person bodycue-person-' + size} viewBox="0 0 320 355" role={highlight ? "group" : "img"} aria-label="איור דמות בתנוחה לצפייה">
     <defs>
       <linearGradient id="bodycue-shirt" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#6bc5c2"/><stop offset="1" stopColor="#2b6c91"/>
@@ -67,7 +67,7 @@ function DrawPerson({ pose, activeZone, highlight, size = 'full' }: { pose: Pose
     <circle cx={cx+10} cy={78+p.head} r="2.8" fill="#1c2d3e"/>
     {p.brow && <path d={'M '+(cx-17)+' '+(69+p.head)+' L '+(cx-5)+' '+(72+p.head)+' M '+(cx+5)+' '+(72+p.head)+' L '+(cx+17)+' '+(69+p.head)} stroke="#533e3b" strokeWidth="2.3" fill="none"/>}
     <path d={'M '+(cx-10)+' '+(92+p.head)+' Q '+cx+' '+(p.grin?104:96+p.head)+' '+(cx+10)+' '+(92+p.head)} stroke="#88534d" strokeWidth="2" fill="none"/>
-    {highlight && zones.map((z) => <g key={z.zone} onClick={() => highlight(z.zone)} tabIndex={0} role="button" aria-label={'סמן '+z.label} onKeyDown={(e) => { if(e.key==='Enter'||e.key===' '){e.preventDefault();highlight(z.zone);} }} className="bodycue-hotspot">
+    {highlight && zones.map((z) => <g key={z.zone} onClick={() => highlight(z.zone)} tabIndex={0} role="button" aria-label={'סמנו '+z.label} onKeyDown={(e) => { if(e.key==='Enter'||e.key===' '){e.preventDefault();highlight(z.zone);} }} className="bodycue-hotspot">
       <circle cx={z.x} cy={z.y} r={selected(z.zone)?18:15} stroke={selected(z.zone)?'#edbf74':'#fff'} strokeWidth="2.6" fill={selected(z.zone)?'#f6bb55':'#375f98'} opacity=".92"/>
       <circle cx={z.x} cy={z.y} r="5" fill="#fff"/>
     </g>)}
@@ -99,7 +99,7 @@ export function BodyCueLab() {
 
   return <div className="bodycue-lab" dir="rtl">
     <header className="bodycue-hero">
-      <span className="bodycue-eyebrow">WISDOM GAMES · COACH / CRASH</span>
+      <span className="bodycue-eyebrow">COACH / CRASH · שפת גוף</span>
       <h2>לומדים לראות</h2>
       <p>20 תרגילי זיהוי שפה גופנית. מה באמת רואים? מה אנחנו משערים? ומה אפשר לנסות בעצמנו?</p>
       <div className="bodycue-progress"><strong>{completed.length}/20</strong><span>תרגילים שהושלמו במפגש הנוכחי</span><div className="bodycue-track"><i style={{ width: completed.length * 5 + '%' } as CSSProperties}/></div></div>
@@ -117,7 +117,7 @@ export function BodyCueLab() {
           </button>)}
         </div>
       </aside>
-      <main className="bodycue-exercise">
+      <div className="bodycue-exercise">
         <div className="bodycue-case-head"><span>תרגיל {item.id} מתוך 20</span><span>{item.group === 'crash' ? 'דוגמת כיווץ' : item.group === 'coach' ? 'דוגמת פתיחות' : 'דוגמה לא חד־משמעית'}</span></div>
         <h3>{item.title}</h3>
         <p className="bodycue-context">{item.context}</p>
@@ -134,7 +134,7 @@ export function BodyCueLab() {
               <p>לחצו על האזורים בדמות או בחרו אותם כאן.</p>
               <div className="bodycue-zone-list">{(Object.keys(ZONE_LABELS) as BodyZone[]).map((zone) => <button type="button" key={zone} className={marked.includes(zone)?'active':''} aria-pressed={marked.includes(zone)} onClick={()=>mark(zone)}>{ZONE_LABELS[zone]}</button>)}</div>
               {marked.length>0 && <span className="bodycue-mininote">בחרתם {marked.length} אזורים. {correctZones} מהם חלק ממוקד התרגיל, אך ייתכנו גם הבחנות נוספות.</span>}
-              <button className="bodycue-primary" type="button" onClick={()=>setStep(1)}>המשך להבחנה ←</button>
+              <button className="bodycue-primary" type="button" onClick={()=>setStep(1)}>המשיכו להבחנה ←</button>
             </>}
             {step===1 && <>
               <span className="bodycue-kicker">תצפית או השערה</span>
@@ -169,7 +169,7 @@ export function BodyCueLab() {
             </>}
           </div>
         </div>
-      </main>
+      </div>
     </div>
     <p className="bodycue-disclaimer">מזהים סימנים גופניים, לא מאבחנים בני אדם. איור יחיד אינו מגלה רגשות, אמינות או מצב נפשי. התרגילים מיועדים ללמידה ולתרגול אישי, לא לאבחון או לטיפול.</p>
   </div>;

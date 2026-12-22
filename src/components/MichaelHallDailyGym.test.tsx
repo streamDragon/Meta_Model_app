@@ -50,12 +50,12 @@ describe('MichaelHallDailyGym', () => {
 
   it('ends the day with a completion card naming what was practised and what comes next', () => {
     render(<MichaelHallDailyGym />);
-    expect(screen.queryByText('✓ סיימת להיום')).toBeNull();
+    expect(screen.queryByText('✓ סיימתם להיום')).toBeNull();
     fireEvent.click(screen.getAllByRole('checkbox')[0]);
     fireEvent.click(screen.getAllByRole('checkbox')[1]);
     fireEvent.click(screen.getByRole('button', { name: 'היום סיימתי' }));
     const done = screen.getByLabelText('סיכום האימון היומי');
-    expect(within(done).getByText('✓ סיימת להיום')).toBeTruthy();
+    expect(within(done).getByText('✓ סיימתם להיום')).toBeTruthy();
     expect(within(done).getByText(michaelHallDailyCards[0].exercisesHe[0])).toBeTruthy();
     expect(within(done).getByText(michaelHallDailyCards[1].titleHe)).toBeTruthy();
     expect(within(done).getByText(/מחר/)).toBeTruthy();

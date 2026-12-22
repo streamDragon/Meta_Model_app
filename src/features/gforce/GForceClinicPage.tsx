@@ -67,8 +67,8 @@ function SceneStack({ session, onMove, onProbe }: { session: Session; onMove: (i
                 </span>)}
               </div>}
               {scene.kind === 'spine' && <div className="clinic-reorder" aria-label={`סדר קלף: ${scene.title}`}>
-                <button type="button" aria-label={`הזז את ${scene.title} אחורה`} onClick={() => onMove(id, -1)}>→</button>
-                <button type="button" aria-label={`הזז את ${scene.title} קדימה`} onClick={() => onMove(id, 1)}>←</button>
+                <button type="button" aria-label={`הזיזו את ${scene.title} אחורה`} onClick={() => onMove(id, -1)}>→</button>
+                <button type="button" aria-label={`הזיזו את ${scene.title} קדימה`} onClick={() => onMove(id, 1)}>←</button>
               </div>}
             </div>
           </article>;
@@ -91,10 +91,10 @@ function Intro({ onBegin }: { onBegin: () => void }) {
       <div className="clinic-avatar patient">🧔🏻</div>
     </div>
     <span className="clinic-kicker">מקרה 01 · חדר שהפך לפרויקט אינסופי</span>
-    <h3>אתה המטפל. איך תתחיל?</h3>
+    <h3>אתם המטפלים. איך תתחילו?</h3>
     <p><strong>איתן, בן 41</strong>, עובד וחוזר הביתה עייף. החדר שלו עמוס, והוא רוצה לסדר אותו. הוא מתחיל, נתקע ועוזב. לפעמים הוא מצליח לעשות פעולה קטנה, אבל ברגע שהוא חושב על שאר הבית, הוא מרגיש שמה שעשה לא נחשב.</p>
     <div className="clinic-intro-dialog"><strong>איתן:</strong> {FICTIONAL_CASE.introduction}</div>
-    <p className="clinic-note">זהו אדם בדיוני. תפקידך אינו לכפות עליו סדר פעולות, אלא להקשיב, לבחור שאלה עם מטרה ולגלות איתו מפה שעשויה לעבוד. התגובות נכתבו מראש; אין כאן מנוע בינה מלאכותית.</p>
+    <p className="clinic-note">זהו אדם בדיוני. תפקידכם אינו לכפות עליו סדר פעולות, אלא להקשיב, לבחור שאלה עם מטרה ולגלות איתו מפה שעשויה לעבוד. התגובות נכתבו מראש; אין כאן מנוע בינה מלאכותית.</p>
     <button type="button" className="clinic-primary clinic-start" onClick={onBegin}>כניסה לפגישה <span aria-hidden="true">←</span></button>
   </div>;
 }
@@ -148,15 +148,15 @@ export function GForceClinicPage() {
     setProbeFeedback('');
   }
 
-  if (!started) return <div className="clinic-page" dir="rtl">
-    <header className="clinic-header"><span className="clinic-kicker">Meta Model Gym · G-Force</span><h2>הקליניקה: לגלות את המפה</h2></header>
+  if (!started) return <div className="clinic-page clinic-page--intro" dir="rtl">
+    <header className="clinic-header"><h2>הקליניקה: לגלות את המפה</h2></header>
     <Intro onBegin={() => setStarted(true)} />
   </div>;
 
   return <div className="clinic-page" dir="rtl">
     <header className="clinic-header">
-      <div><span className="clinic-kicker">מקרה בדיוני · סימולציה ללא API</span><h2>🧩 הקליניקה: לגלות את המפה</h2></div>
-      <button className="clinic-textbutton" type="button" onClick={reset}>התחל מקרה מחדש</button>
+      <div><span className="clinic-kicker">מקרה בדיוני · התגובות נכתבו מראש</span><h2>🧩 הקליניקה: לגלות את המפה</h2></div>
+      <button className="clinic-textbutton" type="button" onClick={reset}>התחילו מקרה מחדש</button>
     </header>
     <ClinicStatusRail session={session} onAsk={answer} />
     <div className="clinic-layout">
@@ -166,11 +166,11 @@ export function GForceClinicPage() {
           {!latestTurn && <div className="clinic-patient-bubble"><div className="clinic-speaker">🧔🏻 איתן</div><p>{FICTIONAL_CASE.introduction}</p></div>}
           {previousTurns.length > 0 && <div className="clinic-history">
             <button type="button" className="clinic-textbutton" aria-expanded={showAllTurns} onClick={() => setShowAllTurns(value => !value)}>
-              {showAllTurns ? 'סגור שיחה קודמת' : `הצג ${previousTurns.length} חילופי דברים קודמים`}
+              {showAllTurns ? 'סגרו שיחה קודמת' : `הציגו ${previousTurns.length} חילופי דברים קודמים`}
             </button>
             {showAllTurns && <div className="clinic-history-turns">
               {previousTurns.map(turn => <div key={turn.id} className="clinic-turn">
-                <div className="clinic-therapist-bubble"><div className="clinic-speaker">🗣️ אתה · {FAMILY_LABELS[turn.family]}</div><p>{turn.question}</p></div>
+                <div className="clinic-therapist-bubble"><div className="clinic-speaker">🗣️ אתם · {FAMILY_LABELS[turn.family]}</div><p>{turn.question}</p></div>
                 <div className="clinic-patient-bubble"><div className="clinic-speaker">🧔🏻 איתן</div><p>{turn.answer}</p></div>
                 {turn.newlyRevealed && <div className="clinic-reveal">🃏 נחשף קלף חדש: {SCENES[turn.newlyRevealed].title}</div>}
               </div>)}
@@ -183,7 +183,7 @@ export function GForceClinicPage() {
             </div>
             {latestTurn.newlyRevealed && <div className="clinic-reveal" role="status">🃏 נחשף קלף חדש: {SCENES[latestTurn.newlyRevealed].title}</div>}
           </div>}
-          <div className="clinic-current" aria-live="polite">{session.turns.length ? 'מה כדאי לשאול עכשיו?' : 'בחר איך לפתוח את השיחה.'}</div>
+          <div className="clinic-current" aria-live="polite">{session.turns.length ? 'מה כדאי לשאול עכשיו?' : 'בחרו איך לפתוח את השיחה.'}</div>
           <div className="clinic-families" aria-label="משפחות שאלות">
             <button type="button" className={family === 'suggestions' ? 'is-active' : ''} onClick={() => setFamily('suggestions')}>לפי ההקשר</button>
             {FAMILIES.map(item => <button type="button" key={item} className={family === item ? 'is-active' : ''} onClick={() => setFamily(item)}>{FAMILY_ICONS[item]} {FAMILY_LABELS[item]}</button>)}

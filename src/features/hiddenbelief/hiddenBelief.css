@@ -3,7 +3,7 @@
 .hbx-heading{display:grid;gap:8px}
 .hbx-heading h2{font-size:clamp(1.55rem,3.5vw,2.1rem);margin:0}
 .hbx-heading p{max-width:670px;line-height:1.6;color:var(--ink-soft,#607083);margin:0}
-.hbx-eyebrow{font-size:.77rem;color:#396772;font-weight:700}
+.hbx-eyebrow{font-size:.8125rem;color:#396772;font-weight:700}
 .hbx-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hbx-mode button{min-height:48px;border-radius:12px;border:1px solid #dbe1e9;background:#fff;color:#425269;font:inherit;cursor:pointer}
 .hbx-mode button.active{background:#d3f1f8;border-color:#3e8b9e;color:#1f424b;font-weight:750}
@@ -19,8 +19,8 @@
 .hbx-details summary{cursor:pointer;font-weight:700;color:#2d5964}
 .hbx-details blockquote{padding:9px 10px;margin:8px 0;border-right:3px solid #83bbc9;background:#f5fcfd;overflow-wrap:anywhere}
 .hbx-training{display:grid;gap:9px;border-top:1px solid #e7eaf0;padding-top:13px}
-.hbx-training p{color:#66768a;font-size:.8rem}
-.hbx-privacy{font-size:.79rem;line-height:1.6;background:#edf8f4;padding:10px 12px;border-radius:10px;color:#225a4a}
+.hbx-training p{color:#66768a;font-size:.8125rem}
+.hbx-privacy{font-size:.8125rem;line-height:1.6;background:#edf8f4;padding:10px 12px;border-radius:10px;color:#225a4a}
 .hbx-alert{padding:14px;background:#fff5e8;border:1px solid #ddb778;border-radius:11px;line-height:1.6;color:#643f13}
 .hbx-primary{background:#207489;border:0;border-radius:12px;color:#fff;font:inherit;font-weight:750;min-height:50px;padding:10px 18px;cursor:pointer}
 .hbx-primary:disabled{background:#abb1bc;cursor:not-allowed}
@@ -28,24 +28,24 @@
 .hbx-results h3{font-size:1.3rem;margin:4px 0}
 .hbx-card{padding:clamp(15px,2.5vw,22px);display:grid;gap:13px;border:1px solid #e1e5ed;border-radius:17px;background:#fff}
 .hbx-card-top{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.hbx-pill,.hbx-tag{font-size:.76rem;border-radius:999px;padding:5px 9px;font-weight:700;background:#e3f3f7;color:#2f5762}
+.hbx-pill,.hbx-tag{font-size:.8125rem;border-radius:999px;padding:5px 9px;font-weight:700;background:#e3f3f7;color:#2f5762}
 .hbx-pill{background:#fff5df;color:#815c23}
 .hbx-card h4{font-size:1.08rem;margin:0}
 .hbx-equation{border-right:3px solid #3e8395;background:#ecf9fc;padding:12px;border-radius:9px}
-.hbx-equation small,.hbx-next small{display:block;color:#48656d;font-size:.78rem}
+.hbx-equation small,.hbx-next small{display:block;color:#48656d;font-size:.8125rem}
 .hbx-equation p{margin:5px 0 0;line-height:1.65;font-weight:650}
 .hbx-next{display:grid;gap:5px}
 .hbx-next strong{font-size:1rem;line-height:1.5}
 .hbx-body-prompt,.hbx-row-note{font-size:.84rem;line-height:1.6;color:#315b65}
 .hbx-review{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.hbx-review span{font-size:.8rem;color:#627388;margin-left:5px}
-.hbx-review button{font:inherit;font-size:.81rem;border:1px solid #d3d9e4;background:#fff;color:#374760;border-radius:10px;padding:9px 11px;cursor:pointer;min-height:39px}
+.hbx-review span{font-size:.8125rem;color:#627388;margin-left:5px}
+.hbx-review button{font:inherit;font-size:.8125rem;border:1px solid #d3d9e4;background:#fff;color:#374760;border-radius:10px;padding:9px 11px;cursor:pointer;min-height:39px}
 .hbx-review button[aria-pressed=true]{background:#e5f3ec;color:#246044;border-color:#83c7a4;font-weight:750}
 .hbx-review-note{font-size:.82rem;color:#376656}
 .hbx-empty,.hbx-reflection{padding:15px;border-radius:13px;background:#f4f7fb;line-height:1.6}
 .hbx-reflection p{font-size:.88rem;overflow-wrap:anywhere;margin:7px 0}
-.hbx-disclaimer{font-size:.78rem;color:#69788a;line-height:1.5;padding-bottom:35px}
-@media(max-width:520px){.hbx-page{gap:12px}.hbx-entry{gap:10px}.hbx-controls{gap:7px}.hbx-link{font-size:.77rem}.hbx-review button{flex:1}.hbx-mode button{font-size:.9rem}}
+.hbx-disclaimer{font-size:.8125rem;color:#5d6b7b;line-height:1.5;padding-bottom:35px}
+@media(max-width:520px){.hbx-page{gap:12px}.hbx-entry{gap:10px}.hbx-controls{gap:7px}.hbx-link{font-size:.8125rem}.hbx-review button{flex:1}.hbx-mode button{font-size:.9rem}}
 
 /* Remote semantic option is intentionally secondary to private local analysis. */
 .hbx-semantic{display:grid;gap:10px;border:1px solid #c8d8e6;background:#f6f9fc;border-radius:12px;padding:13px}

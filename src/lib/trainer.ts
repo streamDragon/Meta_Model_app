@@ -67,6 +67,6 @@ export function completionMessage(rate: number): string {
 
 export function completionNextFocus(rate: number): string {
   return rate >= 80
-    ? 'נסה עכשיו אימון שיחה כדי לבחור תגובה לפי ההקשר והמטרה.'
-    : 'פתח את הקטגוריות וחזק את ההבדל בין מחיקה, עיוות והכללה.';
+    ? 'נסו עכשיו אימון שיחה כדי לבחור תגובה לפי ההקשר והמטרה.'
+    : 'פתחו את הקטגוריות וחזקו את ההבדל בין מחיקה, עיוות והכללה.';
 }

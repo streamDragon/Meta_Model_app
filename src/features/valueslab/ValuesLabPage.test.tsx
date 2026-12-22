@@ -21,7 +21,7 @@ afterEach(cleanup);
 const openFirstScenario = () => {
   window.location.hash = 'valueslab';
   render(<App />);
-  fireEvent.click(screen.getAllByRole('button', { name: /פתח תרחיש/ })[0]);
+  fireEvent.click(screen.getAllByRole('button', { name: /פתחו תרחיש/ })[0]);
 };
 
 const questionLists = () => screen.queryAllByRole('heading', { name: /שאלות מטה-מודל/ });
@@ -31,7 +31,7 @@ describe('values lab', () => {
     mockMatchMedia(false);
     openFirstScenario();
     expect(questionLists()).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'בדוק את המפה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'בדקו את המפה' }));
     expect(questionLists()).toHaveLength(1);
     const items = document.querySelectorAll('.vcl-generated-questions li, .meta-list li');
     const texts = Array.from(items).map((li) => li.textContent);
@@ -41,15 +41,15 @@ describe('values lab', () => {
   it('walks one step at a time on a phone and ends with a summary card', () => {
     mockMatchMedia(true);
     openFirstScenario();
-    expect(screen.queryByRole('button', { name: 'בדוק את המפה' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'בדקו את המפה' })).toBeNull();
     expect(screen.queryByText('⚔️ מפת התנגשויות')).toBeNull();
     fireEvent.click(within(screen.getByLabelText('שלבי האשף')).getByRole('button', { name: /בדיקת המפה/ }));
     expect(screen.queryByText(/כרטיס 1 מתוך/)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'בדוק את המפה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'בדקו את המפה' }));
     expect(questionLists()).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'סיים וסכם' }));
+    fireEvent.click(screen.getByRole('button', { name: 'סיום וסיכום' }));
     const summary = screen.getByLabelText('סיכום הסשן');
-    expect(within(summary).getByText('המהלך שבחרת')).toBeTruthy();
+    expect(within(summary).getByText('המהלך שבחרתם')).toBeTruthy();
     expect(within(summary).getByRole('link', { name: /בשיחה/ }).getAttribute('href')).toBe('#conversation');
   });
 });

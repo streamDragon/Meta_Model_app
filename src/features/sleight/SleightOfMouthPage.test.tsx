@@ -13,11 +13,12 @@ import {
 } from '../../data/sleightConversation';
 import { readyToChallenge, repairConnection, simulateChallenge } from './simulation';
 
+afterEach(() => localStorage.clear());
 afterEach(cleanup);
 
 function startCase() {
   render(<SleightOfMouthPage />);
-  fireEvent.click(screen.getByRole('button', { name: 'התחל מקרה' }));
+  fireEvent.click(screen.getByRole('button', { name: 'התחילו מקרה' }));
 }
 
 function unlockBelief() {
@@ -42,7 +43,7 @@ describe('Sleight of Mouth conversation simulator', () => {
   it('starts with a person telling a case and a short training introduction', () => {
     render(<SleightOfMouthPage />);
     expect(screen.getByRole('dialog', { name: 'איך מתרגלים זריזות לשון' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'התחל מקרה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'התחילו מקרה' }));
     expect(screen.getByText(/החתן שלי הוזמן לסעודת שבת/)).toBeTruthy();
     expect(screen.queryByText('״מי שמאחר ולא מודיע לי לא מכבד אותי.״')).toBeNull();
     expect(screen.getByRole('button', { name: 'מה זה אומר לך שהוא איחר?' })).toBeTruthy();
@@ -67,15 +68,15 @@ describe('Sleight of Mouth conversation simulator', () => {
     unlockBelief();
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
     expect(screen.getByLabelText('מה תגיד לדמות?')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
     expect(screen.getAllByText(CONVERSATION_CASES[0].reactions.open).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('״מי שמאחר ולא מודיע לי לא מכבד אותי.״')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'פתח מפה חזותית של זריזות לשון' }));
+    fireEvent.click(screen.getByRole('button', { name: 'פתחו מפה חזותית של זריזות לשון' }));
     const map = screen.getByRole('dialog', { name: 'מפת זריזות לשון' });
     expect(within(map).getByText('כוונה')).toBeTruthy();
     expect(within(map).getAllByTestId(/^map-node-/)).toHaveLength(14);
     expect(within(map).getByTestId('map-node-intention').getAttribute('data-certainty')).toBe('unmeasured');
-    fireEvent.click(within(map).getByRole('button', { name: 'סגור מפה' }));
+    fireEvent.click(within(map).getByRole('button', { name: 'סגירת המפה' }));
     expect(screen.queryByRole('dialog', { name: 'מפת זריזות לשון' })).toBeNull();
   });
 
@@ -83,13 +84,13 @@ describe('Sleight of Mouth conversation simulator', () => {
     startCase();
     unlockBelief();
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
-    fireEvent.click(screen.getByRole('button', { name: 'שאל את שלוש השאלות' }));
-    fireEvent.click(screen.getByRole('button', { name: 'פתח מפה חזותית של זריזות לשון' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'שאלו את שלוש השאלות' }));
+    fireEvent.click(screen.getByRole('button', { name: 'פתחו מפה חזותית של זריזות לשון' }));
     const map = screen.getByRole('dialog', { name: 'מפת זריזות לשון' });
     expect(within(map).getByTestId('map-node-intention').getAttribute('data-certainty')).toBe('8');
     fireEvent.click(within(map).getByTestId('map-node-redefine'));
-    fireEvent.click(within(map).getByRole('button', { name: 'בחר את המהלך לשיחה' }));
+    fireEvent.click(within(map).getByRole('button', { name: 'בחרו את המהלך לשיחה' }));
     expect(screen.queryByRole('dialog', { name: 'מפת זריזות לשון' })).toBeNull();
     expect(screen.getByLabelText('מה תגיד לדמות?')).toBeTruthy();
   });
@@ -98,10 +99,10 @@ describe('Sleight of Mouth conversation simulator', () => {
     startCase();
     unlockBelief();
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
     expect(screen.getByText(/המדדים מציגים את הדיווח האחרון/)).toBeTruthy();
     expect(screen.getByRole('meter', { name: 'ודאות באמונה' }).getAttribute('aria-valuenow')).toBe('9');
-    fireEvent.click(screen.getByRole('button', { name: 'שאל את שלוש השאלות' }));
+    fireEvent.click(screen.getByRole('button', { name: 'שאלו את שלוש השאלות' }));
     expect(screen.getByRole('meter', { name: 'ודאות באמונה' }).getAttribute('aria-valuenow')).toBe('8');
     expect(screen.getByRole('meter', { name: 'אפשרויות טובות' }).getAttribute('aria-valuenow')).toBe('3');
     expect(screen.getAllByText(/אני מרגיש 4\/10/).length).toBeGreaterThanOrEqual(2);
@@ -131,9 +132,9 @@ describe('Sleight of Mouth conversation simulator', () => {
     unlockBelief();
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
     fireEvent.click(screen.getByRole('button', { name: /נוקב מאתגר בחדות/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
     expect(screen.getByRole('alertdialog', { name: 'פיצוץ בשיחה' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'לסדנת פיצוצים' }));
     expect(screen.getByRole('dialog', { name: 'סדנת פיצוצים והתנגדויות' })).toBeTruthy();
@@ -149,7 +150,7 @@ describe('Sleight of Mouth conversation simulator', () => {
     startCase();
     unlockBelief();
     fireEvent.click(screen.getByRole('button', { name: /כוונה איזה ערך האמונה/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'אמור את המשפט' }));
+    fireEvent.click(screen.getByRole('button', { name: 'אמרו את המשפט' }));
     fireEvent.click(screen.getByRole('button', { name: 'הערה בישיבה' }));
     expect(screen.getByText(/בישיבת הצוות המנהלת/)).toBeTruthy();
     expect(screen.queryByText(CONVERSATION_CASES[0].coreBelief)).toBeNull();

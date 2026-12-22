@@ -151,7 +151,7 @@ export function ValuesLabPage() {
   const diagnose = () => {
     if (!session) return;
     if (session.constraints.length === 0) {
-      showHint('בחר תרחיש מוכן לפני אבחון');
+      showHint('בחרו תרחיש מוכן לפני אבחון');
       return;
     }
     updateSession((s) => {
@@ -161,7 +161,7 @@ export function ValuesLabPage() {
         diagnosis.length === 0
           ? [
               ...s.insights.filter((text) => !text.startsWith('לא עלו סימנים')),
-              'לא עלו סימנים לפי כללי התרגיל. זה אינו מוכיח שהמצב מאוזן; בחר שאלה אחת ובדוק מה עדיין חסר.',
+              'לא עלו סימנים לפי כללי התרגיל. זה אינו מוכיח שהמצב מאוזן; בחרו שאלה אחת ובדקו מה עדיין חסר.',
             ]
           : s.insights;
       return { ...s, diagnosis, questionsGenerated, insights, reviewedAt: s.reviewedAt || new Date().toISOString(), analysisIsCurrent: true };
@@ -178,7 +178,7 @@ export function ValuesLabPage() {
       <div className="card vcl-start-screen">
         <h2>💎 מעבדת ערכים ואילוצים</h2>
         <p>
-          כשיש רצון ושני תנאים שמתנגשים, בחר תרחיש למידה: מה חשוב, מה באמת מחייב ומה אפשר לשנות. מסיימים בהחלטה אחת וצעד לבדיקה.
+          כשיש רצון ושני תנאים שמתנגשים, בחרו תרחיש למידה: מה חשוב, מה באמת מחייב ומה אפשר לשנות. מסיימים בהחלטה אחת וצעד לבדיקה.
         </p>
         <div className="feature-brief">
           <span>
@@ -194,11 +194,11 @@ export function ValuesLabPage() {
             { icon: '📌', title: 'בוחרים תרחיש', detail: 'המשפט והכרטיסים כבר מוכנים מראש' },
             { icon: '🎚️', title: 'מכוונים כרטיסים', detail: 'חשיבות וקשיחות דרך סליידר ותפריט' },
             { icon: '⚔️', title: 'מסמנים התנגשויות', detail: 'בוחרים שני תנאים מתוך הרשימה' },
-            { icon: '🔎', title: 'בודקים את המפה', detail: 'כללי התרגיל מציעים נקודות לבירור; אתה בוחר צעד' },
+            { icon: '🔎', title: 'בודקים את המפה', detail: 'כללי התרגיל מציעים נקודות לבירור; אתם בוחרים צעד' },
           ]}
         />
 
-        <h3 className="section-title">📦 בחר תרחיש מוכן</h3>
+        <h3 className="section-title">📦 בחרו תרחיש מוכן</h3>
         <div className="vcl-example-grid">
           {data.starter_examples.map((example) => (
             <button
@@ -207,7 +207,7 @@ export function ValuesLabPage() {
               className="vcl-example-chip"
               onClick={() => startFromExample(example)}
             >
-              <span className="vcl-example-action">פתח תרחיש</span>
+              <span className="vcl-example-action">פתחו תרחיש</span>
               <strong>{example.title}</strong>
               <small>{example.initialStatement}</small>
             </button>
@@ -231,7 +231,7 @@ export function ValuesLabPage() {
                 <button
                   type="button"
                   className="vcl-saved-delete"
-                  aria-label="מחק סשן"
+                  aria-label="מחקו סשן"
                   onClick={() => {
                     const remaining = loadSessions().filter((x) => x.sessionId !== s.sessionId);
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
@@ -361,7 +361,7 @@ export function ValuesLabPage() {
             <p className="muted">"{session.initialStatement}"</p>
           </div>
           <button type="button" className="btn btn-secondary" onClick={closeWorkspace}>
-            בחר תרחיש אחר
+            בחרו תרחיש אחר
           </button>
         </div>
 
@@ -432,7 +432,7 @@ export function ValuesLabPage() {
                 </div>
               </>
             ) : (
-              <p className="muted">התרחיש הזה ריק. בחר תרחיש אחר ממסך הפתיחה.</p>
+              <p className="muted">התרחיש הזה ריק. בחרו תרחיש אחר ממסך הפתיחה.</p>
             )}
           </div>
         )) : (
@@ -502,13 +502,13 @@ export function ValuesLabPage() {
         {showStage(2) && <>
         <div className="vcl-diagnose-bar">
           <button type="button" className="btn btn-primary btn-large" onClick={diagnose}>
-            בדוק את המפה
+            בדקו את המפה
           </button>
         </div>
 
         {hasResult && (
           <div className="vcl-diagnosis-result">
-            <h4>כיוונים לבירור לפי כללי התרגיל</h4><p className="muted">הסימנים נובעים מהכרטיסים ומהבחירות שלך. הם אינם אבחון או קביעה מה חשוב יותר לאדם.</p>{session.diagnosis.length === 0 && <p>לא עלו סימנים בכללים האלה. אפשר להתחיל באחת משאלות הבירור.</p>}
+            <h4>כיוונים לבירור לפי כללי התרגיל</h4><p className="muted">הסימנים נובעים מהכרטיסים ומהבחירות שלכם. הם אינם אבחון או קביעה מה חשוב יותר לאדם.</p>{session.diagnosis.length === 0 && <p>לא עלו סימנים בכללים האלה. אפשר להתחיל באחת משאלות הבירור.</p>}
             {session.diagnosis.map((finding) => {
               const rule = rulesById[finding.id] ?? {
                 label: finding.id,
@@ -547,7 +547,7 @@ export function ValuesLabPage() {
                   {moves.map((move) => (
                     <div className="vcl-move-card" key={move.id}>
                       <strong>{move.label}</strong>
-                      <p>{move.description}</p><button className="btn btn-secondary" aria-pressed={session.nextMoveId === move.id} onClick={() => updateSession((s) => ({ ...s, nextMoveId: move.id }))}>{session.nextMoveId === move.id ? 'נבחר לצעד הבא' : 'בחר לצעד הבא'}</button>
+                      <p>{move.description}</p><button className="btn btn-secondary" aria-pressed={session.nextMoveId === move.id} onClick={() => updateSession((s) => ({ ...s, nextMoveId: move.id }))}>{session.nextMoveId === move.id ? 'נבחר לצעד הבא' : 'בחרו לצעד הבא'}</button>
                     </div>
                   ))}
                 </div>
@@ -556,7 +556,7 @@ export function ValuesLabPage() {
           </div>
         )}
 
-        <section className="card learning-transfer"><h4>מה תבדוק מכאן?</h4><label htmlFor="vcl-next-step">צעד אחד ומועד — על בסיס ההחלטה שלך</label><input id="vcl-next-step" value={session.nextStep ?? ''} onChange={(e) => updateSession((s) => ({ ...s, nextStep: e.target.value }))} placeholder="למשל: לבדוק מחר מה באמת נדרש ומי יכול לאשר זאת" /><p className="learning-muted">זהו תרגיל לבדיקת בחירה. תנאי בטיחות או מגבלה ממשית אינם מתבטלים בגלל דירוג חשיבות.</p></section>
+        <section className="card learning-transfer"><h4>מה תבדוק מכאן?</h4><label htmlFor="vcl-next-step">צעד אחד ומועד — על בסיס ההחלטה שלכם</label><input id="vcl-next-step" value={session.nextStep ?? ''} onChange={(e) => updateSession((s) => ({ ...s, nextStep: e.target.value }))} placeholder="למשל: לבדוק מחר מה באמת נדרש ומי יכול לאשר זאת" /><p className="learning-muted">זהו תרגיל לבדיקת בחירה. תנאי בטיחות או מגבלה ממשית אינם מתבטלים בגלל דירוג חשיבות.</p></section>
         <div className="action-buttons">
           {isMobile && <button type="button" className="btn btn-secondary" onClick={() => goToStep(TRADEOFF_STEP)}>הקודם</button>}
           <button
@@ -567,9 +567,9 @@ export function ValuesLabPage() {
               showHint('הסשן נשמר. אפשר לחזור אליו ממסך הפתיחה.');
             }}
           >
-            שמור סשן
+            שמרו סשן
           </button>
-          <button type="button" className="btn btn-primary" onClick={finish}>סיים וסכם</button>
+          <button type="button" className="btn btn-primary" onClick={finish}>סיום וסיכום</button>
         </div>
         </>}
 
@@ -578,7 +578,7 @@ export function ValuesLabPage() {
             <h4>✅ סיכום: {session.mainDesire}</h4>
             <dl>
               <div>
-                <dt>המהלך שבחרת</dt>
+                <dt>המהלך שבחרתם</dt>
                 <dd>{chosenMove ? chosenMove.label : 'עדיין לא נבחר מהלך. אפשר לחזור לבדיקת המפה ולבחור אחד.'}</dd>
               </div>
               <div>
@@ -606,7 +606,7 @@ export function ValuesLabPage() {
         {!questionsInResult && <div className="side-card">
           <h4>❓ שאלות מטה-מודל</h4>
           {questions.length === 0 ? (
-            <p className="muted">בחר תרחיש כדי לקבל שאלות מותאמות.</p>
+            <p className="muted">בחרו תרחיש כדי לקבל שאלות מותאמות.</p>
           ) : (
             <ul className="meta-list">
               {questions.map((q) => (
@@ -691,7 +691,7 @@ function TradeoffForm({
         className="btn btn-secondary"
         onClick={() => {
           if (!a || !b || a === b) {
-            showHint('בחר שני תנאים שונים');
+            showHint('בחרו שני תנאים שונים');
             return;
           }
           onAdd(a, b);
@@ -699,7 +699,7 @@ function TradeoffForm({
           setB('');
         }}
       >
-        סמן התנגשות
+        סמנו התנגשות
       </button>
     </div>
   );

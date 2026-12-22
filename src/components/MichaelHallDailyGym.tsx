@@ -297,7 +297,7 @@ export function MichaelHallDailyGym() {
             value={note}
             onChange={(event) => updateNote(event.target.value)}
             rows={5}
-            placeholder="מה ראית, ניסית או הבנת היום?"
+            placeholder="מה ראיתם, ניסיתם או הבנתם היום?"
           />
 
           <p className="daily-source-note">{card.sourceNoteHe}</p>
@@ -333,13 +333,13 @@ export function MichaelHallDailyGym() {
           >
             כרטיס קודם
           </button>
-          <label>בחר כרטיס<select aria-label="בחירת כרטיס יומי" value={card.id} onChange={(e) => goToIndex(michaelHallDailyCards.findIndex((item) => item.id === e.target.value))}>{michaelHallDailyCards.map((item) => <option key={item.id} value={item.id}>{item.dayIndex}. {item.titleHe}</option>)}</select></label>
-          {!isCompleted && <p className="learning-muted">סמן לפחות שתי פעולות שניסית לפני השלמה. ההערות נשמרות בדפדפן; אין צורך לכתוב פרטים מזהים.</p>}
+          <label>בחרו כרטיס<select aria-label="בחירת כרטיס יומי" value={card.id} onChange={(e) => goToIndex(michaelHallDailyCards.findIndex((item) => item.id === e.target.value))}>{michaelHallDailyCards.map((item) => <option key={item.id} value={item.id}>{item.dayIndex}. {item.titleHe}</option>)}</select></label>
+          {!isCompleted && <p className="learning-muted">סמנו לפחות שתי פעולות שניסיתם לפני השלמה. ההערות נשמרות בדפדפן; אין צורך לכתוב פרטים מזהים.</p>}
         </div>
 
         {isCompleted && (
           <section ref={doneRef} className="daily-done-card" aria-label="סיכום האימון היומי" role="status">
-            <h3>{completedToday ? '✓ סיימת להיום' : '✓ הכרטיס הזה הושלם'}</h3>
+            <h3>{completedToday ? '✓ סיימתם להיום' : '✓ הכרטיס הזה הושלם'}</h3>
             <p>
               תרגלת את <strong>{card.titleHe}</strong>
               {completedToday && gymState.streakCount > 1 ? ` · ${gymState.streakCount} ימים ברצף` : ''}
@@ -349,7 +349,7 @@ export function MichaelHallDailyGym() {
                 {practised.map((exercise) => <li key={exercise}>{exercise}</li>)}
               </ul>
             )}
-            {note.trim() && <p className="daily-done-note">ההערה שלך: {note.trim()}</p>}
+            {note.trim() && <p className="daily-done-note">ההערה שלכם: {note.trim()}</p>}
             {nextCard && nextCard.id !== card.id && (
               <p className="daily-done-next">
                 {completedToday ? 'מחר' : 'הבא בתור'}: כרטיס {nextCard.dayIndex}, <strong>{nextCard.titleHe}</strong>
@@ -371,7 +371,7 @@ export function MichaelHallDailyGym() {
         <div className="side-card">
           <h4>איך עובדים עם זה?</h4>
           <p className="muted">
-            קרא רק את התמצית, ענה על השאלה, בצע שתי פעולות לפחות, ואז כתוב
+            קראו רק את התמצית, ענו על השאלה, בצעו שתי פעולות לפחות, ואז כתבו
             הערה קצרה משלך.
           </p>
         </div>

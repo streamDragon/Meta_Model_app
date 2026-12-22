@@ -21,7 +21,7 @@ const scenario = CONVERSATION_SCENARIOS[0];
 function open() {
   render(<App />);
   const section = document.getElementById('conversation')!;
-  fireEvent.click(within(section).getByRole('button', { name: 'תרגל: ' + scenario.title }));
+  fireEvent.click(within(section).getByRole('button', { name: 'מתחילים: ' + scenario.title }));
   return section;
 }
 function act(section: HTMLElement) {
@@ -53,9 +53,9 @@ describe('therapist mind conversation training', () => {
     expect(within(section).getByText(/אתם מתרחקים ממנו/)).toBeTruthy();
     const beforeRepair = Number(within(section).getByRole('meter').getAttribute('aria-valuenow'));
     expect(beforeRepair).toBeLessThan(STARTING_CONNECTION);
-    fireEvent.click(within(section).getByRole('button', { name: /נסה לתקן/ }));
+    fireEvent.click(within(section).getByRole('button', { name: /נסו לתקן/ }));
     expect(within(section).getByRole('meter').getAttribute('aria-valuenow')).toBe(String(beforeRepair));
-    const repairPanel = within(section).getByRole('group', { name: 'בחר משפט תיקון' });
+    const repairPanel = within(section).getByRole('group', { name: 'בחרו משפט תיקון' });
     fireEvent.click(within(repairPanel).getByRole('button', { name: /הלכתי מהר מדי/ }));
     const afterRepair = Number(within(section).getByRole('meter').getAttribute('aria-valuenow'));
     expect(afterRepair).toBeGreaterThan(beforeRepair);
@@ -65,15 +65,15 @@ describe('therapist mind conversation training', () => {
     expect(within(section).getByRole('progressbar').getAttribute('aria-valuenow')).toBe('1');
     act(section);
     fireEvent.click(within(section).getByRole('button', { name: scenario.turns[1].options[0].text }));
-    fireEvent.click(within(section).getByRole('button', { name: 'סיים את האימון' }));
-    expect(within(section).getByText('מסלול הקשר שלך')).toBeTruthy();
+    fireEvent.click(within(section).getByRole('button', { name: 'סיימו את האימון' }));
+    expect(within(section).getByText('מסלול הקשר שלכם')).toBeTruthy();
     expect(within(section).getByRole('img', { name: /^בתחילת השיחה/ })).toBeTruthy();
     expect(within(section).getByRole('img', { name: /^בסוף השיחה/ })).toBeTruthy();
     const saved = localStorage.getItem(LEARNING_KEY)!;
     expect(JSON.parse(saved).sessions[0].results[0].quality).toBe('unhelpful');
     expect(JSON.parse(localStorage.getItem('userProgress')!).xp).toBe(10);
     expect(within(section).getByRole('progressbar').getAttribute('aria-valuenow')).toBe('2');
-    const recap = within(section).getByRole('list', { name: 'מה בחרת בכל מהלך' });
+    const recap = within(section).getByRole('list', { name: 'מה בחרתם בכל מהלך' });
     const items = within(recap).getAllByRole('listitem');
     expect(items).toHaveLength(2);
     expect(items[0].textContent).toContain(scenario.turns[0].options[2].text);
@@ -86,10 +86,10 @@ describe('therapist mind conversation training', () => {
     act(section);
     fireEvent.click(within(section).getByRole('button', { name: scenario.turns[0].options[2].text }));
     const score = Number(within(section).getByRole('meter').getAttribute('aria-valuenow'));
-    fireEvent.click(within(section).getByRole('button', { name: /נסה לתקן/ }));
-    fireEvent.click(within(section).getByRole('group', { name: 'בחר משפט תיקון' }).querySelectorAll('button')[2]);
+    fireEvent.click(within(section).getByRole('button', { name: /נסו לתקן/ }));
+    fireEvent.click(within(section).getByRole('group', { name: 'בחרו משפט תיקון' }).querySelectorAll('button')[2]);
     expect(Number(within(section).getByRole('meter').getAttribute('aria-valuenow'))).toBeLessThan(score);
-    expect(within(section).queryByRole('button', { name: /נסה לתקן/ })).toBeNull();
+    expect(within(section).queryByRole('button', { name: /נסו לתקן/ })).toBeNull();
     expect(within(section).getByText(/גם ניסיון תיקון לא מבטיח שיפור/)).toBeTruthy();
   });
 
@@ -99,10 +99,10 @@ describe('therapist mind conversation training', () => {
     const dialog = within(section).getByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: /ניסוח/ }));
     fireEvent.change(within(dialog).getByLabelText(/טיוטה פרטית/), { target: { value: 'secret language' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'סגור חשיבה' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'סגירת החשיבה' }));
     fireEvent.click(within(section).getByRole('button', { name: 'עזוב את האימון' }));
     expect(localStorage.getItem(LEARNING_KEY)).toBeNull();
-    expect(within(section).getByRole('button', { name: 'מתחילים' })).toBeTruthy();
+    expect(within(section).getByRole('button', { name: /^מתחילים/ })).toBeTruthy();
   });
 
   it('preserves mobile navigation and completing with two helpful moves', () => {
@@ -111,9 +111,9 @@ describe('therapist mind conversation training', () => {
     for (const [index, turn] of scenario.turns.entries()) {
       act(section);
       fireEvent.click(within(section).getByRole('button', { name: turn.options.find((option) => option.quality === 'helpful')!.text }));
-      fireEvent.click(within(section).getByRole('button', { name: index === 1 ? 'סיים את האימון' : 'המשך השיחה' }));
+      fireEvent.click(within(section).getByRole('button', { name: index === 1 ? 'סיימו את האימון' : 'המשך השיחה' }));
     }
-    expect(within(section).getByText('מסלול הקשר שלך')).toBeTruthy();
+    expect(within(section).getByText('מסלול הקשר שלכם')).toBeTruthy();
     const mobileNav = screen.getByLabelText('ניווט מהיר במובייל');
     expect(within(mobileNav).getAllByRole('button')).toHaveLength(5);
     fireEvent.click(within(mobileNav).getByRole('button', { name: /בית/ }));

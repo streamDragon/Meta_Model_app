@@ -116,7 +116,7 @@ export function LegacyToolsPage() {
         <span aria-hidden="true">🧰</span>
         <div>
           <h2>כלים נוספים</h2>
-          <p>בחר לפי המיומנות. כל כלי כאן הוא תרגיל נפרד עם מנגנון משלו.</p>
+          <p>בחרו לפי המיומנות. כל כלי כאן הוא תרגיל נפרד עם מנגנון משלו.</p>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export function LegacyToolsPage() {
           <strong>מטרה:</strong> להעמיק במבנה, בניסוח ובהקשר.
         </span>
         <span>
-          <strong>תוצר:</strong> אימון ממוקד במיומנות שבחרת.
+          <strong>תוצר:</strong> אימון ממוקד במיומנות שבחרתם.
         </span>
       </div>
 
@@ -147,7 +147,7 @@ export function LegacyToolsPage() {
                 <strong style={{ fontSize: 'inherit' }}>מתי: </strong>
                 {tool.whenToUse}
               </p>
-              <a className="legacy-tool-action" href={tool.href}>פתח כלי ←</a>
+              <a className="legacy-tool-action" href={tool.href}>פתחו כלי ←</a>
               {related && (
                 <a href={related.route} style={{ fontSize: 'var(--fs-sm)' }}>
                   קשור למסלול הראשי: {related.navLabel}

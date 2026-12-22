@@ -22,15 +22,15 @@ describe('ThoughtMap mobile wizard', () => {
     expect(screen.getByText('לא נלחמים במחשבה. פותחים אותה.')).toBeTruthy();
     expect(screen.queryByLabelText('מה קרה סביב זה?')).toBeNull();
 
-    expect(screen.getByLabelText('משפט שתפס אותך')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'המשך להקשר' }));
+    expect(screen.getByLabelText('משפט שתפס אתכם')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'המשיכו להקשר' }));
     expect(screen.getByText('הקשר ותחושה')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'פתח למפת מחשבה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'פתחו למפת מחשבה' }));
     expect(screen.getByText("חייב / לא יכול")).toBeTruthy();
     expect(screen.getByText(/מי זה "כולם"/)).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('button', { name: 'שמור מפת מחשבה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'שמרו מפת מחשבה' }));
     expect(onAward).toHaveBeenCalledWith(XP_REWARDS.thoughtMapComplete);
     expect(onSaved).toHaveBeenCalledTimes(1);
     expect(JSON.parse(window.localStorage.getItem('cbtSessions') ?? '[]')).toHaveLength(1);
@@ -64,8 +64,8 @@ describe('thought map tag labels', () => {
 
   it('never shows raw English tags on the map', () => {
     render(<ThoughtMap onAward={vi.fn()} onSaved={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText('משפט שתפס אותך'), { target: { value: 'אני צריך שכולם יאהבו אותי, אחרת אני לא מסוגל.' } });
-    fireEvent.click(screen.getByRole('button', { name: 'פתח למפת מחשבה' }));
+    fireEvent.change(screen.getByLabelText('משפט שתפס אתכם'), { target: { value: 'אני צריך שכולם יאהבו אותי, אחרת אני לא מסוגל.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'פתחו למפת מחשבה' }));
     const chips = Array.from(document.querySelectorAll('.cbt-chip-group .chip')).map((chip) => chip.textContent ?? '');
     expect(chips.length).toBeGreaterThan(0);
     for (const chip of chips) expect(chip).not.toMatch(/[a-z]{3,}/i);

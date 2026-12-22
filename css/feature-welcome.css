@@ -62,7 +62,7 @@
 .fw-card__kicker {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #5e737a;
+  color: #5a6e75;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: block;
@@ -94,7 +94,7 @@
 .fw-example__label {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #809ca6;
+  color: #5b6f76;
   display: block;
   margin-bottom: 6px;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
 
 .fw-example__note {
   font-size: 0.8rem;
-  color: #5e737a;
+  color: #5a6e75;
   margin: 0;
   font-style: italic;
 }

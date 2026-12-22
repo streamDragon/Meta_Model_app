@@ -55,14 +55,14 @@ function WordConsole({ item, notches, onMove }: { item: LeverCase; notches: read
   return (
     <div className="lever-board">
       {item.words.map((word, index) => (
-        <Lever key={word.pattern + index} label={word.notches[0]} max={2} value={notches[index]} valueText={word.notches[notches[index]]}
+        <Lever key={word.pattern + index} label={word.question} max={2} value={notches[index]} valueText={word.notches[notches[index]]}
           onChange={(value) => onMove(index, value as Notch)}>
           <div className="notches">
             {word.notches.map((text, notch) => (
               <button type="button" key={text} aria-pressed={notches[index] === notch} onClick={() => onMove(index, notch as Notch)}>{text}</button>
             ))}
           </div>
-          <p className="lever-question"><strong>{word.question}</strong><span>{word.pattern}</span></p>
+          <p className="lever-pattern">{word.pattern}</p>
         </Lever>
       ))}
     </div>

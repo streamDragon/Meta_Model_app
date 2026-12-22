@@ -6,7 +6,7 @@ import { PRISM_LEVELS, type PivotRecommendation, type PrismSession } from '../ty
 // - otherwise the level with the most answers, ties broken toward lower levels.
 export function computePivotRecommendation(session: PrismSession): PivotRecommendation {
   if (session.preferredPivot && session.answers.some((a) => a.level === session.preferredPivot)) {
-    return { pivot: session.preferredPivot, reason: 'זו נקודת ההתחלה שבחרת מתוך המפה. בדוק אם השאלה מאפשרת בירור או צעד קטן שמתאים למצב.' };
+    return { pivot: session.preferredPivot, reason: 'זו נקודת ההתחלה שבחרתם מתוך המפה. בדקו אם השאלה מאפשרת בירור או צעד קטן שמתאים למצב.' };
   }
   const counts: Record<string, number> = Object.fromEntries(
     PRISM_LEVELS.map((level) => [level.id, 0]),

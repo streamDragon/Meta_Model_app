@@ -118,9 +118,9 @@ export function PrismLabPage() {
 
   const recoveryQuestion = (levelId: string): string => {
     const choiceId = choices[levelId];
-    if (!choiceId) return 'בחר מה מתאים למשפט שלך כדי לראות שאלת בירור.';
+    if (!choiceId) return 'בחרו מה מתאים למשפט שלכם כדי לראות שאלת בירור.';
     const choice = (pack.levels[levelId] ?? []).find((c) => c.id === choiceId);
-    return choice?.question ?? 'בחר מה מתאים למשפט שלך כדי לראות שאלת בירור.';
+    return choice?.question ?? 'בחרו מה מתאים למשפט שלכם כדי לראות שאלת בירור.';
   };
 
   const collectAnswers = (): PrismAnswer[] =>
@@ -165,7 +165,7 @@ export function PrismLabPage() {
       <div className="card">
         <h2>🔍 מעבדת פריזמות</h2>
         <p>
-          כשאותו משפט חוזר בלי לקדם אותך, בחר עדשה, כתוב את המשפט ובדוק איזו שאלה כדאי לשאול. אין צורך למלא את כל השכבות.
+          כשאותו משפט חוזר בלי לקדם אתכם, בחרו עדשה, כתבו את המשפט ובדקו איזו שאלה כדאי לשאול. אין צורך למלא את כל השכבות.
         </p>
 
         <div className="feature-brief">
@@ -207,7 +207,7 @@ export function PrismLabPage() {
                 className="btn prism-open-btn"
                 onClick={() => openPrism(p.id)}
               >
-                בחר פריזמה
+                בחרו פריזמה
               </button>
             </div>
           ))}
@@ -216,7 +216,7 @@ export function PrismLabPage() {
         {savedSessions.length > 0 && (
           <div className="saved-sessions">
             <h3>🗂️ סשנים שמורים</h3>
-            <p className="muted">עשרת המיפויים האחרונים שלך — לסקירה חוזרת ולייצוא.</p>
+            <p className="muted">עשרת המיפויים האחרונים שלכם — לסקירה חוזרת ולייצוא.</p>
             {savedSessions.map((s) => (
               <div className="saved-session-row" key={s.datetime}>
                 <div>
@@ -237,7 +237,7 @@ export function PrismLabPage() {
             ))}
             <div className="step-buttons">
               <button type="button" className="btn btn-secondary" onClick={() => exportSessions()}>
-                📥 ייצא הכל JSON
+                📥 הורדת כל המפות
               </button>
             </div>
           </div>
@@ -264,10 +264,10 @@ export function PrismLabPage() {
 
         <div className="mapping-form">
           <label htmlFor="prism-statement">על איזה משפט עובדים?</label>
-          <textarea id="prism-statement" value={statement} onChange={(e) => setStatement(e.target.value)} rows={3} placeholder="כתוב משפט והקשר קצר, או טען דוגמה" />
-          <button className="btn btn-secondary" onClick={() => setStatement(prism.examples[0] ?? '')}>טען דוגמה לתרגול</button>
+          <textarea id="prism-statement" value={statement} onChange={(e) => setStatement(e.target.value)} rows={3} placeholder="כתבו משפט והקשר קצר, או טענו דוגמה" />
+          <button className="btn btn-secondary" onClick={() => setStatement(prism.examples[0] ?? '')}>טענו דוגמה לתרגול</button>
           <p className="muted">
-            בחר רק שכבות שרלוונטיות למשפט. אלו רמות הקשר–התנהגות–יכולת–אמונה–זהות; הן אינן טבלת ברין. שאלות מוכנות הן הצעה לבירור, ולא קביעה על האדם.
+            בחרו רק שכבות שרלוונטיות למשפט. אלו רמות הקשר–התנהגות–יכולת–אמונה–זהות; הן אינן טבלת ברין. שאלות מוכנות הן הצעה לבירור, ולא קביעה על האדם.
           </p>
           <div className="prism-accordion" aria-label="סריקת חמש שכבות">
             <div className="prism-accordion-head">
@@ -298,7 +298,7 @@ export function PrismLabPage() {
                       setChoices((c) => ({ ...c, [level.id]: e.target.value }))
                     }
                   >
-                    <option value="">בחר אם רלוונטי</option>
+                    <option value="">בחרו אם רלוונטי</option>
                     {(pack.levels[level.id] ?? []).map((choice) => (
                       <option key={choice.id} value={choice.id}>
                         {choice.label}
@@ -313,7 +313,7 @@ export function PrismLabPage() {
             ))}
           </div>
 
-          <label htmlFor="prism-entry">מאיפה תרצה להתחיל?</label>
+          <label htmlFor="prism-entry">מאיפה תרצו להתחיל?</label>
           <select id="prism-entry" value={preferredPivot} onChange={(e) => setPreferredPivot(e.target.value as PrismAnswer['level'])}><option value="">הצע נקודת התחלה לפי המפה</option>{PRISM_LEVELS.filter((level) => choices[level.id]).map((level) => <option key={level.id} value={level.id}>{level.label}</option>)}</select>
           <details className="feature-details"><summary>עד כמה נוח לעבוד עם המשפט? (דיווח עצמי, רשות)</summary>
           <div className="q-card">
@@ -344,10 +344,10 @@ export function PrismLabPage() {
           </details>
           <div className="step-buttons">
             <button type="button" className="btn btn-secondary" onClick={backToLibrary}>
-              → חזור לספריה
+              → חזרה לספריה
             </button>
             <button type="button" className="btn btn-primary" disabled={!statement.trim() || collectAnswers().length === 0} onClick={handleSubmit}>
-              בחר נקודת התחלה
+              בחרו נקודת התחלה
             </button>
           </div>
         </div>
@@ -402,8 +402,8 @@ export function PrismLabPage() {
                 if (savedDatetime.current === result.session.datetime) return;
                 savedDatetime.current = result.session.datetime;
                 saveSession(result.session, result.recommendation); setSavedSessions(loadSavedSessions()); setSavedResult(true);
-              }}>{savedResult ? 'המפה נשמרה בדפדפן' : 'שמור את המפה בדפדפן'}</button>
-              <button type="button" className="btn btn-secondary" onClick={() => exportSessions({ ...result.session, recommendation: result.recommendation })}>ייצא את המפה הזו</button>
+              }}>{savedResult ? 'המפה נשמרה בדפדפן' : 'שמרו את המפה בדפדפן'}</button>
+              <button type="button" className="btn btn-secondary" onClick={() => exportSessions({ ...result.session, recommendation: result.recommendation })}>ייצאו את המפה הזו</button>
             </div>
             <div className="prism-next-actions" aria-label="מה עכשיו?">
               <button type="button" className="btn btn-primary" onClick={newStatement}>משפט חדש</button>

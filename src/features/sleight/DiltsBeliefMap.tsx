@@ -176,8 +176,8 @@ export function BeliefDiagram({
                 : 'אין עדיין מדידת ודאות לאחר המהלך הזה'}
             </span>
           </div>
-          {onChoose && <button className="btn btn-primary" type="button" onClick={() => onChoose(detail)}>בחר את המהלך לשיחה</button>}
-          <button className="som-diagram-dismiss" type="button" aria-label="סגור פרטי מהלך" onClick={() => setDetailId(null)}>×</button>
+          {onChoose && <button className="btn btn-primary" type="button" onClick={() => onChoose(detail)}>בחרו את המהלך לשיחה</button>}
+          <button className="som-diagram-dismiss" type="button" aria-label="סגירת פרטי המהלך" onClick={() => setDetailId(null)}>×</button>
         </div>
       )}
       <p className="som-diagram-explainer">

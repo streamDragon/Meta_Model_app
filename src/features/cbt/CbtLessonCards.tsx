@@ -32,7 +32,7 @@ export function CbtLessonCards({ onAward }: { onAward: (amount: number) => void 
             className="btn btn-secondary"
             disabled={completed.includes(lesson.id)} onClick={() => complete(lesson.id)}
           >
-            {completed.includes(lesson.id) ? 'נלמד' : 'סמן כשיעור שנלמד'}
+            {completed.includes(lesson.id) ? 'נלמד' : 'סמנו כשיעור שנלמד'}
           </button>
         </article>
       ))}

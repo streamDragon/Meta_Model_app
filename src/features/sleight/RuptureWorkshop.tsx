@@ -79,7 +79,7 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
   return <div className={standalone ? 'som-rupture-route' : 'som-scrim'}>
     <section className="som-rupture som-workshop som-rupture-full" role={standalone ? 'region' : 'dialog'} aria-modal={standalone ? undefined : true} aria-label="סדנת פיצוצים והתנגדויות">
       <div className="som-workshop-header">
-        <div><small>סדנת פיצוצים והתנגדויות · אימון עצמאי</small><h2>כשהשיחה נשברת, מה תעשה?</h2></div>
+        <div><small>סדנת פיצוצים והתנגדויות · אימון עצמאי</small><h2>כשהשיחה נשברת, מה תעשו?</h2></div>
         <button className="btn btn-secondary" type="button" onClick={onReturn}>חזרה</button>
       </div>
       <p>לפני שמשנים עוד אמונה בודקים אם הקושי הוא בטענה, במשימה או בקשר.</p>
@@ -90,7 +90,7 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
       </div>
       <div className="som-rupture-speech"><small>האדם אומר</small><blockquote>{scenario.person}</blockquote></div>
       <p>{scenario.explanation}</p>
-      <h3>בחר איך תגיב</h3>
+      <h3>בחרו איך תגיבו</h3>
       <div className="som-rupture-options">
         {scenario.options.map((item, i) =>
           <button type="button" key={item.title} disabled={choiceIndex !== null} onClick={() => { setChoiceIndex(i); setCheck(null); }}>
@@ -116,7 +116,7 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
               : '״נוכל לסיים כאן להיום ולבדוק בהמשך איך תרצה להמשיך.״ בשיחה אמיתית צריך לוודא סיום בטוח.'}</p>
           <button className="btn btn-primary" type="button" onClick={check === 'stop' ? onStop : onReturn}>{check === 'stop' ? 'לסיים' : 'חזרה לשיחה'}</button>
         </div>}
-        <button className="btn btn-secondary" type="button" onClick={() => { setChoiceIndex(null); setCheck(null); }}>נסה תגובה אחרת</button>
+        <button className="btn btn-secondary" type="button" onClick={() => { setChoiceIndex(null); setCheck(null); }}>נסו תגובה אחרת</button>
       </div>}
       <p className="som-rupture-smallprint">תרגול דיאלוג עם דמויות בדיוניות; תגובות אינן ניבוי של בני אדם. אפשר לתרגל בחירה בהפסקה או אי־הסכמה, ולא רק שכנוע.</p>
     </section>

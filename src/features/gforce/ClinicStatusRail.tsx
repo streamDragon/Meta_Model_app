@@ -69,7 +69,7 @@ export function ClinicStatusRail({
           key={id}
           type="button"
           className={`clinic-rail-meter ${openMeter === id ? 'is-selected' : ''}`}
-          aria-label={`${title}: ${value} מתוך 5. לחץ לפירוט`}
+          aria-label={`${title}: ${value} מתוך 5. לחצו לפירוט`}
           aria-expanded={openMeter === id}
           aria-controls="clinic-metrics-drawer"
           ref={el => { triggers.current[id] = el; }}
@@ -88,12 +88,12 @@ export function ClinicStatusRail({
         type="button"
         tabIndex={-1}
         className="clinic-meters-scrim"
-        aria-label="סגור מדדים"
+        aria-label="סגירת המדדים"
         onClick={close}
       />
       <section
         id="clinic-metrics-drawer"
-        className="clinic-metrics-drawer"
+        className="clinic-meters-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="פירוט מדדי השיחה"
@@ -103,7 +103,7 @@ export function ClinicStatusRail({
             <span className="clinic-kicker">מבט מהיר, בלי לעצור את המשחק</span>
             <h3>🎛️ מדדי השיחה</h3>
           </div>
-          <button type="button" ref={closeButton} onClick={close} className="clinic-meter-close" aria-label="סגור פירוט מדדים">✕</button>
+          <button type="button" ref={closeButton} onClick={close} className="clinic-meter-close" aria-label="סגירת פירוט המדדים">✕</button>
         </div>
         <p className="clinic-note">מדדים של סימולציה בדיונית בלבד, לא מדידה פסיכולוגית של אדם.</p>
         <div className="clinic-drawer-meters">
@@ -140,7 +140,7 @@ export function ClinicStatusRail({
           <button type="button" className="clinic-outline" onClick={() => { close(); onAsk('repair'); }}>🤝 לבדוק קשר ולתקן</button>
           <button type="button" className="clinic-outline" onClick={() => { close(); onAsk('return-goal'); }}>↶ לחזור למטרה</button>
           <button type="button" className="clinic-outline" onClick={() => setShowMap(value => !value)} aria-expanded={showMap}>
-            🗺️ {showMap ? 'סגור סיכום מפה' : 'בדוק את המפה שנחשפה'}
+            🗺️ {showMap ? 'סגרו סיכום מפה' : 'בדקו את המפה שנחשפה'}
           </button>
         </div>
         {showMap && <div className="clinic-meters-map-summary">

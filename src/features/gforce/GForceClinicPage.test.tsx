@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import rail from './ClinicStatusRail.tsx?raw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render as rtlRender, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
@@ -12,7 +13,7 @@ afterEach(cleanup);
 describe('Clinic gameplay', () => {
   it('starts with a fictional case rather than asking the learner to organize personal life', () => {
     render(<GForceClinicPage />);
-    expect(screen.getByText('אתה המטפל. איך תתחיל?')).toBeTruthy();
+    expect(screen.getByText('אתם המטפלים. איך תתחילו?')).toBeTruthy();
     expect(screen.getByText(/דמות בדיונית|אדם בדיוני/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /כניסה לפגישה/ })).toBeTruthy();
   });
@@ -47,7 +48,7 @@ describe('Clinic gameplay', () => {
     const latest = screen.getByTestId('clinic-latest-answer');
     expect(latest.textContent).toContain('אני רואה אריחים פנויים');
     expect(latest.textContent).not.toContain('תודה שאתה לא ישר נותן לי רשימה');
-    expect(screen.getByRole('button', { name: /הצג 1 חילופי דברים קודמים/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /הציגו 1 חילופי דברים קודמים/ })).toBeTruthy();
   });
 
   it('renders compact clickable gauges and opens and closes their detail drawer', () => {
@@ -57,8 +58,14 @@ describe('Clinic gameplay', () => {
     expect(screen.queryByRole('dialog', { name: /פירוט מדדי השיחה/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /קשר: 3 מתוך 5/ }));
     expect(screen.getByRole('dialog', { name: /פירוט מדדי השיחה/ })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'סגור פירוט מדדים' }));
+    fireEvent.click(screen.getByRole('button', { name: 'סגירת פירוט המדדים' }));
     expect(screen.queryByRole('dialog', { name: /פירוט מדדי השיחה/ })).toBeNull();
   });
 
+});
+
+describe('Clinic drawer styling', () => {
+  it('uses the class its stylesheet defines, so it opens above the scrim', () => {
+    expect(rail).toContain('className="clinic-meters-drawer"');
+  });
 });

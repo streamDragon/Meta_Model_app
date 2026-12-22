@@ -6,7 +6,7 @@
   var STYLE_ID = 'agreement-radar-style';
   var SEGMENT_ORDER = ['camera', 'sequence', 'trigger', 'protection', 'mechanism', 'detailed'];
   var SEGMENT_META = Object.freeze({
-    camera: { label: 'מה שמצלמה רואה', color: '#1f6fd0' },
+    camera: { label: 'מה שמצלמה רואה', color: '#1d69c6' },
     sequence: { label: 'שלבים', color: '#0b8a7a' },
     trigger: { label: 'טריגר', color: '#f59e0b' },
     protection: { label: 'הגנה', color: '#bf58b9' },

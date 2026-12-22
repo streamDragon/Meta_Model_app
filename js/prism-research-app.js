@@ -238,7 +238,7 @@
         const wrappedVariants = [];
         if (shortSelection) {
             wrappedVariants.push(`כשאת/ה אומר/ת "${shortSelection}" - ${firstBase}`);
-            wrappedVariants.push(`בוא/י נדייק את "${shortSelection}": ${firstBase}`);
+            wrappedVariants.push(`בואו נדייק את "${shortSelection}": ${firstBase}`);
             wrappedVariants.push(`כדי להבין את "${shortSelection}" טוב יותר: ${firstBase}`);
         }
         if (shortContext) {
@@ -303,7 +303,7 @@
         resetSelection();
         resetPendingQa();
         state.lastReport = null;
-        state.uiMessage = 'נוצר סשן חדש. סמן/י קטע ובחר/י פריזמה.';
+        state.uiMessage = 'נוצר סשן חדש. סמנו קטע ובחרו פריזמה.';
         state.baseStoryDraft = normalizedBaseStory || DEMO_STORY;
         syncTokens();
         persistState();
@@ -342,7 +342,7 @@
 
     function selectTokenByVisualIndex(visualIndex) {
         if (state.pendingNodeId) {
-            state.uiMessage = 'בחר/י קודם חזור לבסיס או המשך מהתשובה.';
+            state.uiMessage = 'בחרו קודם חזור לבסיס או המשך מהתשובה.';
             render();
             return;
         }
@@ -354,7 +354,7 @@
             updateSelectionFromTokenRange(state.selectionAnchorTokenIndex, visualIndex);
             state.selectionAnchorTokenIndex = null;
             state.selectionAwaitingEnd = false;
-            state.uiMessage = 'הסימון עודכן. עכשיו בחר/י קטגוריה לשונית-לוגית.';
+            state.uiMessage = 'הסימון עודכן. עכשיו בחרו קטגוריה לשונית-לוגית.';
         } else {
             updateSelectionFromTokenRange(visualIndex, visualIndex);
             state.selectionAnchorTokenIndex = visualIndex;
@@ -374,7 +374,7 @@
         const category = getCategory(categoryId);
         if (!category) return;
         if (state.pendingNodeId) {
-            state.uiMessage = 'קיים צעד פתוח. בחר/י חזור לבסיס או המשך מהתשובה לפני שאלה נוספת.';
+            state.uiMessage = 'קיים צעד פתוח. בחרו חזור לבסיס או המשך מהתשובה לפני שאלה נוספת.';
             render();
             return;
         }
@@ -427,7 +427,7 @@
             generatedSentence: node.generatedSentence
         };
         state.lastReport = null;
-        state.uiMessage = 'נוצר צעד חדש. בחר/י חזור לבסיס או המשך מהתשובה.';
+        state.uiMessage = 'נוצר צעד חדש. בחרו חזור לבסיס או המשך מהתשובה.';
 
         render();
         persistState();
@@ -441,7 +441,7 @@
         syncTokens();
         resetSelection();
         resetPendingQa();
-        state.uiMessage = 'חזרנו לבסיס. סמן/י קטע חדש ובחר/י פריזמה.';
+        state.uiMessage = 'חזרנו לבסיס. סמנו קטע חדש ובחרו פריזמה.';
         render();
         persistState();
     }
@@ -630,7 +630,7 @@
 
     function renderTokenizedContext() {
         const source = String(state.currentContextText || '');
-        if (!source) return '<p class="prm-empty">אין טקסט פעיל. הכנס/י בסיס והתחל/י סשן.</p>';
+        if (!source) return '<p class="prm-empty">אין טקסט פעיל. הכניסו בסיס והתחילו סשן.</p>';
         const tokens = state.tokens;
         const selectableTokenIndices = [];
         tokens.forEach((token, idx) => {
@@ -838,10 +838,10 @@
                     ההסבר המעמיק על כל פריזמה (שאלות / מטרה / פילוסופיה / מלכודות) עבר לדף נפרד כדי לשמור כאן על מסך תרגול נקי.
                 </p>
                 <p class="prm-kicker">
-                    פתח/י את דף קטגוריות ברין מהאפליקציה הראשית כדי ללמוד שכבות תאוריה בלי להעמיס על החקירה עצמה.
+                    פתחו את דף קטגוריות ברין מהאפליקציה הראשית כדי ללמוד שכבות תאוריה בלי להעמיס על החקירה עצמה.
                 </p>
                 <div class="prm-inline-actions">
-                    <a class="prm-small-btn prm-link-btn" href="index.html?tab=categories" target="_blank" rel="noopener">פתח/י קטגוריות ברין (תאוריה)</a>
+                    <a class="prm-small-btn prm-link-btn" href="index.html?tab=categories" target="_blank" rel="noopener">פתחו קטגוריות ברין (תאוריה)</a>
                 </div>
             </section>
         `;

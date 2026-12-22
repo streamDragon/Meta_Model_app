@@ -9,7 +9,7 @@
   --cc-blue: #127790;
   --cc-blue-2: #106479;
   --cc-green: #12738b;
-  --cc-amber: #b45309;
+  --cc-amber: #ab4f09;
   --cc-red: #b91c1c;
   --cc-shadow: 0 18px 40px rgba(11, 26, 29, 0.12);
 }
@@ -310,7 +310,7 @@ body {
 }
 
 .cc-breen-cell.is-focus .cc-cell-code {
-  color: #b45309;
+  color: #ab4f09;
 }
 
 .cc-current-pattern-card {
@@ -1401,7 +1401,7 @@ body {
 
 .cc-settings-section-head p {
   margin: 0;
-  color: #5b787f;
+  color: #557076;
   line-height: 1.45;
   font-size: 0.82rem;
 }
@@ -1500,7 +1500,7 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: #5b787f;
+  color: #557076;
   font-size: 0.78rem;
 }
 
@@ -1561,7 +1561,7 @@ body {
 }
 
 .cc-switch-copy small {
-  color: #5b787f;
+  color: #557076;
 }
 
 .cc-advanced-panel {
@@ -1620,7 +1620,7 @@ body {
 }
 
 .cc-advanced-note {
-  color: #5b787f;
+  color: #557076;
   font-size: 0.82rem;
   line-height: 1.4;
 }
@@ -1680,7 +1680,7 @@ body {
 
 .cc-top-chip span {
   font-size: 0.74rem;
-  color: #5b787f;
+  color: #557076;
 }
 
 .cc-top-chip strong {
@@ -1822,7 +1822,7 @@ body {
 }
 
 .cc-client-card-head small {
-  color: #5b787f;
+  color: #557076;
   font-weight: 700;
 }
 

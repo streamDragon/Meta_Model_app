@@ -1,0 +1,12 @@
+.about-page { max-width: 720px; display: grid; gap: var(--sp-6); line-height: 1.7; }
+.about-page h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+.about-page h3 { font-size: 1.3rem; margin-block-end: var(--sp-2); }
+.about-lead { font-size: 1.2rem; margin-block-start: calc(var(--sp-4) * -1); }
+.about-page p + p, .about-page ol + p, .about-page ul, .about-page details { margin-block-start: var(--sp-3); }
+.about-page a { color: var(--primary); font-weight: 600; }
+.about-steps, .about-page ul { padding-inline-start: 1.4em; display: grid; gap: var(--sp-2); }
+.about-steps li::marker { color: var(--primary); font-weight: 700; }
+.about-page video { display: block; width: 100%; border-radius: 16px; background: #0a303c; }
+.about-limits { background: var(--accent-soft); border-radius: 16px; padding: var(--sp-5); }
+.about-page summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.about-foot { color: var(--ink-soft); font-size: var(--fs-sm); }

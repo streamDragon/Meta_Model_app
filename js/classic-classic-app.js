@@ -885,7 +885,7 @@
             if (state.settingsDrawerOpen && state.session) {
                 state.feedback = {
                     tone: 'info',
-                    text: 'ההגדרות חזרו לברירת המחדל. כדי להחיל אותן על הסשן הפעיל, הפעל/י מחדש.'
+                    text: 'ההגדרות חזרו לברירת המחדל. כדי להחיל אותן על הסשן הפעיל, הפעילו מחדש.'
                 };
             }
             render();
@@ -988,7 +988,7 @@
         const stage = round?.stage || '';
         if (stage === 'question') {
             return {
-                title: 'בחר/י שאלה מתאימה לתבנית',
+                title: 'בחרו שאלה מתאימה לתבנית',
                 desc: 'יש 2 שאלות תקינות מתוך 5. מספיק לבחור אחת טובה כדי לעבור שלב.',
                 kicker: stageLabel(stage)
             };
@@ -996,14 +996,14 @@
         if (stage === 'problem') {
             return {
                 title: 'מה הבעיה בהפרה הזו?',
-                desc: 'בחר/י את התיאור שמתאר מה המבנה הלשוני יוצר במפה.',
+                desc: 'בחרו את התיאור שמתאר מה המבנה הלשוני יוצר במפה.',
                 kicker: stageLabel(stage)
             };
         }
         if (stage === 'goal') {
             return {
                 title: 'מה המטרה / איזה מידע נחפש?',
-                desc: 'בחר/י את יעד המידע המדויק שנרצה להחזיר בשאלת המטה-מודל.',
+                desc: 'בחרו את יעד המידע המדויק שנרצה להחזיר בשאלת המטה-מודל.',
                 kicker: stageLabel(stage)
             };
         }
@@ -1328,7 +1328,7 @@
               <section class="cc-settings-section" data-kind="basic" data-trainer-settings-group="what-to-practice">
                 <div class="cc-settings-section-head">
                   <h3>מה לתרגל</h3>
-                  <p>בחר/י אם לעבוד במצב לימוד עם יותר משוב, או במצב מבחן קצר וישיר.</p>
+                  <p>בחרו אם לעבוד במצב לימוד עם יותר משוב, או במצב מבחן קצר וישיר.</p>
                 </div>
                 <div class="cc-form-block">
                   <div class="cc-form-label">מצב</div>
@@ -1781,7 +1781,7 @@
         const questionText = String(correctQuestion?.text || '').trim();
         if (questionText) return questionText;
         const goalText = String(round?.pattern?.goal?.oneLiner || '').trim();
-        if (goalText) return `כדי לפתוח את המשפט, שאל/י: ${goalText}`;
+        if (goalText) return `כדי לפתוח את המשפט, שאלו: ${goalText}`;
         return 'איזה מידע חסר כאן כדי להפוך את המשפט ליותר מדויק ויותר בר-בדיקה?';
     }
 

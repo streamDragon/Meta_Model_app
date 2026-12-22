@@ -45,9 +45,9 @@ export function BeliefLens() {
         <textarea id="belief-statement" value={statement} onChange={(e) => { setStatement(e.target.value); setSelectedType(''); }} rows={4} />
         <div className="cbt-belief-type">
           <small>כיוון לבדיקה לפי מילות מפתח</small>
-          <strong>{belief?.label ?? 'לא זוהה כיוון — אפשר לבחור בעצמך'}</strong>
+          <strong>{belief?.label ?? 'לא זוהה כיוון — אפשר לבחור לבד'}</strong>
           <span>עדשה אפשרית: {logicalLevel}</span>
-          <label htmlFor="belief-type">איזה נושא מתאים לך?</label><select id="belief-type" value={selectedType} onChange={(e) => setSelectedType(e.target.value)}><option value="">לפי המשפט</option>{BELIEF_TYPES.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}</select>
+          <label htmlFor="belief-type">איזה נושא מתאים לכם?</label><select id="belief-type" value={selectedType} onChange={(e) => setSelectedType(e.target.value)}><option value="">לפי המשפט</option>{BELIEF_TYPES.map((type) => <option key={type.id} value={type.id}>{type.label}</option>)}</select>
         </div>
       </section>
       <section className="cbt-panel">

@@ -36,7 +36,7 @@ export function CbtPracticeDrills({ onAward }: { onAward: (amount: number) => vo
       <section className="cbt-panel">
         <span className="cbt-kicker">אימון מחשבות</span>
         <h3>{item.statementHe}</h3>
-        <p className="muted">בחר את קיצור הדרך המרכזי. אחרי הבחירה נראה גם משפחת מטה-מודל.</p>
+        <p className="muted">בחרו את קיצור הדרך המרכזי. אחרי הבחירה נראה גם משפחת מטה-מודל.</p>
         <div className="cbt-option-grid">
           {options.map((option) => (
             <button

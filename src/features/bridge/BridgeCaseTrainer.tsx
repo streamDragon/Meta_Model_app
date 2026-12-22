@@ -98,7 +98,7 @@ function ChoiceSet({options,onSelect,seed,lesson,scenario}:{
     }
   },[selected,reveal]);
   return <div className="bridge-choice-workspace">
-    <div className="bridge-case-choices" role="group" aria-label="בחר את התגובה המתאימה">
+    <div className="bridge-case-choices" role="group" aria-label="בחרו את התגובה המתאימה">
       {ordered.map((option,index)=>
         <button key={index} type="button" aria-pressed={selected===option}
           disabled={solved} onClick={()=>{setSelected(option);setReveal(false);}}>
@@ -110,7 +110,7 @@ function ChoiceSet({options,onSelect,seed,lesson,scenario}:{
     {!solved&&selected&&<div ref={resultRef} className="bridge-choice-error" role="status">
       <strong>יש כאן משהו שעדיין חסר</strong>
       <p>{selected.feedback}</p>
-      <details className="bridge-evidence"><summary>חזור למה ש{scenario.name} אמר</summary><p>״{lesson.evidence}״</p></details>
+      <details className="bridge-evidence"><summary>חזרו למה ש{scenario.name} אמר</summary><p>״{lesson.evidence}״</p></details>
       <div className="bridge-choice-error-actions">
         <button type="button" onClick={()=>setSelected(null)}>מנסה תשובה אחרת</button>
         <button type="button" onClick={()=>setReveal(true)}>הראה לי את הפענוח</button>
@@ -193,13 +193,13 @@ export function BridgeCaseTrainer({
         <Conversation turns={scenario.dialogue} clientName={scenario.name}/>
       </details>
     </div>}
-    {firstScene&&<div className="bridge-case-picker" role="group" aria-label="בחר מקרה תרגול">
+    {firstScene&&<div className="bridge-case-picker" role="group" aria-label="בחרו מקרה תרגול">
       {BRIDGE_CASES.map(item=><button key={item.id} type="button" aria-pressed={scenario.id===item.id} onClick={()=>changeCase(item.id)}>
         {item.label}
       </button>)}
     </div>}
     {draft.step===0&&<>
-      <div className="bridge-case-heading"><span className="bridge-case-kicker">{scenario.scene} · אתה המטפל</span><h2>משהו בשיחה לא מסתדר...</h2></div>
+      <div className="bridge-case-heading"><span className="bridge-case-kicker">{scenario.scene} · אתם המטפלים</span><h2>משהו בשיחה לא מסתדר...</h2></div>
       <Conversation turns={scenario.dialogue} clientName={scenario.name}/>
       <h3 className="bridge-case-question">איפה המלכוד?</h3>
       <ChoiceSet options={scenario.orOptions} key={scenario.id+'-'+draft.step} seed={orderSeed} lesson={lessonFor(scenario,draft.step)} scenario={scenario} onSelect={option=>choose(option,1,{
@@ -208,7 +208,7 @@ export function BridgeCaseTrainer({
         moments:[scenario.moment],inventorySide:'b',
       })}/>
       <button type="button" className="bridge-case-own" onClick={onOwnStory}>מעדיף להביא מקרה משלי</button>
-      {due.length>0&&<div className="bridge-due"><strong>חזרות שממתינות לך</strong>
+      {due.length>0&&<div className="bridge-due"><strong>חזרות שממתינות לכם</strong>
         {due.slice(0,3).map(entry=><button key={entry.card.id+'-'+entry.day} type="button" onClick={()=>onReview(entry)}>יום {entry.day} · {entry.card.draft.chosenName||'הגשר שלי'}</button>)}
       </div>}
     </>}
@@ -258,11 +258,11 @@ export function BridgeCaseTrainer({
         {speaker:'client',text:scenario.bridgeAnswer},
       ]} clientName={scenario.name}/>
       <h3 className="bridge-case-question">איזה שם יאפשר לו להחזיק את שני הצדדים?</h3>
-      <div className="bridge-case-choices" role="group" aria-label="בחר שם לגשר">
+      <div className="bridge-case-choices" role="group" aria-label="בחרו שם לגשר">
         {scenario.names.map(name=><button type="button" key={name} onClick={()=>proceed(8,{chosenName:name})}><span>{name}</span><span aria-hidden="true">←</span></button>)}
       </div>
       <button type="button" className="bridge-case-own" onClick={()=>setShowEditName(v=>!v)}>
-        {showEditName?'סגור ניסוח אישי':'ניסוח אחר במילים שלך'}
+        {showEditName?'סגרו ניסוח אישי':'ניסוח אחר במילים שלכם'}
       </button>
       {showEditName&&<form className="bridge-case-custom" onSubmit={e=>{
         e.preventDefault();
@@ -297,10 +297,10 @@ export function BridgeCaseTrainer({
         <div className="bridge-case-summary-block"><small>מה השתנה לפי הדיווח שלו?</small><p>{scenario.difference}</p></div>
         <div className="bridge-case-pull"><span>לפני: {scenario.before}/10</span><span>אחרי: {scenario.after}/10</span></div>
         <p className="bridge-case-disclaimer">אלה תגובות של דמות בדיונית לצורך אימון, לא מדידה של הצלחה טיפולית.</p>
-        <button className="bridge-primary" type="button" onClick={onSave} disabled={Boolean(savedId)}>{savedId?'נשמר לתרגול חוזר':'שמור את הכרטיס לתרגול חוזר'}</button>
+        <button className="bridge-primary" type="button" onClick={onSave} disabled={Boolean(savedId)}>{savedId?'נשמר לתרגול חוזר':'שמרו את הכרטיס לתרגול חוזר'}</button>
         {savedId&&<div className="bridge-case-saved" role="status">
           הכרטיס נשמר במכשיר. חזרות: יום 1, יום 3 ויום 7.
-          <button type="button" className="bridge-case-own" onClick={onCopy}>העתק כרטיס</button>
+          <button type="button" className="bridge-case-own" onClick={onCopy}>העתיקו כרטיס</button>
           {copyNote&&<span>{copyNote}</span>}
         </div>}
         <button type="button" className="bridge-secondary" onClick={onReset}>מקרה חדש</button>

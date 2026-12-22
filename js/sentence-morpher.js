@@ -97,7 +97,7 @@
                 <div class="sentence-morpher-card">
                     <div class="sentence-morpher-title-row">
                         <h3>משפט לעבודה</h3>
-                        <p>בחר/י ציר אחד בכל פעם ובדוק/י איך הוא משנה את הניסוח של אותו משפט.</p>
+                        <p>בחרו ציר אחד בכל פעם ובדקו איך הוא משנה את הניסוח של אותו משפט.</p>
                     </div>
 
                     <div class="sentence-morpher-sentence-wrap">
@@ -106,8 +106,8 @@
                     </div>
 
                     <div class="sentence-morpher-toolbar">
-                        <button type="button" class="btn btn-secondary sentence-mini-btn" data-action="undo">חזור/י צעד</button>
-                        <button type="button" class="btn btn-secondary sentence-mini-btn" data-action="reset">נקה/י</button>
+                        <button type="button" class="btn btn-secondary sentence-mini-btn" data-action="undo">חזרו צעד</button>
+                        <button type="button" class="btn btn-secondary sentence-mini-btn" data-action="reset">נקו</button>
                         <span class="sentence-morpher-progress" id="sentence-morpher-progress">0/0</span>
                     </div>
 
@@ -332,6 +332,8 @@
                 initialSelectedChips: storedSelection,
                 onChange: (snapshot) => {
                     saveStoredSelection(snapshot.selectedChips);
+                    // The line under the button described the previous wording.
+                    setDemoFeedback('');
                 }
             });
 

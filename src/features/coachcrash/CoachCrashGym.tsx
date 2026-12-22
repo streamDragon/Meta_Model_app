@@ -20,13 +20,13 @@ const AXES: Axis[] = [
     outside: 'הדמות מכווצת. איפה היית מזהה מתח או אובדן של מרכז?',
     body: 'התחילו בתנועת כיווץ קטנה, ואז עברו לקרקוע: הרגישו את כפות הרגליים באדמה, התארכו עם הראש כלפי מעלה והרפו את הכתפיים בלי לקרוס. (חלק ב׳, 00:50–02:05)',
     imagery: 'ביצוע שקט של אותה תנועה: אפשר לרכך את המבט ולהרגיש את מגע הרגליים באדמה ואת הראש מתארך מעלה, כמו ברצף המסכם של השיעור. (חלק ה׳, 00:28–01:00)',
-    inward: 'איפה נמצא המרכז שלך כרגע, ואיזו תנועה קטנה מאפשרת לך לחזור אליו?',
+    inward: 'איפה נמצא המרכז שלכם כרגע, ואיזו תנועה קטנה מאפשרת לכם לחזור אליו?',
     bridge: 'אפשר להיות במרכז גם בלי להרגיש מושלם.',
   },
   {
     key: 'O', crash: 'תגובה אוטומטית', coach: 'פתיחות',
     signal: 'תנועה חדה, הגנה, ידיים סגורות או רצון לענות מיד',
-    outside: 'לפני שינוי תנוחה, מה בגוף מאותת לך שהתגובה קודמת לבחירה?',
+    outside: 'לפני שינוי תנוחה, מה בגוף מאותת לכם שהתגובה קודמת לבחירה?',
     body: 'המחישו תגובתיות בתנועת ידיים מהירה, ואז עברו לפתיחות: ידיים נפתחות בתנועה של נתינה וקבלה. אין תנועה אחת שחייבים להעתיק. (חלק ב׳, 02:30–03:07)',
     imagery: 'עם תשומת לב שקטה, המשיכו את תנועת הפתיחות: מקבלים ונותנים, נותנים ומקבלים. שימו לב לתנועה עצמה, בלי להמציא תמונת דמיון חדשה. (חלק ה׳, 01:04–01:36)',
     inward: 'למה עוד אני יכול/ה להיות פתוח/ה, בלי להסכים עם הכול?',
@@ -104,7 +104,7 @@ const FEELINGS = [
 type Feeling = (typeof FEELINGS)[number]['key'];
 
 const SCENARIOS = [
-  { id: 'feedback', label: 'מול ביקורת', detail: 'מישהו אומר שהעבודה שלך אינה מספיק טובה.' },
+  { id: 'feedback', label: 'מול ביקורת', detail: 'מישהו אומר שהעבודה שלכם אינה מספיק טובה.' },
   { id: 'meeting', label: 'לפני מפגש', detail: 'את/ה נכנס/ת לפגישה ורוצה להיות נוכח/ת וקשוב/ה.' },
   { id: 'teaching', label: 'בתוך שיעור', detail: 'תלמיד מביע התנגדות ואת/ה מזהה תגובה גופנית.' },
 ] as const;
@@ -206,7 +206,7 @@ function PoseAvatar({ pose, onChange }: { pose: Pose; onChange: Dispatch<SetStat
         <g key={item.handle}>
           <circle className="cc-drag-ring" cx={item.x} cy={item.y} r="17" />
           <circle className="cc-drag-dot" cx={item.x} cy={item.y} r="10" onPointerDown={(event) => start(event, item.handle)}>
-            <title>גרור/י: {item.title}</title>
+            <title>גרירה: {item.title}</title>
           </circle>
         </g>
       ))}
@@ -378,7 +378,7 @@ export function CoachCrashGym() {
                     onClick={() => setAfter(item.key)}>{item.text}</button>)}
                 </div>
               </div>
-              <p className="cc-guidance">אפשר לבדוק גם מול הדמות וגם בגוף שלך. אין צורך להגיע לתחושה מסוימת. אם תרגיל אינו נעים, מפסיקים או בוחרים משהו אחר.</p>
+              <p className="cc-guidance">אפשר לבדוק גם מול הדמות וגם בגוף שלכם. אין צורך להגיע לתחושה מסוימת. אם תרגיל אינו נעים, מפסיקים או בוחרים משהו אחר.</p>
               <div className="cc-action-row">
                 <button type="button" className="cc-secondary-action" onClick={() => setPose(COACH_POSE)}>המחישו בדמות</button>
                 <button type="button" className="cc-main-action" onClick={() => {
@@ -403,7 +403,7 @@ export function CoachCrashGym() {
                   className={scenarioId === item.id ? 'cc-scenario-active' : ''} onClick={() => setScenarioId(item.id)}>{item.label}</button>)}
               </div>
               <div className="cc-situation"><span>הסיטואציה</span><p>{scenario.detail}</p></div>
-              <div className="cc-transfer-question"><strong>מה תבחר/י לנסות?</strong><p>{axis.inward}</p><p>{axis.bridge}</p></div>
+              <div className="cc-transfer-question"><strong>מה תבחרו לנסות?</strong><p>{axis.inward}</p><p>{axis.bridge}</p></div>
               {(before || after) && <div className="cc-inner-compare" aria-label="מבט אישי על התחושה">
                 <span>לפני: <strong>{FEELINGS.find((f) => f.key === before)?.text ?? 'לא נבחר'}</strong></span>
                 <span>עכשיו: <strong>{FEELINGS.find((f) => f.key === after)?.text ?? 'לא נבחר'}</strong></span>
@@ -413,7 +413,7 @@ export function CoachCrashGym() {
               <textarea id="cc-reflection" rows={3} value={reflection} onChange={(event) => setReflection(event.target.value)}
                 placeholder="סימן גופני אחד שאזהה, ותנועה קטנה אחת שאוכל לבחור..." />
               <button type="button" className="cc-secondary-action" onClick={() => setExplain(!explain)} aria-expanded={explain}>
-                {explain ? 'הסתר הסבר' : 'מה מתרגלים כאן?'}
+                {explain ? 'הסתירו הסבר' : 'מה מתרגלים כאן?'}
               </button>
               {explain && <p className="cc-theory">תנועות המעבר ותרגול הקשב נשענים על ההקלטות המקוריות. סטודיו הדמות, בדיקת תחושה אישית והעברה לסיטואציות הם הרחבות שלנו ואינם מוצגים כחלק שצולם בשיעור. זהו אימון עצמי, לא אבחון או תחליף לעזרה מקצועית.</p>}
               {axisIndex < AXES.length - 1 && <button type="button" className="cc-main-action"

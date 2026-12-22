@@ -63,7 +63,7 @@ export function CourseDoor() {
               <p>זיהוי מחיקה, עיוות והכללה — והשאלות שמחזירות מידע חסר ומרחיבות את המפה.</p>
               <div className="course-card-actions">
                 <button type="button" className="btn btn-primary" onClick={() => navigateTo('categories')}>
-                  פתח מילון
+                  פתחו מילון
                 </button>
                 <button type="button" className="btn btn-secondary" onClick={() => navigateTo('practice')}>
                   אימון זיהוי
@@ -79,9 +79,9 @@ export function CourseDoor() {
                 type="button"
                 className="btn btn-primary"
                 onClick={() => setView('shfat-hashpaa')}
-                aria-label="פתח את מסלול שפת ההשפעה"
+                aria-label="פתחו את מסלול שפת ההשפעה"
               >
-                פתח את מסלול שפת ההשפעה
+                פתחו את מסלול שפת ההשפעה
               </button>
             </article>
 
@@ -90,7 +90,7 @@ export function CourseDoor() {
               <h3>זריזות לשון</h3>
               <p>מקרה, שאלות מטה־מודל, 14 תבניות דילטס, Mind-Lines וסדנת פיצוצים והתנגדויות.</p>
               <div className="course-card-actions">
-                <button type="button" className="btn btn-primary" onClick={() => navigateTo('sleight-workshop')}>פתח אימון זריזות לשון</button>
+                <button type="button" className="btn btn-primary" onClick={() => navigateTo('sleight-workshop')}>פתחו אימון זריזות לשון</button>
                 <button type="button" className="btn btn-secondary" onClick={() => navigateTo('rupture-workshop')}>סדנת פיצוצים</button>
               </div>
             </article>
@@ -100,7 +100,7 @@ export function CourseDoor() {
               <h3>COACH / CRASH</h3>
               <p>אימון גוף ודמיון עם דמות אינטראקטיבית, עבודה עם מצבים ותרגול תגובות.</p>
               <button type="button" className="btn btn-primary" onClick={() => navigateTo('coach-crash-gym')}>
-                פתח COACH / CRASH
+                פתחו COACH / CRASH
               </button>
             </article>
           </div>
@@ -130,7 +130,7 @@ export function CourseDoor() {
                   {section.verifiedPractice ? (
                     <div className="course-section-actions">
                       <button type="button" className="btn btn-primary" onClick={() => navigateTo('categories')}>
-                        פתח מפת תבניות
+                        פתחו מפת תבניות
                       </button>
                       <button type="button" className="btn btn-secondary" onClick={() => navigateTo('practice')}>
                         אימון זיהוי

@@ -234,7 +234,7 @@ export function BridgePage() {
       onSave={save} onCopy={doCopy} savedId={savedId}
       copyNote={copyNote} due={due} onReview={startReview} onOwnStory={writeOwnStory}/>;
     switch(draft.step){
-      case 0:return <button type="button" className="bridge-primary" onClick={()=>update({trainingMode:'case'})}>בחר שיחה לתרגול</button>;
+      case 0:return <button type="button" className="bridge-primary" onClick={()=>update({trainingMode:'case'})}>בחרו שיחה לתרגול</button>;
       case 1:return <>
         <h2>מה שני הדברים שמושכים אותך?</h2>
         <Field id="bridge-side-a" label="מצד אחד" value={draft.sideA} onChange={v=>update({sideA:v})} required placeholder="לכבד את אבא שלי"/>
@@ -259,7 +259,7 @@ export function BridgePage() {
           </div>
         </div>
         <button type="button" className="bridge-link bridge-edit-values" aria-expanded={showValueEditor} onClick={()=>setShowValueEditor(v=>!v)}>
-          {showValueEditor?'סגור עריכה':'זה לא בדיוק מה שחשוב לי'}
+          {showValueEditor?'סגרו עריכה':'זה לא בדיוק מה שחשוב לי'}
         </button>
         {showValueEditor&&<div className="bridge-value-edit">
           <Field id="bridge-value-a" label={'מה חשוב לך ב־'+side('a')+'?'} value={draft.valueA} onChange={v=>update({valueA:v})} required placeholder="במילים שלך"/>
@@ -394,7 +394,7 @@ export function BridgePage() {
     <header className={draft.step===0?'bridge-header bridge-header--entry':'bridge-header'}>
       <div className="bridge-header-line">
         <div>
-          <span className="bridge-eyebrow">WISDOM GAMES</span>
+          <span className="bridge-eyebrow">מיקרו־אימון בשיחה</span>
           <h1>Double Bind <span>יציאה ממלכוד כפול</span></h1>
         </div>
         <button ref={helpTrigger} type="button" className="bridge-help-button" onClick={()=>setShowHelp(true)} aria-label="הקדמה והגדרות הגשר">
@@ -412,7 +412,7 @@ export function BridgePage() {
         <p>הניסוח עשוי לרמוז על סיכון לפגיעה. התרגול אינו מיועד למצבי משבר. כדאי לפנות לאיש מקצוע מתאים, ובסכנה מיידית לשירותי החירום.</p>
         <p>אפשר למחוק הכול או להסיר את הביטוי כדי להמשיך בתרגול אחר.</p>
       </div>}
-      {storageFailed&&!risk&&<p role="alert" className="bridge-warning">לא ניתן לשמור מידע בדפדפן הזה. בדוק הרשאות אחסון מקומי.</p>}
+      {storageFailed&&!risk&&<p role="alert" className="bridge-warning">לא ניתן לשמור מידע בדפדפן הזה. בדקו הרשאות אחסון מקומי.</p>}
       {draft.trainingMode==='personal'&&draft.step>0&&draft.step<9&&<div className="bridge-actions">
         {draft.step>0&&<button className="bridge-secondary" type="button" onClick={()=>move(-1)}>חזרה</button>}
         <button className="bridge-primary" type="button" disabled={!canNext} onClick={()=>move(1)}>{draft.step===0?'מתחילים':nextText}</button>
@@ -421,7 +421,7 @@ export function BridgePage() {
     {showHelp&&createPortal(<div className="bridge-help-backdrop" dir="rtl" onClick={dismissHelp}>
       <section className="bridge-help-dialog bridge-intro-dialog" role="dialog" aria-modal="true" aria-labelledby="bridge-help-title" aria-describedby="bridge-help-description" onClick={e=>e.stopPropagation()}>
         <div className="bridge-help-top">
-          <span className="bridge-intro-kicker">WISDOM GAMES · מיקרו־אימון בשיחה</span>
+          <span className="bridge-intro-kicker">מיקרו־אימון בשיחה</span>
           <button ref={helpClose} type="button" onClick={dismissHelp} aria-label="סגירת ההקדמה">×</button>
         </div>
         <div className="bridge-intro-content">

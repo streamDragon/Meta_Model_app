@@ -183,7 +183,7 @@
 
     .q-action {
       font-size: 0.7rem;
-      color: #557b85;
+      color: #527781;
       font-weight: 600;
     }
 
@@ -399,7 +399,7 @@
 
     .slot-helper {
       font-size: 0.66rem;
-      color: #567c86;
+      color: #4e717a;
       margin: 2px 0 5px;
     }
 
@@ -408,7 +408,7 @@
       padding: 2px 0;
       text-align: center;
       font-size: 0.75rem;
-      color: #557d87;
+      color: #4d727b;
     }
 
     .answer-block {
@@ -504,7 +504,7 @@
       border-radius: 10px;
       padding: 12px;
       text-align: center;
-      color: #58828d;
+      color: #527983;
       font-size: 0.85rem;
       background: #fdfefe;
     }
@@ -984,7 +984,7 @@
           "ואז אני אומר שמחר אני אתחיל כמו שצריך."
         ],
         focusLineIndex: 3,
-        verb: { text: "תקוע", start: 4, end: 8 },
+        verb: { text: "תקוע" },
         templates: buildTemplates({
           1: "בערב, כשאני לבד בבית ומנסה להתחיל לעבוד.",
           2: "פתחתי את ה-Word וראיתי דף ריק.",
@@ -1014,7 +1014,7 @@
           "ובכל זאת בפעם הבאה זה חוזר."
         ],
         focusLineIndex: 3,
-        verb: { text: "נמנע", start: 4, end: 8 },
+        verb: { text: "נמנע" },
         templates: buildTemplates({
           1: "כשאני מקבל הודעה ממנו לקבוע שיחה.",
           2: "אני רואה את ההודעה ומרגיש דופק.",
@@ -1186,10 +1186,12 @@
     }
 
     function highlightVerb(line, verb) {
-      const start = Math.max(0, Math.min(line.length, Number(verb.start) || 0));
-      const end = Math.max(start, Math.min(line.length, Number(verb.end) || start));
+      // Located by its text: fixed offsets cut the neighbouring word when a line is reworded.
+      const start = line.indexOf(verb.text);
+      if (start < 0) return esc(line);
+      const end = start + verb.text.length;
       const before = esc(line.slice(0, start));
-      const middle = esc(line.slice(start, end) || verb.text || "");
+      const middle = esc(line.slice(start, end));
       const after = esc(line.slice(end));
       return `${before}<span class="verb-highlight">${middle}</span>${after}`;
     }

@@ -5,7 +5,7 @@
   --prm-card: #f8fbfa;
   --prm-line: #d7ccb2;
   --prm-accent: #12738b;
-  --prm-accent-2: #b45309;
+  --prm-accent-2: #ab4f09;
   --prm-danger: #b91c1c;
   --prm-shadow: 0 12px 32px rgba(17, 31, 35, 0.12);
 }
@@ -448,7 +448,7 @@ body {
 }
 
 .prm-breen-5x3-row-head small {
-  color: #5b787f;
+  color: #557076;
   font-size: 10px;
   line-height: 1.25;
 }

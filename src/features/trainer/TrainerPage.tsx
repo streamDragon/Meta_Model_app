@@ -218,8 +218,6 @@ export function TrainerPage() {
           </span>
         </div>
 
-        <SurfaceHiddenPrinciple compact />
-
         <div id="category-chip-list" className="category-chip-list" aria-label="בחירת קטגוריה מהירה">
           {chips.map((chip) => (
             <button
@@ -278,8 +276,8 @@ export function TrainerPage() {
               </span>
               <strong>
                 {answerStep === 'surface'
-                  ? 'מצא את ההפרה העיקרית'
-                  : 'מצא את ההפרה המסתתרת'}
+                  ? 'מצאו את ההפרה העיקרית'
+                  : 'מצאו את ההפרה המסתתרת'}
               </strong>
               <p>
                 {answerStep === 'surface'
@@ -290,7 +288,7 @@ export function TrainerPage() {
               </p>
               {answerStep === 'hidden' && layeredQuestion?.impliedFullTextHe && <blockquote className="learning-context"><strong>ההשלמה שניתנה בתרגיל:</strong> {layeredQuestion.impliedFullTextHe}</blockquote>}
               {selectedSurface && answerStep === 'hidden' && (
-                <small>הבחירה הגלויה שלך: {CATEGORY_LABELS[selectedSurface]}</small>
+                <small>הבחירה הגלויה שלכם: {CATEGORY_LABELS[selectedSurface]}</small>
               )}
             </div>
 
@@ -346,7 +344,7 @@ export function TrainerPage() {
                           השאלה: "{layeredQuestion.surfaceViolation.questionHe}"
                         </p>
                         {!answerResult.surfaceCorrect && (
-                          <p className="muted">בחרת: {CATEGORY_LABELS[selectedSurface]}</p>
+                          <p className="muted">בחרתם: {CATEGORY_LABELS[selectedSurface]}</p>
                         )}
                       </div>
 
@@ -367,7 +365,7 @@ export function TrainerPage() {
                           ))}
                         </p>
                         {!answerResult.hiddenCorrect && (
-                          <p className="muted">בחרת: {CATEGORY_LABELS[selectedHidden]}</p>
+                          <p className="muted">בחרתם: {CATEGORY_LABELS[selectedHidden]}</p>
                         )}
                       </div>
                     </div>
@@ -445,7 +443,7 @@ export function TrainerPage() {
                   className="btn btn-secondary"
                   onClick={() => (window.location.hash = 'blueprint')}
                 >
-                  בנה Blueprint
+                  לבניית תוכנית
                 </button>
               </div>
             </div>
@@ -456,18 +454,18 @@ export function TrainerPage() {
           <div id="trainer-start" className="start-section">
             <HowItWorks
               steps={[
-                { icon: '📖', title: 'קרא את המשפט', detail: 'משפט יומיומי עם דפוס מוסתר' },
-                { icon: '🤔', title: 'זהה את המשפחה', detail: 'מחיקה, עיוות או הכללה?' },
-                { icon: '⚡', title: 'קבל משוב מיד', detail: 'הסבר + שאלת ניקוי מומלצת + XP' },
+                { icon: '📖', title: 'קראו את המשפט', detail: 'משפט יומיומי עם דפוס מוסתר' },
+                { icon: '🤔', title: 'זהו את המשפחה', detail: 'מחיקה, עיוות או הכללה?' },
+                { icon: '⚡', title: 'מקבלים משוב מיד', detail: 'הסבר, שאלת בירור ונקודות' },
               ]}
-            />
-            <p className="instruction">בחר קטגוריה ולחץ כדי להתחיל</p>
+            ><SurfaceHiddenPrinciple compact /></HowItWorks>
+            <p className="instruction">בחרו קטגוריה ולחצו כדי להתחיל</p>
             <button
               id="start-trainer-btn"
               className="btn btn-primary btn-large"
               onClick={() => startTrainer(selectedCategory)}
             >
-              🎮 התחל תרגול
+              🎮 התחילו תרגול
             </button>
           </div>
         )}
@@ -509,7 +507,7 @@ export function TrainerPage() {
             </>
           ) : (
             <p className="muted">
-              מתרגלים על כל שלוש המשפחות: מחיקה, עיוות והכללה. בחר קטגוריה כדי למקד
+              מתרגלים על כל שלוש המשפחות: מחיקה, עיוות והכללה. בחרו קטגוריה כדי למקד
               את הסשן.
             </p>
           )}

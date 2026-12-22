@@ -42,7 +42,7 @@ export interface BeliefAnalysisInput {
 export const BREEn_REFERENCE: Readonly<Record<HiddenBeliefType, number | null>> = {
   limiting: 2, fused: 1, hidden_equation: 3, hidden_cause: 3, presupposition: 1,
 };
-export const BODY_PROMPT = 'אפשר לבדוק בעדינות עם האדם אם ההשערה מתאימה לחוויה שלו. שים לב גם לדבריו, לנשימה ולתגובה הגופנית כפי שהוא מתאר אותם; אל תסיק מתנועה או שתיקה מה הוא מרגיש.';
+export const BODY_PROMPT = 'אפשר לבדוק בעדינות עם האדם אם ההשערה מתאימה לחוויה שלו. שימו לב גם לדבריו, לנשימה ולתגובה הגופנית כפי שהוא מתאר אותם; אל תסיקו מתנועה או שתיקה מה הוא מרגיש.';
 
 const RISK_WORDS = [
   /(?:רוצה|מתכוון|מתכנן|הולך)\s+(?:להתאבד|לפגוע בעצמי|להרוג|לפגוע\s+במישהו)/i,

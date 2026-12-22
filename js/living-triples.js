@@ -163,7 +163,7 @@ const LIVING_TRIPLES_WELCOME_META = Object.freeze({
   tone: 'advanced',
   color: '#0f766e',
   soft: '#ddf6f1',
-  description: 'אותו שלד פתיחה כמו שאר הפיצ׳רים: מבינים את המסלול, פותחים משפט חי, ואז נכנסים לטריינר עצמו.',
+  description: 'מתרגלים להבחין בין שלוש תבניות קרובות בתוך משפט אחד.',
   problem: 'הבעיה היא שכאשר נשארים עם דפוס אחד בלבד, מפספסים את המשפחה השלמה של השאלות שיכולה לפתוח את המשפט צעד אחר צעד.',
   entryCards: Object.freeze([
     Object.freeze({
@@ -431,7 +431,7 @@ function buildTriple(raw, rowCats, labelsHe) {
 }
 
 function defaultWrongHint(rowMeta, triple) {
-  return `חפש/י את המשפחה של "${extractThemeName(rowMeta.title)}": ${triple.map((item) => item.labelHe).join(' · ')}.`;
+  return `חפשו את המשפחה של "${extractThemeName(rowMeta.title)}": ${triple.map((item) => item.labelHe).join(' · ')}.`;
 }
 
 function defaultLanding(scenario, rowMeta) {
@@ -991,7 +991,7 @@ function selectRow(row) {
   } else {
     state.identifyAttempts += 1;
     state.wrongRow = parsed;
-    showToast('עדיין לא. חפש/י את המשפחה הנכונה.', 'danger');
+    showToast('עדיין לא. חפשו את המשפחה הנכונה.', 'danger');
   }
   render();
 }
@@ -1149,8 +1149,8 @@ function buildIdentifyStage() {
   const feedbackText = state.identifySolved
     ? 'נכון! זו המשפחה הפעילה במשפט. עכשיו פותחים את שלוש השאלות.'
     : state.wrongRow
-      ? (state.mode === 'test' ? 'עדיין לא. נסה/י שוב לבחור את המשפחה המדויקת.' : state.current.wrongHint)
-      : 'בחר/י את המשפחה המתאימה למשפט המסומן.';
+      ? (state.mode === 'test' ? 'עדיין לא. נסו שוב לבחור את המשפחה המדויקת.' : state.current.wrongHint)
+      : 'בחרו את המשפחה המתאימה למשפט המסומן.';
   return `
     <section class="ltv3-stage-card ltv3-stage-card--identify">
       <div class="ltv3-stage-head">
@@ -1238,14 +1238,14 @@ function buildQuestionStage() {
             >
               <span class="ltv3-question-cat">${esc(item.labelHe)}</span>
               <strong>${esc(item.question)}</strong>
-              <small>${done ? 'נשאלה' : 'לחץ/י כדי לשאול'}</small>
+              <small>${done ? 'נשאלה' : 'לחצו כדי לשאול'}</small>
             </button>
           `;
         }).join('')}
       </div>
       <p class="ltv3-feedback">${askedCount}/3 שאלות נשאלו</p>
       <div id="ltv3-questions-chat" class="ltv3-chat chat-bg">
-        ${state.questionChat.length ? buildChatMarkup(state.questionChat) : '<div class="ltv3-empty-chat">הצ\'אט עוד ריק. בחר/י את השאלה הראשונה.</div>'}
+        ${state.questionChat.length ? buildChatMarkup(state.questionChat) : '<div class="ltv3-empty-chat">הצ\'אט עוד ריק. בחרו את השאלה הראשונה.</div>'}
       </div>
       ${allQuestionsAsked() ? `
         <div class="ltv3-inline-actions">
@@ -1386,7 +1386,7 @@ function buildGuideOverlayMarkup() {
       <div class="meta-feature-modal__hero-copy">
         <span class="meta-feature-modal__eyebrow">מסלול העבודה</span>
         <h3>איך עובדים עם שלשות חיות</h3>
-        <p class="meta-feature-modal__lead">אותו שלד פתיחה כמו בשאר המערכת, אבל עם עומק של משפחות: הקשר, זיהוי, שלוש שאלות, ושיקוף.</p>
+        <p class="meta-feature-modal__lead">עובדים עם משפחה שלמה של תבניות: הקשר, זיהוי, שלוש שאלות ושיקוף.</p>
       </div>
     </div>
     <section class="meta-feature-modal__surface meta-feature-modal__surface--tint">
@@ -1489,8 +1489,8 @@ function buildOnboardingMarkup() {
   const bestRound = Number(state.progress?.bestRound || 0);
   const currentModeLabel = state.mode === 'test' ? 'מבחן' : 'לימוד';
   const returningLead = isReturningUser()
-    ? `חוזרים לפתיחה אחידה ואז נכנסים בלחיצה אחת. עד עכשיו הושלמו ${completed} תרחישים, ושיא הניקוד הוא ${bestRound}.`
-    : 'כמו בשאר הפיצ׳רים, מתחילים במסך פתיחה אחיד עם כל המידע הרלוונטי, ואז לוחצים על כפתור אחד ונכנסים לטריינר.';
+    ? `עד עכשיו הושלמו ${completed} תרחישים, ושיא הניקוד הוא ${bestRound}.`
+    : 'בכל סבב: משפט אחד, שלוש תבניות קרובות ושלוש שאלות. מצב לימוד נותן רמזים, מצב מבחן לא.';
   return `
     <div class="ltv3-welcome-page">
       ${buildWelcomeChromeTopMarkup()}
@@ -1550,7 +1550,7 @@ function buildSummaryMarkup() {
   const improveText = state.identifyAttempts > 0
     ? (state.mode === 'test' ? 'במבחן שווה לבדוק שוב את ההבדל בין שלשות קרובות לפני הבחירה.' : state.current.wrongHint)
     : 'אפשר לחדד עוד יותר את המעבר מהזיהוי לשאלות, כך שכל שאלה תישמע כמו המשך טבעי של אותה משפחה.';
-  const nextText = safeText(state.current?.insight, rowMeta.insight || 'בסבב הבא חפש/י שוב את השאלה שמחזירה את השכבה הבאה של המידע, לא רק את שם הדפוס.');
+  const nextText = safeText(state.current?.insight, rowMeta.insight || 'בסבב הבא חפשו שוב את השאלה שמחזירה את השכבה הבאה של המידע, לא רק את שם הדפוס.');
   return `
     <section class="ltv3-practice-shell">
       ${buildDesktopHeaderMarkup()}

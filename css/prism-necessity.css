@@ -31,7 +31,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   --pnm-muted: #5c6a6e;
   --pnm-primary: #45626b;
   --pnm-shadow: 0 18px 42px rgba(32, 48, 54, 0.08);
-  --pnm-core: #b85c38;
+  --pnm-core: #a75433;
   --pnm-crack: #803f7c;
   --pnm-punch: #2d6a4f;
   width: min(100%, 1160px);
@@ -815,13 +815,13 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-pattern-pill--advanced {
   background: #eff6f4;
-  color: #E65100;
+  color: #c14400;
   border-color: #d6e8e4;
 }
 
 /* ─── Discovery cards: left-border accent per category ──────────────────────── */
 .pnm-card--discovery.pnm-card--core {
-  border-inline-start: 3px solid #B85C38;
+  border-inline-start: 3px solid #a75433;
 }
 
 .pnm-card--discovery.pnm-card--crack {
@@ -838,7 +838,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   letter-spacing: 0.02em;
 }
 
-.pnm-card--discovery.pnm-card--core .pnm-eyebrow { color: #B85C38; }
+.pnm-card--discovery.pnm-card--core .pnm-eyebrow { color: #a75433; }
 .pnm-card--discovery.pnm-card--crack .pnm-eyebrow { color: #803f7c; }
 .pnm-card--discovery.pnm-card--punch .pnm-eyebrow { color: #2D6A4F; }
 
@@ -973,7 +973,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-example-id__desc {
   font-size: 0.82rem;
-  color: #5e737a;
+  color: #5a6e75;
   font-style: italic;
 }
 
@@ -1006,7 +1006,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-subtitle {
   font-size: 0.84rem;
-  color: #5e737a;
+  color: #5a6e75;
   margin: 0;
 }
 
@@ -1042,7 +1042,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-lib-dialog-indicator {
   font-size: 1rem;
   flex-shrink: 0;
-  color: #809ca6;
+  color: #5b6f76;
 }
 
 /* ─── Dialog expanded body ───────────────────────────────────────────────────── */
@@ -1064,7 +1064,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: block;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #809ca6;
+  color: #5b6f76;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1089,7 +1089,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-sep-note {
   font-size: 0.78rem;
-  color: #5e737a;
+  color: #5a6e75;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1100,7 +1100,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-sep-note__arrow {
-  color: #809ca6;
+  color: #5b6f76;
   font-size: 0.95rem;
 }
 
@@ -1140,7 +1140,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-level-row__a {
-  color: #5e737a;
+  color: #5a6e75;
   font-style: italic;
   line-height: 1.45;
 }
@@ -1177,7 +1177,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-lib-dialog-closing {
   margin: 0;
   font-size: 0.76rem;
-  color: #809ca6;
+  color: #5b6f76;
   text-align: center;
   padding-top: 2px;
 }
@@ -1267,7 +1267,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-shelf-tagline {
   font-size: 0.74rem;
-  color: #809ca6;
+  color: #5b6f76;
 }
 
 /* ─── Books row ──────────────────────────────────────────────────────────────── */
@@ -1355,12 +1355,12 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-book__level--advanced {
   background: #eff6f4;
-  color: #E65100;
+  color: #c14400;
 }
 
 .pnm-lib-book__concept {
   font-size: 0.74rem;
-  color: #5e737a;
+  color: #5a6e75;
   line-height: 1.5;
   margin: 0;
   display: -webkit-box;

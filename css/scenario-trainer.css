@@ -105,7 +105,7 @@
     border-radius: 999px;
     border: 1px solid #d2eaf0;
     background: #ffffff;
-    color: #5b787f;
+    color: #557076;
     font-size: 0.82rem;
     font-weight: 700;
 }
@@ -709,7 +709,7 @@
 
 .scenario-home-example-note {
     font-size: 0.82rem !important;
-    color: #5b787f !important;
+    color: #557076 !important;
 }
 
 /* Collapsible details */
@@ -1704,7 +1704,7 @@
 .scenario-home-hero-note {
     margin-top: 10px;
     font-size: 0.92rem;
-    color: #5b787f;
+    color: #557076;
 }
 
 .scenario-home-setup-card {
@@ -2120,7 +2120,7 @@
 }
 
 .scenario-compact-option-note {
-    color: #5b787f;
+    color: #557076;
     line-height: 1.55;
     font-size: 0.82rem;
 }

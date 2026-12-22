@@ -17,6 +17,7 @@ import { PracticeLaunchProvider } from './store/practiceLaunch';
 import type { BadgeAward } from './store/progress';
 
 const SOUND_KEY = 'soundEnabled';
+const OWN_TITLE = new Set(['home', 'bridge', 'sleight-workshop', 'feedback']);
 
 function getTabFromHash(): string {
   return resolveRoute(window.location.hash, window.location.search, FEATURES, window.location.pathname);
@@ -184,14 +185,15 @@ function AppShell() {
 
         <RailProgress />
 
-        <button type="button" className="sound-toggle" onClick={() => navigate('feedback')}>
-          <Icon name="talk" size={18} />
-          <span>משוב ושיתוף</span>
-        </button>
-        <button type="button" className="sound-toggle" onClick={sound.toggle}>
-          <Icon name={sound.enabled ? 'sound' : 'mute'} size={18} />
-          <span>{sound.enabled ? 'צלילים פעילים' : 'צלילים כבויים'}</span>
-        </button>
+        <div className="rail-foot">
+          <button type="button" className="sound-toggle" onClick={() => navigate('feedback')}>
+            <Icon name="talk" size={18} />
+            <span>משוב ושיתוף</span>
+          </button>
+          <button type="button" className="sound-toggle" onClick={sound.toggle} aria-pressed={sound.enabled} aria-label="צלילים" title={sound.enabled ? 'צלילים פעילים' : 'צלילים כבויים'}>
+            <Icon name={sound.enabled ? 'sound' : 'mute'} size={18} />
+          </button>
+        </div>
       </aside>
 
       <div className="workspace-wrap">
@@ -206,13 +208,15 @@ function AppShell() {
         {hint && (
           <div className="app-toast" role="status">
             <span>{hint}</span>
-            <button type="button" onClick={closeHint} className="close-hint" aria-label="סגור הודעה">
+            <button type="button" onClick={closeHint} className="close-hint" aria-label="סגירת ההודעה">
               ✕
             </button>
           </div>
         )}
 
         <main className="workspace">
+          {/* Most screens open with an h2; assistive technology still needs one page title. */}
+          {!OWN_TITLE.has(activeTab) && <h1 className="sr-only">{getFeature(activeTab)?.title}</h1>}
           <SpaceTabs label={activeSpace.label} tabs={activeSpace.tabs} activeId={activeTab} />
           <PathStrip featureId={activeTab} />
           {/* All features stay mounted (like the legacy tab system) so

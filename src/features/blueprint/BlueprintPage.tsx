@@ -28,12 +28,12 @@ interface BlueprintFields {
 const WIZARD_FIELDS: WizardField[] = [
   { id: 'q-success', key: 'success', label: 'מה התוצאה בדיוק? (איך זה נראה בהצלחה?)', summaryLabel: 'תוצאה' },
   { id: 'q-first-step', key: 'firstStep', label: 'מה הצעד הראשון הקטן ביותר?', summaryLabel: 'צעד ראשון' },
-  { id: 'q-last-step', key: 'lastStep', label: 'מה הצעד האחרון - איך תדע שסיימת?', summaryLabel: 'סיום' },
+  { id: 'q-last-step', key: 'lastStep', label: 'מה הצעד האחרון - איך תדעו שסיימתם?', summaryLabel: 'סיום' },
   { id: 'q-middle-steps', key: 'middleSteps', label: 'איזה 3-5 שלבים באמצע?', summaryLabel: 'שלבי אמצע' },
   { id: 'q-prerequisites', key: 'prerequisites', label: 'מה צריך להיות נכון לפני התחלה? (מקום, ציוד, זמן, אישורים)', summaryLabel: 'תנאים' },
-  { id: 'q-friction', key: 'friction', label: 'איפה אתה בדרך כלל נתקע?', summaryLabel: 'חיכוך' },
+  { id: 'q-friction', key: 'friction', label: 'איפה אתם נתקעים בדרך כלל?', summaryLabel: 'חיכוך' },
   { id: 'q-alternatives', key: 'alternatives', label: 'מה Plan B כשנתקע? (חלופה, קיצור דרך, עזרה)', summaryLabel: 'Plan B' },
-  { id: 'q-time', key: 'time', label: 'מתי תעשה את הצעד הראשון וכמה זמן תקצה לו?', summaryLabel: 'זמן' },
+  { id: 'q-time', key: 'time', label: 'מתי תעשו את הצעד הראשון וכמה זמן תקצו לו?', summaryLabel: 'זמן' },
 ];
 
 const EMPTY_FIELDS: BlueprintFields = {
@@ -66,7 +66,7 @@ function ChoiceSelect({
       aria-label={ariaLabel}
       onChange={(e) => onChange(e.target.value)}
     >
-      <option value="">בחר דוגמה (רשות)</option>
+      <option value="">בחרו דוגמה (רשות)</option>
       {value && !choices.some((choice) => choice.label === value) && <option value={value}>{value}</option>}
       {choices.map((choice) => (
         <option key={choice.id} value={choice.label}>
@@ -74,7 +74,7 @@ function ChoiceSelect({
         </option>
       ))}
     </select>
-      <label className="learning-muted">או במילים שלך<input aria-label={`ניסוח אישי: ${ariaLabel}`} value={value} onChange={(e) => onChange(e.target.value)} /></label>
+      <label className="learning-muted">או במילים שלכם<input aria-label={`ניסוח אישי: ${ariaLabel}`} value={value} onChange={(e) => onChange(e.target.value)} /></label>
     </div>
   );
 }
@@ -115,7 +115,7 @@ export function BlueprintPage() {
 
   const goToStep2 = () => {
     if (!action.trim()) {
-      showHint('בחר פעולה או כתוב פעולה משלך כדי להתחיל');
+      showHint('בחרו פעולה או כתבו פעולה משלכם כדי להתחיל');
       return;
     }
     setActionTried(false);
@@ -124,7 +124,7 @@ export function BlueprintPage() {
 
   const goToStep3 = () => {
     if (!fields.success.trim() || !fields.firstStep.trim() || !fields.time.trim()) {
-      showHint('הגדר תוצאה, צעד ראשון וזמן לביצוע כדי להמשיך');
+      showHint('הגדירו תוצאה, צעד ראשון וזמן לביצוע כדי להמשיך');
       return;
     }
     setStep(3);
@@ -194,7 +194,7 @@ export function BlueprintPage() {
         {step === 1 && (
           <HowItWorks
             steps={[
-              { icon: '🎬', title: 'בוחרים פעולה', detail: 'מה אתה אומר לעצמך לעשות?' },
+              { icon: '🎬', title: 'בוחרים פעולה', detail: 'מה אתם אומרים לעצמכם לעשות?' },
               { icon: '🧩', title: 'מפרקים לצעדים', detail: 'תוצאה, צעד ראשון וזמן; פרטים נוספים לפי הצורך' },
               { icon: '⚖️', title: 'בודקים פער', detail: 'ציפייה מול יכולת, בלי האשמה עצמית' },
               { icon: '🚀', title: 'מקבלים תוכנית', detail: 'צעד שאפשר לבצע ותוכנית שאפשר לשמור' },
@@ -208,10 +208,10 @@ export function BlueprintPage() {
           <div className="blueprint-step active">
             <div className="step-header">
               <span className="step-number">1</span>
-              <h3>מה אתה אומר לעצמך לעשות?</h3>
+              <h3>מה אתם אומרים לעצמכם לעשות?</h3>
             </div>
             <p className="step-desc">
-              אפשר לבחור דוגמה או לכתוב פעולה מהחיים שלך.
+              אפשר לבחור דוגמה או לכתוב פעולה מהחיים שלכם.
             </p>
             <div className="input-group">
               <ChoiceSelect
@@ -223,7 +223,7 @@ export function BlueprintPage() {
             </div>
             <div className="step-buttons">
               <button type="button" className="btn btn-primary" onClick={goToStep2}>
-                המשך להגדרת הצעד
+                המשיכו להגדרת הצעד
               </button>
             </div>
           </div>
@@ -243,10 +243,10 @@ export function BlueprintPage() {
 
             <div className="step-buttons">
               <button type="button" className="btn btn-secondary" onClick={() => setStep(1)}>
-                → חזור
+                → חזרה
               </button>
               <button type="button" className="btn btn-primary" onClick={goToStep3}>
-                המשך לבדיקת חסמים
+                המשיכו לבדיקת חסמים
               </button>
             </div>
           </div>
@@ -259,18 +259,18 @@ export function BlueprintPage() {
               <h3>בדיקת חסמים (רשות)</h3>
             </div>
             <p className="step-desc">
-              אם ציפייה או חוסר במשאב עוצרים אותך, אפשר לברר אותם. אפשר גם להמשיך ישירות לתוכנית.
+              אם ציפייה או חוסר במשאב עוצרים אתכם, אפשר לברר אותם. אפשר גם להמשיך ישירות לתוכנית.
             </p>
 
             <div className="blueprint-questions">
               <div className="q-card">
-                <label htmlFor="q-who-expects">מי מצפה? (אתה / מישהו אחר / מערכת)</label>
+                <label htmlFor="q-who-expects">מי מצפה? (אתם / מישהו אחר / מערכת)</label>
                 <select
                   id="q-who-expects"
                   value={whoExpects}
                   onChange={(e) => setWhoExpects(e.target.value)}
                 >
-                  <option value="">בחר...</option>
+                  <option value="">בחרו...</option>
                   <option value="self">אני בעצמי</option>
                   <option value="other">מישהו אחר</option>
                   <option value="system">מערכת/חוק/דדליין</option>
@@ -311,7 +311,7 @@ export function BlueprintPage() {
               </div>
 
               <div className="q-card">
-                <label>מה חסר לך כדי לעלות נקודה אחת?</label>
+                <label>מה חסר לכם כדי לעלות נקודה אחת?</label>
                 <ChoiceSelect packField="q-gap" value={gap} onChange={setGap} ariaLabel="מה חסר" />
               </div>
 
@@ -325,10 +325,10 @@ export function BlueprintPage() {
 
             <div className="step-buttons">
               <button type="button" className="btn btn-secondary" onClick={() => setStep(2)}>
-                → חזור
+                → חזרה
               </button>
               <button type="button" className="btn btn-primary" onClick={goToStep4}>
-                הצג את התוכנית
+                הציגו את התוכנית
               </button>
             </div>
           </div>
@@ -388,7 +388,7 @@ export function BlueprintPage() {
               )}
               <div className="blueprint-section">
                 <h4>Plan B</h4>
-                <p>{fields.alternatives || 'בחר חלופה קטנה יותר או בקש עזרה.'}</p>
+                <p>{fields.alternatives || 'בחרו חלופה קטנה יותר או בקשו עזרה.'}</p>
               </div>
               {(whoExpects || expectation.trim() || assumption.trim() || gap.trim()) && (
                 <div className="blueprint-section">
@@ -429,7 +429,7 @@ export function BlueprintPage() {
             </div>
 
             <div className="next-action">
-              <h4>🎯 הצעד שלך הבא:</h4>
+              <h4>🎯 הצעד הבא שלכם:</h4>
               <p>
                 <strong>{fields.firstStep}</strong>
                 <br />
@@ -448,7 +448,7 @@ export function BlueprintPage() {
                 )}
                 <strong>Plan B:</strong>
                 <br />
-                {fields.alternatives || 'בקש עזרה או נסה חלופה'}
+                {fields.alternatives || 'בקשו עזרה או נסו חלופה'}
               </p>
             </div>
 
@@ -467,8 +467,8 @@ export function BlueprintPage() {
                 {actionTried ? 'סומן: ניסיתי את הצעד' : 'ניסיתי את הצעד הראשון'}
               </button>
             </div>
-            {actionTried && <p role="status">מה קרה בפועל? אם הצעד היה גדול מדי, עדכן את התוכנית או בחר חלופה. סימון הניסיון הוא דיווח עצמי ואינו מעניק נקודות נוספות.</p>}
-            <button className="btn btn-secondary" onClick={() => { setStep(2); setActionTried(false); }}>ערוך את הצעד והמועד</button>
+            {actionTried && <p role="status">מה קרה בפועל? אם הצעד היה גדול מדי, עדכנו את התוכנית או בחרו חלופה. סימון הניסיון הוא דיווח עצמי ואינו מעניק נקודות נוספות.</p>}
+            <button className="btn btn-secondary" onClick={() => { setStep(2); setActionTried(false); }}>ערכו את הצעד והמועד</button>
           </div>
         )}
       </div>

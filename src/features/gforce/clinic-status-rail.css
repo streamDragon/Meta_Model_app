@@ -15,7 +15,7 @@
   box-shadow: 0 5px 20px rgba(33, 29, 97, .15);
   backdrop-filter: blur(12px);
 }
-.clinic-status-rail-heading { font-size: .68rem; color: var(--ink-soft); font-weight: 750; }
+.clinic-status-rail-heading { font-size: .8125rem; color: var(--ink-soft); font-weight: 750; }
 .clinic-rail-meter {
   appearance: none; display: grid; justify-items: center; gap: 1px;
   border: 0; width: 100%; border-radius: 14px;
@@ -31,8 +31,8 @@
   width: 100%; height: 100%; border-radius: 50%; background: white;
   display: grid; place-items: center; font-size: 1.1rem;
 }
-.clinic-rail-meter-name { font-size: .67rem; font-weight: 800; line-height: 1.25; }
-.clinic-rail-meter-number { font-size: .64rem; font-weight: 600; color: var(--ink-soft); line-height: 1.1; }
+.clinic-rail-meter-name { font-size: .8125rem; font-weight: 800; line-height: 1.25; }
+.clinic-rail-meter-number { font-size: .8125rem; font-weight: 600; color: var(--ink-soft); line-height: 1.1; }
 .clinic-meters-scrim {
   position: fixed; inset: 0; width: 100vw; height: 100dvh;
   border: 0; background: rgba(23, 20, 54, .22); z-index: 53; cursor: pointer;
@@ -87,8 +87,8 @@
   .clinic-meter-donut { width: 31px; height: 31px; padding: 4px; }
   .clinic-meter-donut-center { font-size: .86rem; }
   .clinic-rail-meter { padding: 4px 0; }
-  .clinic-rail-meter-name { font-size: .61rem; }
-  .clinic-rail-meter-number { font-size: .59rem; }
+  .clinic-rail-meter-name { font-size: .8125rem; }
+  .clinic-rail-meter-number { font-size: .8125rem; }
   .clinic-meters-drawer {
     left: 58px; right: 7px; top: 108px; bottom: calc(81px + env(safe-area-inset-bottom, 0px));
     width: auto; max-height: none; padding: 13px; border-radius: 13px;

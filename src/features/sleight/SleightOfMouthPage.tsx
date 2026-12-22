@@ -70,7 +70,7 @@ function ScoreBar({
 function PatternMap({used,belief,conviction,certainties,caseIndex,selectedId,onChooseMove,onClose}:{
 used:readonly MoveId[];belief:string|null;conviction:number;certainties:Partial<Record<MoveId,number>>;caseIndex:number;selectedId:MoveId|null;onChooseMove?:(move:DialogueMove)=>void;onClose:()=>void;}) {
 return <div className="som-scrim" onClick={onClose}><div className="som-map-dialog" role="dialog" aria-modal="true" aria-label="מפת זריזות לשון" onClick={event=>event.stopPropagation()}>
-<div className="som-modal-top"><div><small>דילטס ומיינד־ליינס</small><h2>האמונה במרכז, התנועות סביבה</h2></div><button type="button" aria-label="סגור מפה" className="som-icon-button" onClick={onClose}>✕</button></div>
+<div className="som-modal-top"><div><small>דילטס ומיינד־ליינס</small><h2>האמונה במרכז, התנועות סביבה</h2></div><button type="button" aria-label="סגירת המפה" className="som-icon-button" onClick={onClose}>✕</button></div>
 <BeliefDiagram used={used} belief={belief} conviction={conviction} certainties={certainties} caseIndex={caseIndex} selectedId={selectedId} onChoose={onChooseMove?(move)=>{onChooseMove(move);onClose()}:undefined}/>
 <div className="som-map-footer"><p>הצבע מציג ודאות באמונה אחרי כיול, לא הצלחה של המהלך.</p><button className="btn btn-secondary" type="button" onClick={onClose}>חזרה לשיחה</button></div></div></div>;
 }
@@ -80,8 +80,8 @@ function Introduction({ onStart, onMap }: { onStart: () => void; onMap: () => vo
     <div className="som-scrim">
       <div className="som-intro" role="dialog" aria-modal="true" aria-label="איך מתרגלים זריזות לשון">
         <div className="som-intro-eyebrow">זריזות לשון · אימון שיחה</div>
-        <h2>אדם מספר. אתה מברר. ואז מאתגר.</h2>
-        <p>המטרה אינה לשנות מילה במשפט. אתה עובד עם אמונה שגילית מתוך סיפור, ושוב ושוב בוחר תנועה אחרת מסביבה.</p>
+        <h2>אדם מספר. אתם מבררים. ואז מאתגרים.</h2>
+        <p>המטרה אינה לשנות מילה במשפט. אתם עובדים עם אמונה שגיליתם מתוך סיפור, ושוב ושוב בוחרים תנועה אחרת מסביבה.</p>
         <div className="som-intro-path">
           <div><span>01</span><b>מקרה</b><small>הקשבה ובירור במטה־מודל</small></div>
           <div><span>02</span><b>אמונה</b><small>משפט מרכזי שחוזרים אליו</small></div>
@@ -89,8 +89,8 @@ function Introduction({ onStart, onMap }: { onStart: () => void; onMap: () => vo
         </div>
         <p className="som-intro-caption">אחרי כל מהלך הדמות מגיבה. אפשר למדוד שינוי בהרגשה, בביטחון באמונה ובאפשרויות שהיא רואה. לפעמים האמונה דווקא מתחזקת או השיחה מתפוצצת.</p>
         <div className="som-intro-actions">
-          <button className="btn btn-primary" type="button" onClick={onStart}>התחל מקרה</button>
-          <button className="btn btn-secondary" type="button" onClick={onMap}>הצג את המפה</button>
+          <button className="btn btn-primary" type="button" onClick={onStart}>התחילו מקרה</button>
+          <button className="btn btn-secondary" type="button" onClick={onMap}>הציגו את המפה</button>
         </div>
       </div>
     </div>
@@ -112,7 +112,7 @@ function Dialogue({
     <div ref={logRef} className="som-dialogue" role="log" aria-label="הדיאלוג עם הדמות" aria-live="polite">
       {items.map((message) => (
         <div key={message.id} className={'som-bubble som-bubble-' + message.speaker}>
-          <small>{message.speaker === 'person' ? speaker : message.speaker === 'trainee' ? 'אתה · המתאמן' : 'מנחה התרגיל'}</small>
+          <small>{message.speaker === 'person' ? speaker : message.speaker === 'trainee' ? 'אתם' : 'מנחה התרגיל'}</small>
           <p>{message.text}</p>
           {message.pattern && <small className="som-bubble-pattern">{message.pattern}</small>}
         </div>
@@ -120,6 +120,8 @@ function Dialogue({
     </div>
   );
 }
+
+const INTRO_SEEN_KEY = 'sleight:intro-seen';
 
 export function SleightOfMouthPage() {
   const { addXP, recordSession } = useProgress();
@@ -138,7 +140,10 @@ export function SleightOfMouthPage() {
   const [state, setState] = useState<SimulatedState>(() => initialModel(0));
   const [calibrated, setCalibrated] = useState<SimulatedState>(() => initialModel(0));
   const [needsCalibration, setNeedsCalibration] = useState(false);
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => { try { return localStorage.getItem(INTRO_SEEN_KEY) !== '1'; } catch { return true; } });
+  useEffect(() => {
+    if (!showIntro) { try { localStorage.setItem(INTRO_SEEN_KEY, '1'); } catch { /* shown again next time */ } }
+  }, [showIntro]);
   const [showMap, setShowMap] = useState(false);
   const [certaintyByMove, setCertaintyByMove] = useState<Partial<Record<MoveId, number>>>({});
   const [lastMoveId, setLastMoveId] = useState<MoveId | null>(null);
@@ -295,15 +300,15 @@ export function SleightOfMouthPage() {
         <div>
           <span className="som-eyebrow">אייקידו תקשורתי · סימולטור שיחה</span>
           <h2>זריזות לשון</h2>
-          <p>מהלך אחד מול אמונה אחת, שוב ושוב. אתה מנסה לפתוח אפשרויות, והדמות לא חייבת להסכים.</p>
+          <p>מהלך אחד מול אמונה אחת, שוב ושוב. אתם מנסים לפתוח אפשרויות, והדמות לא חייבת להסכים.</p>
         </div>
-        <button type="button" className="som-map-launch" onClick={() => setShowMap(true)} aria-label="פתח מפה חזותית של זריזות לשון">
+        <button type="button" className="som-map-launch" onClick={() => setShowMap(true)} aria-label="פתחו מפה חזותית של זריזות לשון">
           <span className="som-map-mini" aria-hidden="true"><i /><i /><i /><i /><i /></span>
           <span>מפת המהלכים <b>{progressText}</b></span>
         </button>
       </header>
 
-      <div className="som-case-picker" role="group" aria-label="בחר מקרה שיחה">
+      <div className="som-case-picker" role="group" aria-label="בחרו מקרה שיחה">
         {CONVERSATION_CASES.map((item, index) => (
           <button type="button" key={item.id} aria-pressed={caseIndex === index} className={'som-case-btn' + (caseIndex === index ? ' active' : '')} onClick={() => resetCase(index)}>
             {item.title}
@@ -319,7 +324,7 @@ export function SleightOfMouthPage() {
             <div className="som-panel-header">
               <div>
                 <small>{currentCase.context} · {currentCase.speaker}</small>
-                <h3>{phase === 'clarify' ? 'הסיפור שמגיע אליך' : 'השיחה ממשיכה'}</h3>
+                <h3>{phase === 'clarify' ? 'הסיפור שמגיע אליכם' : 'השיחה ממשיכה'}</h3>
               </div>
               <span className="som-stage">{phase === 'clarify' ? 'שלב 1 · בירור' : phase === 'challenge' ? 'שלב 2 · אתגור' : 'סיכום'}</span>
             </div>
@@ -328,7 +333,7 @@ export function SleightOfMouthPage() {
 
           {phase === 'clarify' && (
             <section className="som-panel som-work-panel">
-              <div className="som-panel-header"><h3>איזו שאלה תשאל?</h3><small>בוחרים שאלה אחת בכל פעם</small></div>
+              <div className="som-panel-header"><h3>איזו שאלה תשאלו?</h3><small>בוחרים שאלה אחת בכל פעם</small></div>
               <WorldPanel world={world} innerVoice={innerVoice} idle="העולם שלו עוד מעורפל. כל שאלה מגלה חלק ממנו." />
               {latestPersonMessage && <div className="som-latest-reply" role="status"><small>התשובה האחרונה של {currentCase.speaker}</small><p>{latestPersonMessage.text}</p></div>}
               <div className="som-meta-options">
@@ -352,7 +357,7 @@ export function SleightOfMouthPage() {
                   <button type="button" className="btn btn-primary" onClick={() => setPhase('challenge')}>נתחיל את מהלכי זריזות הלשון</button>
                 </div>
               )}
-              {!hasBelief && <p className="som-hint-inline">כדי להגיע לאמונה מרכזית, ברר לפחות שתי שאלות, ובהן: ״מה זה אומר לך?״</p>}
+              {!hasBelief && <p className="som-hint-inline">כדי להגיע לאמונה מרכזית, בררו לפחות שתי שאלות, ובהן: ״מה זה אומר לך?״</p>}
             </section>
           )}
 
@@ -370,7 +375,7 @@ export function SleightOfMouthPage() {
               {phase === 'challenge' && (
                 <section className="som-panel som-work-panel">
                   <div className="som-panel-header">
-                    <div><small>שלב 2 · אתגור רוחבי</small><h3>בחר סוג אתגור</h3></div>
+                    <div><small>שלב 2 · אתגור רוחבי</small><h3>בחרו סוג אתגור</h3></div>
                     <button type="button" className="som-text-btn" onClick={() => setShowMap(true)}>מפת המהלכים ◈</button>
                   </div>
                   <WorldPanel world={world} innerVoice={innerVoice} idle="אמרו משפט, ותראו קודם מה קורה לגוף ולמרחק ביניכם." />
@@ -405,10 +410,10 @@ export function SleightOfMouthPage() {
 
                   {selectedMove && (
                     <div className="som-compose">
-                      <div className="som-compose-heading"><small>המהלך שבחרת</small><strong>{selectedMove.title}</strong></div>
+                      <div className="som-compose-heading"><small>המהלך שבחרתם</small><strong>{selectedMove.title}</strong></div>
                       <label htmlFor="som-trainee-line">מה תגיד לדמות?</label>
                       <textarea id="som-trainee-line" value={draft} onChange={(event) => setDraft(event.target.value)} rows={3} />
-                      <p>בחר את עוצמת האתגור. הניסוח שלך יוצג בשיחה, אך התגובה המדומה מחושבת לפי סוג המהלך והעוצמה, לא על ידי הבנת הטקסט.</p>
+                      <p>בחרו את עוצמת האתגור. הניסוח שלכם יוצג בשיחה, אך התגובה המדומה מחושבת לפי סוג המהלך והעוצמה, לא על ידי הבנת הטקסט.</p>
                       <div className="som-tone-options" role="group" aria-label="עוצמת האתגור">
                         {toneOptions.map((item) => (
                           <button key={item.id} type="button" aria-label={item.label + ' ' + item.note} className={tone === item.id ? 'selected' : ''} aria-pressed={tone === item.id} onClick={() => changeTone(item.id)}>
@@ -416,10 +421,10 @@ export function SleightOfMouthPage() {
                           </button>
                         ))}
                       </div>
-                      <button className="btn btn-primary" type="button" disabled={!draft.trim()} onClick={challenge}>אמור את המשפט</button>
+                      <button className="btn btn-primary" type="button" disabled={!draft.trim()} onClick={challenge}>אמרו את המשפט</button>
                     </div>
                   )}
-                  {!selectedMove && <p className="som-hint-inline">בחר אחת מהתבניות. אין חובה לפעול לפי סדר, ואפשר לחזור למהלך שכבר ניסית.</p>}
+                  {!selectedMove && <p className="som-hint-inline">בחרו אחת מהתבניות. אין חובה לפעול לפי סדר, ואפשר לחזור למהלך שכבר ניסית.</p>}
 
                   <div className="som-after-turn">
                     <button type="button" onClick={askCalibration} className="btn btn-secondary">איך אתה מרגיש עכשיו? · בדיקת מצב</button>
@@ -464,7 +469,7 @@ export function SleightOfMouthPage() {
             <ScoreBar title="ודאות באמונה" value={calibrated.conviction} inverse hint="0 = לא בטוח · 10 = בטוח לגמרי" stale={needsCalibration} />
             <ScoreBar title="אפשרויות טובות" value={calibrated.choices} hint="0 = לא רואה · 10 = אפשרויות רבות" stale={needsCalibration} />
             {needsCalibration && <p className="som-calibration-pending">המדדים מציגים את הדיווח האחרון. בתמונה הגוף והמרחק כבר הגיבו, אבל את הקול שבראש ואת הדרכים הפתוחות תגלה רק אם תשאל שוב.</p>}
-            {phase === 'challenge' && !explosion && <button type="button" className="som-calibrate-btn" onClick={askCalibration}>שאל את שלוש השאלות</button>}
+            {phase === 'challenge' && !explosion && <button type="button" className="som-calibrate-btn" onClick={askCalibration}>שאלו את שלוש השאלות</button>}
           </section>
 
           <section className="som-panel som-fact-map">

@@ -54,3 +54,26 @@
 .wim-fab { background: var(--accent-soft); color: var(--ink); box-shadow: none; }
 
 .legacy-tools-page a { color: var(--primary); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rail-foot { display: flex; gap: var(--sp-2); }
+.rail-foot .sound-toggle { min-height: 42px; }
+.rail-foot .sound-toggle:first-child { flex: 1; }
+
+/* Screen details */
+.pattern-search { margin-block-end: var(--sp-4); }
+.pattern-search label, .legacy-tools-page label { font-weight: 700; display: block; margin-block-end: var(--sp-2); }
+.vcl-example-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.prism-card .prism-open-btn { margin-block-start: auto; }
+.cbt-panel > * + label, .cbt-panel .cbt-field-row { margin-block-start: var(--sp-3); }
+.cbt-panel > .btn { margin-block-start: var(--sp-4); }
+.cbt-mobile-stepper span { padding: 3px; font-size: 0; }
+.how-it-works .surface-hidden-principle { margin-block-start: var(--sp-4); text-align: start; }
+@media (max-width: 760px) {
+  .daily-gym-progress { gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+.bodycue-lab .bodycue-card-list { padding: 3px; }
+#prism-result { margin-block-start: var(--sp-5); }
+@media (max-width: 1023px) { .app-toast { top: calc(var(--topbar-h) + 8px); } }
+/* It covered the belief, which already carries its own title. */
+.som-diagram-tag { display: none; }

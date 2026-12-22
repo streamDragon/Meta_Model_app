@@ -19,7 +19,7 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
 
 function chooseCorrect(){
-  const group=screen.getByRole('group',{name:'בחר את התגובה המתאימה'});
+  const group=screen.getByRole('group',{name:'בחרו את התגובה המתאימה'});
   const c=BRIDGE_CASES[0];
   const current=screen.queryByText('איפה המלכוד?')?c.orOptions:
     screen.queryByText('מה מונע ממנו לצאת מהמלכוד?')?c.lockOptions:
@@ -80,7 +80,7 @@ describe('Bridge guided case trainer',()=>{
  });
  it('gives explanatory feedback for an incorrect interpretation, then lets the learner continue',()=>{
    render(<BridgePage/>);
-   const group=screen.getByRole('group',{name:'בחר את התגובה המתאימה'});
+   const group=screen.getByRole('group',{name:'בחרו את התגובה המתאימה'});
    fireEvent.click(within(group).getByRole('button',{name:/אבא שלו צודק/}));
    expect(screen.getByRole('status').textContent).toMatch(/הכללים/);
    expect(screen.getByText('איפה המלכוד?')).toBeTruthy();
@@ -89,7 +89,7 @@ describe('Bridge guided case trainer',()=>{
  });
  it('explains a correct choice before moving, including a visual map and next action',()=>{
    render(<BridgePage/>);
-   const choices=screen.getByRole('group',{name:'בחר את התגובה המתאימה'});
+   const choices=screen.getByRole('group',{name:'בחרו את התגובה המתאימה'});
    const right=BRIDGE_CASES[0].orOptions.find(o=>o.best)!;
    fireEvent.click(within(choices).getByRole('button',{name:new RegExp(right.label.slice(0,12))}));
    expect(screen.getByText('איפה המלכוד?')).toBeTruthy();
@@ -103,7 +103,7 @@ describe('Bridge guided case trainer',()=>{
  });
  it('makes a wrong answer recoverable and provides guided decoding instead of trapping the learner',()=>{
    render(<BridgePage/>);
-   const choices=screen.getByRole('group',{name:'בחר את התגובה המתאימה'});
+   const choices=screen.getByRole('group',{name:'בחרו את התגובה המתאימה'});
    fireEvent.click(within(choices).getByRole('button',{name:/אבא שלו צודק/}));
    const msg=screen.getByRole('status');
    expect(within(msg).getByText('יש כאן משהו שעדיין חסר')).toBeTruthy();
@@ -115,12 +115,12 @@ describe('Bridge guided case trainer',()=>{
  });
  it('allows another attempt after a mistaken answer, without a score or restart',()=>{
    render(<BridgePage/>);
-   const choices=screen.getByRole('group',{name:'בחר את התגובה המתאימה'});
+   const choices=screen.getByRole('group',{name:'בחרו את התגובה המתאימה'});
    fireEvent.click(within(choices).getByRole('button',{name:/יוסי שובר דברים/}));
    fireEvent.click(screen.getByRole('button',{name:'מנסה תשובה אחרת'}));
    expect(screen.queryByText('יש כאן משהו שעדיין חסר')).toBeNull();
    const correct=BRIDGE_CASES[0].orOptions.find(o=>o.best)!;
-   fireEvent.click(within(screen.getByRole('group',{name:'בחר את התגובה המתאימה'})).getByRole('button',{name:new RegExp(correct.label.slice(0,10))}));
+   fireEvent.click(within(screen.getByRole('group',{name:'בחרו את התגובה המתאימה'})).getByRole('button',{name:new RegExp(correct.label.slice(0,10))}));
    expect(screen.getByRole('region',{name:'מה גילית ולמה זה חשוב'})).toBeTruthy();
  });
  it('recognizes blocked exit and asks a meta question before allowing the bridge',()=>{
@@ -150,7 +150,7 @@ describe('Bridge guided case trainer',()=>{
    expect(screen.getByText(/הוא הצליח לעצור ולפנות ליוסי/)).toBeTruthy();
    expect(screen.getByText('לפני: 8/10')).toBeTruthy();
    expect(screen.getByText('אחרי: 6/10')).toBeTruthy();
-   fireEvent.click(screen.getByRole('button',{name:'שמור את הכרטיס לתרגול חוזר'}));
+   fireEvent.click(screen.getByRole('button',{name:'שמרו את הכרטיס לתרגול חוזר'}));
    expect(screen.getByText(/חזרות: יום 1, יום 3 ויום 7/)).toBeTruthy();
    expect(loadBridgeCards()).toHaveLength(1);
    expect(loadBridgeCards()[0].draft.caseId).toBe('moshe');

@@ -144,7 +144,7 @@ export function GForceActionMapPage() {
   const handlePhoto = (kind: 'before' | 'after', file: File | undefined) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) { setPhotoError('צריך לבחור קובץ תמונה.'); return; }
-    if (file.size > 5 * 1024 * 1024) { setPhotoError('התמונה גדולה מדי. בחר תמונה עד 5MB.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setPhotoError('התמונה גדולה מדי. בחרו תמונה עד 5MB.'); return; }
     setPhotoError('');
     const url = URL.createObjectURL(file);
     setPhoto((current) => ({ ...current, [kind]: url }));
@@ -164,7 +164,7 @@ export function GForceActionMapPage() {
         </div>
       </div>
       <button type="button" className="gf-split-link" onClick={() => setExpandedStep(expandedStep === step.id ? null : step.id)}>
-        {expandedStep === step.id ? 'סגור פירוק' : '+ הפעולה גדולה מדי? פרק לצעד קטן'}
+        {expandedStep === step.id ? 'סגרו פירוק' : '+ הפעולה גדולה מדי? פרקו לצעד קטן'}
       </button>
       {expandedStep === step.id && <div className="gf-split-editor">
         <label htmlFor={`sub-${step.id}`}>מה הדבר הקטן הראשון שצריך לעשות?</label>
@@ -173,7 +173,7 @@ export function GForceActionMapPage() {
             onChange={(event) => setSubstepText((old) => ({ ...old, [step.id]: event.target.value }))}
             onKeyDown={(event) => { if (event.key === 'Enter') addSubstep(step.id); }}
             placeholder="למשל: להביא סל" />
-          <button type="button" onClick={() => addSubstep(step.id)}>הוסף</button>
+          <button type="button" onClick={() => addSubstep(step.id)}>הוספה</button>
         </div>
       </div>}
       {step.children.length > 0 && <ul className="gf-nested">{step.children.map((child) => renderStep(child, depth + 1))}</ul>}
@@ -182,7 +182,7 @@ export function GForceActionMapPage() {
 
   return <div className="gf-page" dir="rtl">
     <header className="gf-intro">
-      <span className="gf-eyebrow">WISDOM • G-FORCE + PERSONAL TIME MAP</span>
+      <span className="gf-eyebrow">G-Force · מפת דרך אישית</span>
       <h2>🧭 מפת המהלך שלי</h2>
       <p>ממצב קיים למצב רצוי. כל מעבר הוא פעולה שאפשר לבדוק, לבצע או לפרק. בלי בינה מלאכותית ובלי אבחון אוטומטי.</p>
     </header>
@@ -192,17 +192,17 @@ export function GForceActionMapPage() {
       <input id="gf-title" value={map.title} onChange={(event) => patch({ title: event.target.value })} maxLength={120} />
       <div className="gf-scenes">
         <div className="gf-scene gf-before"><span aria-hidden="true">📍</span><label htmlFor="gf-present">המצב עכשיו</label>
-          {photo.before && <img className="gf-user-photo" src={photo.before} alt="תמונת המצב הנוכחי שהמשתמש בחר" />}
-          <label className="gf-photo-add">📷 הוסף תמונת מצב <input type="file" accept="image/*" aria-label="תמונת לפני" onChange={(event) => handlePhoto('before', event.target.files?.[0])} /></label>
+          {photo.before && <img className="gf-user-photo" src={photo.before} alt="תמונת המצב הנוכחי שנבחרה" />}
+          <label className="gf-photo-add">📷 הוסיפו תמונת מצב <input type="file" accept="image/*" aria-label="תמונת לפני" onChange={(event) => handlePhoto('before', event.target.files?.[0])} /></label>
           <textarea id="gf-present" rows={3} value={map.present} onChange={(event) => patch({ present: event.target.value })} /></div>
         <span className="gf-scene-arrow" aria-hidden="true">↓</span>
         <div className="gf-scene gf-after"><span aria-hidden="true">🎯</span><label htmlFor="gf-desired">כך אדע שהצלחתי</label>
-          {photo.after && <img className="gf-user-photo" src={photo.after} alt="תמונת המצב הרצוי שהמשתמש בחר" />}
-          <label className="gf-photo-add">📷 הוסף תמונת יעד <input type="file" accept="image/*" aria-label="תמונת אחרי" onChange={(event) => handlePhoto('after', event.target.files?.[0])} /></label>
+          {photo.after && <img className="gf-user-photo" src={photo.after} alt="תמונת המצב הרצוי שנבחרה" />}
+          <label className="gf-photo-add">📷 הוסיפו תמונת יעד <input type="file" accept="image/*" aria-label="תמונת אחרי" onChange={(event) => handlePhoto('after', event.target.files?.[0])} /></label>
           <textarea id="gf-desired" rows={3} value={map.desired} onChange={(event) => patch({ desired: event.target.value })} /></div>
       </div>
       {photoError && <p role="alert">{photoError}</p>}
-      <p className="gf-minor">תמונות שבחרת מוצגות זמנית במכשיר בלבד ואינן נכללות בייצוא JSON. אין יצירת תמונות אוטומטית.</p>
+      <p className="gf-minor">התמונות מוצגות במכשיר שלכם בלבד, ואינן נכנסות לקובץ שמורידים.</p>
     </section>
     <section className="gf-panel" aria-labelledby="gf-resources">
       <h3 id="gf-resources">🧰 מה צריך להכין?</h3>
@@ -221,7 +221,7 @@ export function GForceActionMapPage() {
           if (label) patch({ resources: [...map.resources, { id: crypto.randomUUID(), label, ready: false }] });
           event.currentTarget.reset();
         }}><input name="resource" aria-label="שם המשאב" placeholder="למשל: סל לאחסון" maxLength={90} />
-          <button type="submit">הוסף משאב</button></form>
+          <button type="submit">הוסיפו משאב</button></form>
       </details>
     </section>
     <section className="gf-panel" aria-labelledby="gf-steps">
@@ -232,14 +232,14 @@ export function GForceActionMapPage() {
         <input aria-label="פעולה חדשה" placeholder="איזו פעולה נוספת נדרשת?" value={newAction}
           onChange={(event) => setNewAction(event.target.value)}
           onKeyDown={(event) => { if (event.key === 'Enter') addStep(); }} />
-        <button type="button" onClick={addStep}>+ הוסף</button>
+        <button type="button" onClick={addStep}>+ הוספה</button>
       </div>
     </section>
     <section className="gf-panel gf-reflection" aria-labelledby="gf-reflection">
       <h3 id="gf-reflection">🧠 שאלות G-Force לפי הצורך</h3>
       <p>לא חייבים לענות על כל שאלה. פותחים אותן רק כשזה עוזר להמשיך.</p>
       <button type="button" className="gf-secondary" onClick={() => setShowGForce((value) => !value)}>
-        {showGForce ? 'הסתר שאלות' : 'פתח שאלות עומק'}
+        {showGForce ? 'הסתירו שאלות' : 'פתחו שאלות עומק'}
       </button>
       {showGForce && <div className="gf-questions">{REFLECTIONS.map(({ key, label, placeholder }) =>
         <label key={key}>{label}<textarea rows={2} value={map[key]} placeholder={placeholder}
@@ -254,19 +254,18 @@ export function GForceActionMapPage() {
         <button type="button" className="gf-primary" onClick={() => {
           saveToFile(map, caseText);
           setCaseSaved(true);
-          setExportMessage('קובץ המפה ירד למכשיר שלך. לא נשלח מידע לאתר.');
-        }}>ייצוא המפה והמקרה</button>
+          setExportMessage('קובץ המפה ירד למכשיר שלכם. לא נשלח מידע לאתר.');
+        }}>הורדת המפה והמקרה</button>
         <button type="button" className="gf-secondary" onClick={() => {
           saveToFile(map, '');
           setExportMessage('קובץ המפה ללא המקרה האישי ירד למכשיר.');
-        }}>ייצוא בלי מקרה אישי</button>
+        }}>הורדה בלי המקרה האישי</button>
       </div>
-      {caseSaved && <p role="status">המקרה לא נשלח; ניתן לשלוח את הקובץ באופן יזום רק אם תרצה.</p>}
+      {caseSaved && <p role="status">המקרה לא נשלח; ניתן לשלוח את הקובץ באופן יזום רק אם תרצו.</p>}
       {exportMessage && <p role="status">{exportMessage}</p>}
-      <p className="gf-minor">טופס פניות לשרת יופעל רק אחרי הקמת תיבה פרטית עם הרשאות, מדיניות שמירה ואישור מפורש לשליחה.</p>
     </section>
     <footer className="gf-footer">
-      <span>המפה נשמרת בדפדפן הנוכחי בלבד. שמור עותק בקובץ אם חשוב לך שלא תאבד.</span>
+      <span>המפה נשמרת בדפדפן הנוכחי בלבד. שמרו עותק בקובץ אם חשוב לכם שלא תאבד.</span>
       <button type="button" className="gf-reset" onClick={() => { if (window.confirm('לאפס את המפה לדוגמה?')) setMap(SAMPLE); }}>חזרה לדוגמה</button>
     </footer>
   </div>;

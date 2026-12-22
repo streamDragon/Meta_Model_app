@@ -15,25 +15,25 @@ export function CategoriesPage() {
   return (
     <>
       <div className="iceberg-explainer card">
-        <img src={icebergImg} alt="קרחון: מעל המים מבנה השטח, מתחת למים מבנה העומק" loading="lazy" />
+        <img src={icebergImg} alt="קוביות מפוזרות שהופכות למפה מסודרת של רעיונות" loading="lazy" />
         <div>
-          <h2>מתמונת שטח למבנה עומק 🧊</h2>
+          <h2>ממבנה השטח למבנה העומק</h2>
           <p>
-            כל משפט שאנחנו שומעים הוא רק <strong>קצה הקרחון</strong> — מבנה השטח.
+            כל משפט שאנחנו שומעים הוא רק <strong>קצה הקרחון</strong>, מבנה השטח.
             מתחת למים מסתתר מבנה העומק: מה נמחק, מה עוות ומה הוכלל. שלוש משפחות
             הדפוסים שלמטה עוזרות לבחור מה כדאי לברר. דפוס לשוני אינו הוכחה שהדובר טועה.
           </p>
           <SurfaceHiddenPrinciple compact />
           <HowItWorks
             steps={[
-              { icon: '👀', title: 'קרא דוגמה', detail: 'פתח קטגוריה וראה משפט אמיתי' },
-              { icon: '🧠', title: 'הבן את הדפוס', detail: 'מה בדיוק חסר או התעוות' },
-              { icon: '🎯', title: 'תרגל מיד', detail: 'כפתור "תרגל קטגוריה זו" בסוף כל קטגוריה' },
+              { icon: '👀', title: 'קראו דוגמה', detail: 'פתחו קטגוריה וראו משפט אמיתי' },
+              { icon: '🧠', title: 'הבינו את הדפוס', detail: 'מה בדיוק חסר או התעוות' },
+              { icon: '🎯', title: 'תרגלו מיד', detail: 'כפתור "תרגלו קטגוריה זו" בסוף כל קטגוריה' },
             ]}
           />
         </div>
       </div>
-      <div className="card"><label htmlFor="pattern-search">חפש דפוס, דוגמה או מילה מהמשפט</label><input id="pattern-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="למשל: חייב, כולם, יודע, השוואה" />{categories.length === 0 && <p role="status">לא נמצאה התאמה במילון. נסה מילה אחרת, או פתח אימון שיחה.</p>}</div>
+      <div className="card pattern-search"><label htmlFor="pattern-search">חפשו דפוס, דוגמה או מילה מהמשפט</label><input id="pattern-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="למשל: חייב, כולם, יודע, השוואה" />{categories.length === 0 && <p role="status">לא נמצאה התאמה במילון. נסו מילה אחרת, או פתחו אימון שיחה.</p>}</div>
       <div id="categories-container">
         {categories.map((category, index) => (
           <details
@@ -77,7 +77,7 @@ export function CategoriesPage() {
               className="btn btn-primary category-practice-btn"
               onClick={() => launchPractice(category.id)}
             >
-              תרגל קטגוריה זו
+              תרגלו קטגוריה זו
             </button>
           </details>
         ))}

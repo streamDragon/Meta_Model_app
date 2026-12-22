@@ -9,13 +9,13 @@ import './hiddenBelief.css';
 
 type Mode = 'transcript' | 'training';
 const DEMO_LINES = [
-  "My father calls every night and criticizes how I raise my kids.",
-  "After the call I shout at the kids and hate myself.",
-  "I think I'm an okay father. Most days.",
-  "When Abba says something, it's like what I think stops counting. As if his voice is the real one.",
-  "Just once I wish he'd see me.",
+  'אבא שלי מתקשר כל ערב ומבקר אותי על איך שאני מגדל את הילדים.',
+  'אחרי השיחה אני צועק על הילדים, ואז כועס על עצמי.',
+  'אני חושב שאני אבא טוב. ברוב הימים.',
+  'כשאבא אומר משהו, מה שאני חושב כבר לא נחשב. כאילו הקול שלו הוא הקול האמיתי.',
+  'הלוואי שפעם אחת הוא יראה אותי.',
 ];
-const MOSES_EXAMPLE = DEMO_LINES.join('\n');
+const DEMO_TEXT = DEMO_LINES.join('\n');
 
 export function HiddenBeliefXrayPage() {
   const { addXP, recordSession } = useProgress();
@@ -76,7 +76,7 @@ export function HiddenBeliefXrayPage() {
   };
   const loadDemo = () => {
     cancelPending(); setSemanticConsent(false); setAnalysisSource('local');
-    setText(MOSES_EXAMPLE); setNonverbal(''); setQuestion('');
+    setText(DEMO_TEXT); setNonverbal(''); setQuestion('');
     setIntuition('הרגשתי שלביקורת של אבא יש משמעות גדולה במיוחד.');
     setAnalysed(false); setFindings([]); setReviews({}); setExample(true);
   };
@@ -116,7 +116,7 @@ export function HiddenBeliefXrayPage() {
   };
 
   return (
-    <main className="hbx-page" dir="rtl">
+    <div className="hbx-page" dir="rtl">
       <header className="hbx-heading">
         <span className="hbx-eyebrow">מעבדת מטה־מודל · השערות על קשרים בין משפטים</span>
         <h2>רנטגן אמונות נסתרות</h2>
@@ -132,11 +132,11 @@ export function HiddenBeliefXrayPage() {
         <div className="hbx-entry-head">
           <strong>{mode === 'training' ? 'מה נאמר בשיחה?' : 'מה האדם אמר?'}</strong>
           <div className="hbx-controls">
-            <button type="button" className="hbx-link" onClick={loadDemo}>נסה מקרה לדוגמה</button>
-            <button type="button" className="hbx-link" onClick={clear}>נקה הכול</button>
+            <button type="button" className="hbx-link" onClick={loadDemo}>נסו מקרה לדוגמה</button>
+            <button type="button" className="hbx-link" onClick={clear}>נקו הכול</button>
           </div>
         </div>
-        <label htmlFor="hbx-transcript" className="hbx-small">הדבק כמה משפטים. רצוי משפט אחד בכל שורה. ללא שמות ופרטים מזהים.</label>
+        <label htmlFor="hbx-transcript" className="hbx-small">הדביקו כמה משפטים. רצוי משפט אחד בכל שורה. ללא שמות ופרטים מזהים.</label>
         <textarea id="hbx-transcript" rows={7} maxLength={14000} value={text} onChange={e => {cancelPending();setText(e.target.value);setAnalysed(false);setExample(false);}} placeholder={'לדוגמה:\nאני חושב שאני בסדר.\nאבל כשאבא מבקר אותי אני מתפרץ.'} />
         <details className="hbx-details">
           <summary>+ תצפית גופנית, אם נמסרה</summary>
@@ -148,7 +148,7 @@ export function HiddenBeliefXrayPage() {
           <input id="hbx-question" value={question} onChange={e=>setQuestion(e.target.value)} placeholder="השאלה ששאלתי היתה..." />
           <label htmlFor="hbx-intuition">למה שאלת דווקא את זה?</label>
           <input id="hbx-intuition" value={intuition} onChange={e=>setIntuition(e.target.value)} placeholder="הרגשתי שיש כאן משהו..." />
-          <p>אחרי הניתוח השווה את השאלה שלך להשערה. ההתאמה אינה נבדקת אוטומטית.</p>
+          <p>אחרי הניתוח השוו את השאלה שלכם להשערה. ההתאמה אינה נבדקת אוטומטית.</p>
         </div>}
         {risky && <div role="alert" className="hbx-alert">הטקסט עשוי לתאר סיכון לפגיעה. הכלי עוצר כאן: יש לברר את הבטיחות בעזרת איש מקצוע מוסמך, ובסכנה מיידית לפנות לשירותי החירום המקומיים.</div>}
         <div className="hbx-privacy">🔒 הניתוח המקומי פועל בדפדפן בלי לשלוח טקסט. האפליקציה אינה שומרת טקסט או משוב. ניתוח סמנטי חיצוני, כשהוא זמין, שולח טקסט רק לאחר אישור מפורש; על ספק המודל עשויה לחול מדיניות עיבוד ושמירה משלו.</div>
@@ -161,13 +161,13 @@ export function HiddenBeliefXrayPage() {
           {semanticBusy && <button type="button" className="hbx-link" onClick={cancelPending}>בטל בקשה</button>}
         </div>}
         {semanticError && <p role="alert" className="hbx-alert">{semanticError}</p>}
-        <button type="button" className="hbx-primary" disabled={!canAnalyse} onClick={run}>גלה השערות אפשריות (מקומי)</button>
+        <button type="button" className="hbx-primary" disabled={!canAnalyse} onClick={run}>גלו השערות אפשריות (מקומי)</button>
       </section>
 
       {analysed && <section className="hbx-results" aria-live="polite">
         <div className="hbx-results-heading">
           <div><span className="hbx-eyebrow">{analysisSource === 'local' ? 'בדיקה לשונית מקומית' : 'ניתוח סמנטי חיצוני בהסכמתך'} · לא קריאת מחשבות</span><h3>{findings.length ? `${findings.length} השערות לבדיקה` : 'לא זוהה קשר ברור'}</h3></div>
-          <button className="hbx-link" type="button" onClick={() => setShowRows(v=>!v)}>{showRows?'הסתר מיפוי':'מיפוי לתבניות ברין'}</button>
+          <button className="hbx-link" type="button" onClick={() => setShowRows(v=>!v)}>{showRows?'הסתירו מיפוי':'מיפוי לתבניות ברין'}</button>
         </div>
         {!findings.length && <p className="hbx-empty">לא נמצאו סימנים מספיקים לפי הכללים המצומצמים של הכלי. זה לא אומר שאין משמעות נסתרת. אפשר להוסיף תיאור של האירוע, הפרשנות והתגובה, או לבחור דוגמה.</p>}
         {findings.map((finding,index) => {
@@ -192,14 +192,14 @@ export function HiddenBeliefXrayPage() {
           </article>;
         })}
         {mode === 'training' && findings.length > 0 && <aside className="hbx-reflection">
-          <strong>החשיבה שלך כמטפל</strong>
+          <strong>החשיבה שלכם</strong>
           <p><b>השאלה:</b> {question.trim() || 'לא הוזנה שאלה'}</p>
           <p><b>האינטואיציה:</b> {intuition.trim() || 'לא הוזן הסבר'}</p>
-          <p>בדוק אם השאלה שלך חקרה את הקשר המוצע, עקפה אותו או הקדימה את התזמון. אין כאן שיפוט אוטומטי של איכות השאלה.</p>
+          <p>בדקו אם השאלה שלכם חקרה את הקשר המוצע, עקפה אותו או הקדימה את התזמון. אין כאן שיפוט אוטומטי של איכות השאלה.</p>
         </aside>}
         {!example && <p className="hbx-small">הכלי עשוי להחמיץ קשרים, וההשערות אינן ידיעה על מה שהאדם באמת מאמין.</p>}
       </section>}
-      <footer className="hbx-disclaimer">מיועד ללמידה ולהדרכה, לא לאבחון, לטיפול אוטומטי או להסיק אמונות על אנשים ללא אימות עמם. שמות הקטגוריות ומיפוי שורות ברין עדיין טעונים אישור של בעל הפרויקט.</footer>
-    </main>
+      <footer className="hbx-disclaimer">מיועד ללמידה ולהדרכה, לא לאבחון, לטיפול אוטומטי או להסיק אמונות על אנשים ללא אימות עמם.</footer>
+    </div>
   );
 }

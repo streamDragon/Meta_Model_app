@@ -53,3 +53,15 @@ body.living-triples-standalone .ltv3-shell { grid-template-columns: minmax(0, 1f
 .ltv3-welcome-page > .meta-feature-chrome--top { display: none !important; }
 .ltv3-welcome-page :is(.meta-feature-welcome-shell, .meta-feature-shell__frame, .meta-feature-shell__frame > *) { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box; }
 @media (min-width: 1025px) { .ltv3-welcome-page .meta-feature-shell__frame { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) !important; } }
+#fw-verb .btn-link { background: #fff !important; color: #0b5f73 !important; border-color: #0b5f73 !important; }
+#startBtn.primary { background: #ffc02e; color: #0a303c; }
+.c2n-kv, .btl-mini-card, .btl-mini-list, .btl-info-card, .btl-mode-card, .c2n-group { align-content: start; }
+.c2n-kv b { display: block; }
+.cc-entry-card > .cc-entry-purpose { order: -1; }
+/* Scenario number and launch mode are internal details. */
+.it-home-tags .it-chip:nth-child(n + 2) { display: none; }
+/* A finished entrance animation left a transform here, so "fixed" dialogs were placed in the page instead of the screen. */
+.practice-tab-content { animation: none !important; transform: none !important; }
+/* Open dialogs go above the top bar, or their close button hides under it. */
+body:has([role='dialog'][aria-modal='true']:not(.app-help)) .app-bar { z-index: 0; }
+.cc-layer:not(.cc-layer-center) .cc-settings-shell-grid { grid-template-columns: minmax(0, 1fr) !important; }

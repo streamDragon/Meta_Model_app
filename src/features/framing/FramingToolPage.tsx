@@ -48,7 +48,7 @@ export function FramingToolPage(){
  }
  function choose(option:Option){
   if(!option.good){
-   setCoachMessage('זאת שאלה שאולי תועיל בשלב אחר, אבל היא לא חוקרת את הכיוון שביקשנו. נסה שוב.');
+   setCoachMessage('זאת שאלה שאולי תועיל בשלב אחר, אבל היא לא חוקרת את הכיוון שביקשנו. נסו שוב.');
    return;
   }
   setSelected(option);setCoachMessage(pick(coachPraise));
@@ -66,7 +66,7 @@ export function FramingToolPage(){
   else{setIndex(next);setQuestionOptions(shuffle(missionOrder[next].options));setPhase('choose');}
  }
  function pickChallenge(option:Option){
-  if(!option.good){setChallengeFeedback('השאלה הזאת אינה אחד משני הכיוונים המרכזיים שנבחרו למקרה. נסה למצוא שאלה שמשנה את הקשר בין עובדה למסקנה.');return;}
+  if(!option.good){setChallengeFeedback('השאלה הזאת אינה אחד משני הכיוונים המרכזיים שנבחרו למקרה. נסו למצוא שאלה שמשנה את הקשר בין עובדה למסקנה.');return;}
   setChallengeSelected(option);setChallengeFeedback('כיוון מתאים. עכשיו נשאל ונקשיב לתשובה.');setPhase('insight');
  }
  const synthesis = findings.length ? [
@@ -78,7 +78,7 @@ export function FramingToolPage(){
   'זוהי המפה של הדובר כפי שנחשפה בתרגול. אין כאן קביעה מה באמת חושבת החברה.'
  ] : [];
 
- return <main className="ftg" dir="rtl">
+ return <div className="ftg" dir="rtl">
   <header className="ftg-header">
    <span className="ftg-eyebrow">פריימינג טול · אימון מודרך</span>
    <h2>מה המשפט לא מספר לנו?</h2>
@@ -91,7 +91,7 @@ export function FramingToolPage(){
   {showLegend&&<section className="ftg-legend" aria-label="מקרא ודאות"><span><i className="ftg-mark high"/>8–10 ביטחון גבוה</span><span><i className="ftg-mark medium"/>5–7 בינוני</span><span><i className="ftg-mark low"/>1–4 נמוך</span><span><i className="ftg-mark unknown"/>לא נשאל</span><small>הצבע מציג את מידת הוודאות של הדובר, לא את נכונות הטענה בעולם.</small></section>}
   <section className="ftg-statement" aria-label="הנושא שבמרכז"><small>מה שהאדם אמר</small><blockquote>{topics[topic].statement}</blockquote></section>
   <section className="ftg-compass-section" aria-label="מפת הפריימינג">
-   <div className="ftg-map-heading"><strong>מפת האדם</strong><span>{findings.length} מתוך {missions.length} כיוונים שנחקרו</span><button onClick={()=>setMapExpanded(!mapExpanded)} aria-expanded={mapExpanded}>{mapExpanded?'צמצם':'פתח מפה'} ◉</button></div>
+   <div className="ftg-map-heading"><strong>מפת האדם</strong><span>{findings.length} מתוך {missions.length} כיוונים שנחקרו</span><button onClick={()=>setMapExpanded(!mapExpanded)} aria-expanded={mapExpanded}>{mapExpanded?'צמצם':'פתחו מפה'} ◉</button></div>
    <div className="ftg-cross">
     <div className="ftg-axis ftg-axis-v"/><div className="ftg-axis ftg-axis-h"/>
     <div className="ftg-cross-node north"><strong>↑ {directions.north.title}</strong><small>{collected.north[0]?.text||'עדיין אין מידע'}</small>{collected.north.length>0&&<span className={`ftg-mark ${band(collected.north[0].certainty)}`}/>}</div>
@@ -107,24 +107,24 @@ export function FramingToolPage(){
   </section>
   {phase==='choose'&&current&&<section className="ftg-training" aria-live="polite">
    <div className="ftg-guide"><span className="ftg-avatar">✦</span><div><small>המדריכה · סבב {index+1} מתוך {missionOrder.length}</small><p>{current.coach}</p></div></div>
-   <h3>איזו שאלה תשאל?</h3>
+   <h3>איזו שאלה תשאלו?</h3>
    <div className="ftg-options">{questionOptions.map(o=><button key={o.id} onClick={()=>choose(o)}>{o.text}</button>)}</div>
    {coachMessage&&<p className="ftg-feedback" role="status">{coachMessage}</p>}
   </section>}
   {(phase==='response'||phase==='emotion'||phase==='certainty')&&selected&&<section className="ftg-training" aria-live="polite">
    <div className="ftg-guide"><span className="ftg-avatar">✦</span><p>{coachMessage}</p></div>
    <div className="ftg-said"><small>שאלת המטפל</small><p>{selected.text}</p><small>תשובת המטופל המדומה</small><strong>{selected.reply}</strong></div>
-   {phase==='response'&&<button className="ftg-primary" onClick={()=>setPhase('emotion')}>שאל על הרגש</button>}
+   {phase==='response'&&<button className="ftg-primary" onClick={()=>setPhase('emotion')}>שאלו על הרגש</button>}
    {(phase==='emotion'||phase==='certainty')&&<div className="ftg-follow">
      <p>{feelingQ}</p><strong>״{selected.feeling}״</strong>
-     {phase==='emotion'&&<button className="ftg-primary" onClick={()=>setPhase('certainty')}>שאל על ודאות</button>}
+     {phase==='emotion'&&<button className="ftg-primary" onClick={()=>setPhase('certainty')}>שאלו על ודאות</button>}
    </div>}
-   {phase==='certainty'&&<div className="ftg-follow"><p>{certaintyQ}</p><strong>״{selected.certainty} מתוך 10״</strong><small>זוהי ודאות סובייקטיבית של המטופל המדומה.</small><button className="ftg-primary" onClick={capture}>הוסף למפה והמשך</button></div>}
+   {phase==='certainty'&&<div className="ftg-follow"><p>{certaintyQ}</p><strong>״{selected.certainty} מתוך 10״</strong><small>זוהי ודאות סובייקטיבית של המטופל המדומה.</small><button className="ftg-primary" onClick={capture}>הוסיפו למפה והמשיכו</button></div>}
   </section>}
   {phase==='complete'&&<section className="ftg-training" aria-live="polite">
    <div className="ftg-guide"><span className="ftg-avatar">✦</span><p>מיפינו את ארבעת הכיוונים. עכשיו נסתכל על התמונה השלמה, בלי לשנות דבר בדברי האדם.</p></div>
    <h3>הניסוח השלם של המפה</h3><div className="ftg-synthesis">{synthesis.map((line,i)=><p key={i}>{line}</p>)}</div>
-   <button className="ftg-primary" onClick={()=>{setPhase('challenge');setChallengeOptions(shuffle(challenges));}}>עבור לשלב האתגור</button>
+   <button className="ftg-primary" onClick={()=>{setPhase('challenge');setChallengeOptions(shuffle(challenges));}}>עברו לשלב האתגור</button>
   </section>}
   {phase==='challenge'&&<section className="ftg-training" aria-live="polite">
    <div className="ftg-guide"><span className="ftg-avatar">✦</span><p>עכשיו, כשהמפה נחשפה, איזו שאלה עשויה ליצור שינוי משמעותי? יש שתי אפשרויות טובות.</p></div>
@@ -132,7 +132,7 @@ export function FramingToolPage(){
    {challengeFeedback&&<p role="status" className="ftg-feedback">{challengeFeedback}</p>}
   </section>}
   {phase==='insight'&&challengeSelected&&<section className="ftg-training" aria-live="polite">
-   <p className="ftg-feedback">{challengeFeedback}</p><button className="ftg-primary" onClick={()=>setPhase('finished')}>שאל את המטופל: {challengeSelected.text}</button>
+   <p className="ftg-feedback">{challengeFeedback}</p><button className="ftg-primary" onClick={()=>setPhase('finished')}>שאלו את המטופל: {challengeSelected.text}</button>
   </section>}
   {phase==='finished'&&challengeSelected&&<section className="ftg-training" aria-live="polite">
    <h3>פריצת דרך אפשרית</h3><blockquote className="ftg-breakthrough">״{challengeSelected.reply}״</blockquote><p>{challengeSelected.finding}</p>
@@ -143,5 +143,5 @@ export function FramingToolPage(){
    <p>בשיחה אמיתית ייתכנו כמה שאלות טובות לאותו כיוון. כל שאלה תחשוף היבט מעט אחר של מפת האדם. המטרה אינה לדקלם שאלה אחת, אלא להבין איזה מידע היא עשויה להביא.</p>
   </details>
   <p className="ftg-note">המטופל והמדריכה בדוגמה מתוסרטים מראש. אין כאן AI, אבחון או שמירה של מידע אישי.</p>
- </main>;
+ </div>;
 }

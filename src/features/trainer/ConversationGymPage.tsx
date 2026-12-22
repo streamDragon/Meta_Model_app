@@ -194,13 +194,13 @@ export function ConversationGymPage() {
             <span className="conversation-kicker">✨ מומלץ עכשיו</span>
             <h3>{nextScenario.title}</h3>
             <p>{getConversationDecisionPath(nextScenario).focus}</p>
-            <button className="btn btn-primary" onClick={() => start(nextScenario)}>מתחילים</button>
+            <button className="btn btn-primary" aria-label={`מתחילים: ${nextScenario.title}`} onClick={() => start(nextScenario)}>מתחילים</button>
           </div>
         </section>
-        <div className="conversation-feed-heading"><h3>עוד סיטואציות</h3><span>{CONVERSATION_SCENARIOS.length} אימונים</span></div>
+        <div className="conversation-feed-heading"><h3>עוד סיטואציות</h3><span>{CONVERSATION_SCENARIOS.length - 1} אימונים</span></div>
         <div className="conversation-scenario-feed">
-          {CONVERSATION_SCENARIOS.map((item) => (
-            <button type="button" className="conversation-feed-item" key={item.id} onClick={() => start(item)} aria-label={'תרגל: ' + item.title}>
+          {CONVERSATION_SCENARIOS.filter((item) => item.id !== nextScenario.id).map((item) => (
+            <button type="button" className="conversation-feed-item" key={item.id} onClick={() => start(item)} aria-label={'תרגלו: ' + item.title}>
               <img src={getConversationPresentation(item)?.image} alt="" loading="lazy" className="conversation-feed-image" />
               <span className="conversation-feed-copy"><strong>{item.title}</strong><span className="conversation-feed-context">{item.context}</span><small>{getConversationDecisionPath(item).focus}</small></span>
               <span className="conversation-feed-chevron" aria-hidden="true">‹</span>
@@ -265,7 +265,7 @@ export function ConversationGymPage() {
               <blockquote className="conversation-spoken">{speakerLine}</blockquote>
               {selected && <div className="therapist-emotion" aria-live="polite"><span>{illustratedRepairEmotion?.icon ?? emotion?.icon}</span><strong>{illustratedRepairEmotion?.label ?? emotion?.label}</strong><small>תגובה אפשרית בסימולציה</small></div>}
               {selected && <blockquote className="therapist-client-reply">{lastText}</blockquote>}
-              {repairChoice && <div className="therapist-repair-exchange" aria-live="polite"><p><strong>ניסית לתקן:</strong> {repairChoice.text}</p><blockquote>{repairChoice.reply}</blockquote></div>}
+              {repairChoice && <div className="therapist-repair-exchange" aria-live="polite"><p><strong>ניסיתם לתקן:</strong> {repairChoice.text}</p><blockquote>{repairChoice.reply}</blockquote></div>}
             </section>
           )}
           {!done && (
@@ -276,7 +276,7 @@ export function ConversationGymPage() {
           )}
 
           {!done && room === 'scene' && showActions && !selected && (
-            <section ref={actionsRef} className="therapist-action-panel" aria-label="בחר תגובה">
+            <section ref={actionsRef} className="therapist-action-panel" aria-label="בחרו תגובה">
               <h3>מה תגיד?</h3>
               <div className="conversation-options" role="group" aria-label="תגובות אפשריות">
                 {options.map((value) => <button type="button" key={value.id} className="learning-option conversation-option" onClick={() => choose(value)}>{value.text}</button>)}
@@ -292,9 +292,9 @@ export function ConversationGymPage() {
               {moment && <details className="therapist-lesson"><summary>📘 {moment.theory.title}</summary><p>{detailedExplanation}</p></details>}
               {selected.quality !== 'helpful' && !repaired && repairMoment && (
                 <>
-                  <button type="button" className="therapist-repair" aria-expanded={repairOpen} onClick={() => setRepairOpen((old) => !old)}>↺ נסה לתקן</button>
+                  <button type="button" className="therapist-repair" aria-expanded={repairOpen} onClick={() => setRepairOpen((old) => !old)}>↺ נסו לתקן</button>
                   {repairOpen && (
-                    <div className="therapist-repair-choices" role="group" aria-label="בחר משפט תיקון">
+                    <div className="therapist-repair-choices" role="group" aria-label="בחרו משפט תיקון">
                       <h4>{repairMoment.prompt}</h4>
                       {repairMoment.choices.map((response) => <button type="button" key={response.id} onClick={() => repair(response)}>{response.text}</button>)}
                     </div>
@@ -302,14 +302,14 @@ export function ConversationGymPage() {
                 </>
               )}
               {repaired && repairChoice && <p className="therapist-repair-confirmation">{repairChoice.feedback} {repairChoice.quality === 'helpful' ? 'תיקון כזה יכול לעזור לקשר להתאושש.' : 'גם ניסיון תיקון לא מבטיח שיפור. אפשר להמשיך ללמוד מהתגובה.'} המהלך הראשון עדיין נשמר במעקב.</p>}
-              <button className="btn btn-primary" type="button" onClick={next}>{turnIndex + 1 === scenario.turns.length ? 'סיים את האימון' : 'המשך השיחה'}</button>
+              <button className="btn btn-primary" type="button" onClick={next}>{turnIndex + 1 === scenario.turns.length ? 'סיימו את האימון' : 'המשך השיחה'}</button>
             </section>
           )}
 
           {!done && room === 'mind' && (
             <section className="therapist-mind-backdrop" aria-label="החשיבה הפנימית של המטפל">
               <div className="therapist-mind-sheet" role="dialog" aria-modal="true" aria-label="בתוך הראש של המטפל">
-                <div className="therapist-mind-head"><span>🧠 בתוך הראש של המטפל <small>הדמות לא שומעת את זה</small></span><button type="button" onClick={() => setRoom('scene')} aria-label="סגור חשיבה">✕</button></div>
+                <div className="therapist-mind-head"><span>🧠 בתוך הראש של המטפל <small>הדמות לא שומעת את זה</small></span><button type="button" onClick={() => setRoom('scene')} aria-label="סגירת החשיבה">✕</button></div>
                 <div className="therapist-mind-tabs">
                   {THINK_TABS.map((tab) => <button type="button" key={tab.id} onClick={() => setLens(tab.id)} className={lens === tab.id ? 'active' : ''} aria-pressed={lens === tab.id}>{tab.icon} {tab.label}</button>)}
                 </div>
@@ -337,11 +337,11 @@ export function ConversationGymPage() {
           {done && (
             <section className="conversation-summary" aria-live="polite">
               <span className="learning-eyebrow">האימון הושלם</span>
-              <h3>מסלול הקשר שלך</h3>
+              <h3>מסלול הקשר שלכם</h3>
               <WorldBeforeAfter before={startingWorld} after={world} voiceBefore={innerVoice} />
               <div className="therapist-history" aria-label="מהלכי הקשר בתרגול">{history.map((score, index) => <span key={index} title={connectionDescription(score)} style={{ height: score + '%' }} />)}</div>
               {moves.length > 0 && (
-                <ol className="conversation-summary-list conversation-recap" aria-label="מה בחרת בכל מהלך">
+                <ol className="conversation-summary-list conversation-recap" aria-label="מה בחרתם בכל מהלך">
                   {moves.map((move) => {
                     const verdict = recapLabel(move.quality);
                     return (

@@ -64,3 +64,11 @@
 - Field ids are read from the public form at run time: matched by question title, then by position. Keep five questions in the form.
 - Link preview: Open Graph tags in `index.html` and `assets/images/share.jpg`, checked for presence and size in every build.
 - Fixed: the about video and the 12 tool links broke when opened from `/feature/about` and `/feature/legacy-tools`.
+
+## 2026-12-22: Full pass over every screen
+- Method: screenshots of all 23 screens and 12 tools on desktop and phone, random-click runs on each, and axe accessibility checks.
+- Broken things fixed: clinic gauges drawer had no styling (class name mismatch) and the gauge rail covered the answers on phones; the help dialog in Living Triples opened off screen; the settings close button in the pattern-question tool sat under the top bar; white-on-white button in Verb Unzip; wrong word highlighted in the 15-question game (now located by text); stale result line in the wording lab.
+- Interface text addresses the user in the plural throughout the app, matching the home page. Dialogue lines spoken by characters stay singular. In the standalone tools only "X/י" forms were changed.
+- Internal notes removed from user-facing text. Hidden-belief demo case is now in Hebrew.
+- Text is at least 13px in the app; text contrast raised to the 4.5:1 level. About page rewritten into sections, same limits and sources.
+- Not changed: clinical and theoretical content.

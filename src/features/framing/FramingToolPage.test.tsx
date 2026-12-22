@@ -31,11 +31,11 @@ describe('four-direction Breen framing practice', () => {
   fireEvent.click(firstQuestion);
   expect(r.getByText(missions[0].options[0].reply!)).toBeTruthy();
   expect(r.getByText(/0 מתוך 4 כיוונים/)).toBeTruthy();
-  fireEvent.click(r.getByRole('button',{name:'שאל על הרגש'}));
+  fireEvent.click(r.getByRole('button',{name:'שאלו על הרגש'}));
   expect(r.getByText('״'+missions[0].options[0].feeling+'״')).toBeTruthy();
-  fireEvent.click(r.getByRole('button',{name:'שאל על ודאות'}));
+  fireEvent.click(r.getByRole('button',{name:'שאלו על ודאות'}));
   expect(r.getByText('״7 מתוך 10״')).toBeTruthy();
-  fireEvent.click(r.getByRole('button',{name:'הוסף למפה והמשך'}));
+  fireEvent.click(r.getByRole('button',{name:'הוסיפו למפה והמשיכו'}));
   expect(r.getByText(/1 מתוך 4 כיוונים/)).toBeTruthy();
   expect(r.getByText(missions[0].options[0].finding!)).toBeTruthy();
  });

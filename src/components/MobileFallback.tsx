@@ -9,7 +9,7 @@ export function MobileFallback({ feature }: { feature: FeatureDef }) {
         {feature.icon}
       </span>
       <h2>{feature.title}</h2>
-      <p className="fallback-headline">הפיצ'ר הזה זמין במחשב 🖥️</p>
+      <p className="fallback-headline">הכלי הזה זמין במחשב</p>
       <p className="muted">
         {feature.mobileFallback?.why ??
           'המסך הזה צריך שולחן עבודה רחב: עמודות מרובות, מפות וגרירה — חוויה שמסך קטן מצמצם.'}

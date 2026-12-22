@@ -32,7 +32,7 @@
             label: 'השמטות',
             shortLabel: 'השמטות',
             description: 'מידע שנעלם מהמשפט',
-            color: '#B85C38',
+            color: '#a75433',
             soft: 'rgba(184, 92, 56, 0.11)'
         }),
         generalization: Object.freeze({
@@ -193,7 +193,7 @@
                 Object.freeze({ level: 'behavior', side: 'b', question: 'ומה את/ה עושה אז?', answer: 'מהנהן כאילו זה בסדר, ואז נסגר ונשאר עם טינה בפנים.', score: 4 }),
                 Object.freeze({ level: 'capability_strategy', side: 'a', question: 'מה לא נבנה שם ברמת היכולת?', answer: 'היכולת לעצור, לדייק ולשאול מה בעצם אני מבקש ברגע הזה.', score: 2 }),
                 Object.freeze({ level: 'capability_strategy', side: 'b', question: 'איזו יכולת נעלמת ממך שם?', answer: 'היכולת להגיד את הצורך שלי בלי להתנצל עליו או להקטין אותו.', score: 2 }),
-                Object.freeze({ level: 'beliefs_values', side: 'a', question: 'מה חייב לקרות כדי שתרגיש/י שאת/ה "מקבל/ת"?', answer: 'שמישהו יקשיב עד הסוף, בלי למהר לפתור או לעבור הלאה.', score: 4 }),
+                Object.freeze({ level: 'beliefs_values', side: 'a', question: 'מה חייב לקרות כדי שתרגישו שאת/ה "מקבל/ת"?', answer: 'שמישהו יקשיב עד הסוף, בלי למהר לפתור או לעבור הלאה.', score: 4 }),
                 Object.freeze({ level: 'beliefs_values', side: 'b', question: 'איזו אמונה הופכת את החסר הזה לכל כך צורב?', answer: 'שאם אני צריך לבקש פעמיים, כנראה שאני לא באמת חשוב.', score: 5 }),
                 Object.freeze({ level: 'identity', side: 'a', question: 'מי האחר נהיה בסיפור הזה?', answer: 'מישהו שמחליט אם יש לי מקום לצרכים שלי או לא.', score: 4 }),
                 Object.freeze({ level: 'identity', side: 'b', question: 'ומי את/ה נהיה/ית מולו?', answer: 'מישהו שצריך להוכיח שהצורך שלו מוצדק.', score: 5 }),
@@ -1183,8 +1183,8 @@
                         }).join('')}
                     </div>
                     <div class="pnm-lib-discovery-row">
-                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #B85C38;background:#f6faf9">
-                            <span class="pnm-lib-discovery-card__label" style="color:#B85C38">הגרעין</span>
+                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #a75433;background:#f6faf9">
+                            <span class="pnm-lib-discovery-card__label" style="color:#a75433">הגרעין</span>
                             <p>${escapeHtml(INTRO_DIALOG.core)}</p>
                         </div>
                         <div class="pnm-lib-discovery-card" style="border-right:4px solid #803f7c;background:#edf7f9">
@@ -1281,7 +1281,7 @@
                     <p class="pnm-lib-subtitle">בחרו תבנית מהרשימה – לחיצה פותחת ישירות את התרגיל</p>
                 </header>
 
-                <div class="pnm-lib-filters" role="tablist" aria-label="סינון לפי משפחה">
+                <div class="pnm-lib-filters" role="group" aria-label="סינון לפי משפחה">
                     ${chips.map((chip) => {
                         const isActive = state.filter === chip.id;
                         const activeStyle = isActive ? `background:${chip.color};color:#fff;border-color:transparent;` : '';
@@ -1883,7 +1883,7 @@
         return `
             <section class="pnm-view pnm-view--library">
                 ${renderLibraryLead()}
-                <div class="pnm-lib-filters" role="tablist" aria-label="סינון לפי משפחה">
+                <div class="pnm-lib-filters" role="group" aria-label="סינון לפי משפחה">
                     ${chips.map((chip) => {
                         const isActive = state.filter === chip.id;
                         const activeStyle = isActive ? `background:${chip.color};color:#fff;border-color:transparent;` : '';

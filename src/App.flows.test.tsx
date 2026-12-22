@@ -52,7 +52,7 @@ describe('Blueprint flow', () => {
     const actionSelect = within(section).getByLabelText('בחירת פעולה') as HTMLSelectElement;
     const actionValue = actionSelect.options[1].value;
     fireEvent.change(actionSelect, { target: { value: actionValue } });
-    fireEvent.click(within(section).getByText('המשך להגדרת הצעד'));
+    fireEvent.click(within(section).getByText('המשיכו להגדרת הצעד'));
 
     // Step 2: fill the two required wizard fields (all selects are in the DOM)
     const successSelect = within(section).getByLabelText('תוצאה') as HTMLSelectElement;
@@ -61,13 +61,13 @@ describe('Blueprint flow', () => {
     fireEvent.change(firstStepSelect, { target: { value: firstStepSelect.options[1].value } });
     const timeSelect = within(section).getByLabelText('זמן') as HTMLSelectElement;
     fireEvent.change(timeSelect, { target: { value: timeSelect.options[1].value } });
-    fireEvent.click(within(section).getByText('המשך לבדיקת חסמים'));
+    fireEvent.click(within(section).getByText('המשיכו לבדיקת חסמים'));
 
     // Step 3: who expects
     fireEvent.change(within(section).getByLabelText(/מי מצפה/), {
       target: { value: 'self' },
     });
-    fireEvent.click(within(section).getByText('הצג את התוכנית'));
+    fireEvent.click(within(section).getByText('הציגו את התוכנית'));
 
     // Step 4 reached: final plan visible, XP awarded once
     expect(within(section).getByText('התוכנית שלי')).toBeTruthy();
@@ -82,15 +82,15 @@ describe('Blueprint flow', () => {
     expect(within(plan).queryByText('נקודת תקיעה')).toBeNull();
     expect(within(plan).getByText('צעד ראשון')).toBeTruthy();
     expect(within(section).getByRole('button', { name: /שמירה לקובץ/ })).toBeTruthy();
-    expect(within(section).queryByText(/ייצא JSON/)).toBeNull();
+    expect(within(section).queryByText(/ייצאו JSON/)).toBeNull();
   });
 
   it('blocks step 2 without an action and shows a toast instead of alert', () => {
     window.location.hash = 'blueprint';
     render(<App />);
     const section = document.getElementById('blueprint')!;
-    fireEvent.click(within(section).getByText('המשך להגדרת הצעד'));
-    expect(screen.getByRole('status').textContent).toContain('בחר פעולה');
+    fireEvent.click(within(section).getByText('המשיכו להגדרת הצעד'));
+    expect(screen.getByRole('status').textContent).toContain('בחרו פעולה');
     expect(storedProgress().xp ?? 0).toBe(0);
   });
 });
@@ -101,14 +101,14 @@ describe('Prism Lab flow', () => {
     render(<App />);
     const section = document.getElementById('prismlab')!;
 
-    fireEvent.click(within(section).getAllByText('בחר פריזמה')[0]);
-    expect((within(section).getByText('בחר נקודת התחלה') as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(within(section).getByText('טען דוגמה לתרגול'));
+    fireEvent.click(within(section).getAllByText('בחרו פריזמה')[0]);
+    expect((within(section).getByText('בחרו נקודת התחלה') as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(within(section).getByText('טענו דוגמה לתרגול'));
     const layer = within(section).getAllByRole('combobox')[0] as HTMLSelectElement;
     fireEvent.change(layer, { target: { value: layer.options[1].value } });
-    fireEvent.click(within(section).getByText('בחר נקודת התחלה'));
+    fireEvent.click(within(section).getByText('בחרו נקודת התחלה'));
     expect(window.localStorage.getItem('prism_sessions')).toBeNull();
-    fireEvent.click(within(section).getByText('שמור את המפה בדפדפן'));
+    fireEvent.click(within(section).getByText('שמרו את המפה בדפדפן'));
 
     expect(within(section).getByText('נקודת התחלה לבדיקה')).toBeTruthy();
     expect(storedProgress().xp).toBe(15);
@@ -128,10 +128,10 @@ describe('Values Lab flow', () => {
 
     fireEvent.click(within(section).getByRole('button', { name: /אוכל/ }));
     expect(within(section).getByRole('heading', { level: 3 }).textContent).toContain('לאכול');
-    expect(within(section).queryByText('＋ הוסף ערך / אילוץ')).toBeNull();
-    expect(within(section).queryByText(/ייצא JSON/)).toBeNull();
+    expect(within(section).queryByText('＋ הוסיפו ערך / אילוץ')).toBeNull();
+    expect(within(section).queryByText(/ייצאו JSON/)).toBeNull();
 
-    fireEvent.click(within(section).getByText('בדוק את המפה'));
+    fireEvent.click(within(section).getByText('בדקו את המפה'));
     expect(storedProgress().xp).toBe(15);
     expect(storedProgress().sessions).toBe(1);
 
@@ -151,9 +151,9 @@ describe('Values Lab flow', () => {
 
     expect(within(section).getByText(/כרטיס 1 מתוך/)).toBeTruthy();
     expect(within(section).getByText('הבא')).toBeTruthy();
-    expect(within(section).queryByText('＋ הוסף ערך / אילוץ')).toBeNull();
-    expect(within(section).queryByText(/ערוך/)).toBeNull();
-    expect(within(section).queryByLabelText('מחק התנגשות')).toBeNull();
+    expect(within(section).queryByText('＋ הוסיפו ערך / אילוץ')).toBeNull();
+    expect(within(section).queryByText(/ערכו/)).toBeNull();
+    expect(within(section).queryByLabelText('מחקו התנגשות')).toBeNull();
   });
 });
 
@@ -163,7 +163,7 @@ describe('Categories → Trainer bridge', () => {
     render(<App />);
     const section = document.getElementById('categories')!;
 
-    fireEvent.click(within(section).getAllByText('תרגל קטגוריה זו')[0]);
+    fireEvent.click(within(section).getAllByText('תרגלו קטגוריה זו')[0]);
 
     expect(window.location.hash).toBe('#practice');
     // jsdom dispatches hashchange asynchronously; the practice tab mounts then
@@ -184,14 +184,14 @@ describe('Layered Trainer flow', () => {
 
     fireEvent.click(section.querySelector('#start-trainer-btn') as HTMLButtonElement);
 
-    expect(within(section.querySelector('.layer-step-card') as HTMLElement).getByText('מצא את ההפרה העיקרית')).toBeTruthy();
+    expect(within(section.querySelector('.layer-step-card') as HTMLElement).getByText('מצאו את ההפרה העיקרית')).toBeTruthy();
     const questionText = section.querySelector('.question-text')?.textContent?.trim();
     const statement = content.practice_statements.find((s) => s.statement === questionText);
     expect(statement).toBeTruthy();
 
     fireEvent.click(within(section).getByLabelText(CATEGORY_LABELS[statement!.category]));
 
-    expect(within(section.querySelector('.layer-step-card') as HTMLElement).getByText('מצא את ההפרה המסתתרת')).toBeTruthy();
+    expect(within(section.querySelector('.layer-step-card') as HTMLElement).getByText('מצאו את ההפרה המסתתרת')).toBeTruthy();
     const wrongHidden = (['DELETION', 'DISTORTION', 'GENERALIZATION'] as ViolationFamily[]).find(
       (family) => !hiddenFamilies(statement!).includes(family),
     );
@@ -232,16 +232,16 @@ describe('Beliefs & Reality Lab flow', () => {
     expect(section).toBeTruthy();
     expect(within(section).getByText('מעבדת אמונות ומציאות')).toBeTruthy();
 
-    const thoughtInput = within(section).getByLabelText('משפט שתפס אותך') as HTMLTextAreaElement;
+    const thoughtInput = within(section).getByLabelText('משפט שתפס אתכם') as HTMLTextAreaElement;
     fireEvent.change(thoughtInput, {
       target: { value: 'אני חייב לעשות מה שכולם אומרים.' },
     });
-    fireEvent.click(within(section).getByText('פתח למפת מחשבה'));
+    fireEvent.click(within(section).getByText('פתחו למפת מחשבה'));
 
     expect(within(section).getByText("חייב / לא יכול")).toBeTruthy();
     expect(within(section).getByText(/מי זה "כולם"/)).toBeTruthy();
 
-    fireEvent.click(within(section).getByText('שמור מפת מחשבה'));
+    fireEvent.click(within(section).getByText('שמרו מפת מחשבה'));
     expect(storedProgress().xp).toBeGreaterThanOrEqual(12);
     expect(JSON.parse(window.localStorage.getItem('cbtSessions') ?? '[]')).toHaveLength(1);
   });

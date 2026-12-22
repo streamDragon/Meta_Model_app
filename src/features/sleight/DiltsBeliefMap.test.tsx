@@ -43,7 +43,7 @@ describe('Dilts diagram certainty and interaction', () => {
     render(<BeliefDiagram belief="אמונה" conviction={9} used={[]} certainties={{}} caseIndex={0} onChoose={(move)=>{picked=move.id;}} />);
     fireEvent.click(screen.getByTestId('map-node-intention'));
     expect(screen.getByRole('region', { name: 'פרטי המהלך שנבחר' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'בחר את המהלך לשיחה' }));
+    fireEvent.click(screen.getByRole('button', { name: 'בחרו את המהלך לשיחה' }));
     expect(picked).toBe('intention');
   });
 });

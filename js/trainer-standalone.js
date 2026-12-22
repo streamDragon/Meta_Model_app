@@ -287,7 +287,7 @@ body {
                     mountId,
                     wrapper.errorTitle || 'שגיאה בטעינה',
                     error && error.message ? error.message : String(error),
-                    'בדוק/י build או push אחרון',
+                    'בדקו build או push אחרון',
                     true
                 );
                 console.error('[MetaTrainerStandalone] boot failed:', error);

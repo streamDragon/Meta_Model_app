@@ -27,7 +27,7 @@ describe('G-Force visual action map', () => {
     fireEvent.click(screen.getByRole('button', { name: 'לא ברור: לטאטא את הרצפה הגלויה' }));
     expect(screen.getByRole('button', { name: 'לא ברור: לטאטא את הרצפה הגלויה' }).className).toContain('chosen');
     fireEvent.change(screen.getByLabelText('פעולה חדשה'), { target: { value: 'להניח את המטאטא ליד הדלת' } });
-    fireEvent.click(screen.getByRole('button', { name: '+ הוסף' }));
+    fireEvent.click(screen.getByRole('button', { name: '+ הוספה' }));
     expect(screen.getByText('להניח את המטאטא ליד הדלת')).toBeTruthy();
     expect(screen.getByText('1/4 צעדים הושלמו')).toBeTruthy();
   });
@@ -35,7 +35,7 @@ describe('G-Force visual action map', () => {
   it('keeps G-Force questions optional and does not pretend to submit cases', () => {
     render(<GForceActionMapPage />);
     expect(screen.queryByText('למה זה חשוב לי?')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'פתח שאלות עומק' }));
+    fireEvent.click(screen.getByRole('button', { name: 'פתחו שאלות עומק' }));
     expect(screen.getByText('למה זה חשוב לי?')).toBeTruthy();
     expect(screen.getByText(/אינו נשלח למנהל האתר/)).toBeTruthy();
   });

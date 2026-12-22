@@ -98,7 +98,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
       <span className="cbt-kicker">מפת מחשבה</span>
       <h3>לא נלחמים במחשבה. פותחים אותה.</h3>
       <p>
-        כתוב משפט שתפס אותך. המנוע יחפש קיצורי דרך, דפוסי מטה-מודל,
+        כתבו משפט שתפס אתכם. המנוע יחפש קיצורי דרך, דפוסי מטה-מודל,
         מידע חסר ושאלות שמחזירות בחירה.
       </p>
       <div className="cbt-loop" aria-label="המודל הקוגניטיבי">
@@ -119,7 +119,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
 
   const statementField = (
     <>
-      <label htmlFor="cbt-thought-input">משפט שתפס אותך</label>
+      <label htmlFor="cbt-thought-input">משפט שתפס אתכם</label>
       <textarea
         id="cbt-thought-input"
         value={statement}
@@ -168,7 +168,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
           {analysis.safetyMessageHe && (
             <div className="cbt-safety-note">{analysis.safetyMessageHe}</div>
           )}
-          <p className="muted">הכיוונים הבאים מבוססים על מילות מפתח. בדוק אם הם מתאימים להקשר שלך; הם אינם קביעה שהמחשבה שגויה.</p>
+          <p className="muted">הכיוונים הבאים מבוססים על מילות מפתח. בדקו אם הם מתאימים להקשר שלכם; הם אינם קביעה שהמחשבה שגויה.</p>
           <div className="cbt-chip-group">
             {analysis.cbtPatterns.filter((pattern) => patternLabel(pattern)).map((pattern) => (
               <span className="chip" key={pattern}>
@@ -210,9 +210,9 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
             </article>
           )}
           <button type="button" className="btn btn-primary" disabled={!!savedSessionId} onClick={saveMap}>
-            שמור מפת מחשבה
+            שמרו מפת מחשבה
           </button>
-          {onPlanExperiment && !analysis.safetyMessageHe && <button className="btn btn-secondary" onClick={() => onPlanExperiment(analysis.input)}>המשך עם המחשבה הזו לניסוי</button>}
+          {onPlanExperiment && !analysis.safetyMessageHe && <button className="btn btn-secondary" onClick={() => onPlanExperiment(analysis.input)}>המשיכו עם המחשבה הזו לניסוי</button>}
           {savedSessionId && <p className="xp-pop">+{XP_REWARDS.thoughtMapComplete} XP</p>}
         </>
       )}
@@ -239,7 +239,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
               disabled={statement.trim().length === 0}
               onClick={() => setMobileStep('context')}
             >
-              המשך להקשר
+              המשיכו להקשר
             </button>
             <details className="cbt-intro-details">
               <summary>מה המפה בודקת?</summary>
@@ -255,10 +255,10 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
             {contextFields}
             <div className="cbt-mobile-actions">
               <button type="button" className="btn btn-secondary" onClick={() => setMobileStep('thought')}>
-                חזור
+                חזרה
               </button>
               <button type="button" className="btn btn-primary" onClick={analyzeAndShowResult}>
-                פתח למפת מחשבה
+                פתחו למפת מחשבה
               </button>
             </div>
           </section>
@@ -268,7 +268,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
           <section className="cbt-mobile-step">
             {outputPanel}
             <button type="button" className="btn btn-secondary" onClick={() => setMobileStep('context')}>
-              ערוך הקשר
+              ערכו הקשר
             </button>
           </section>
         )}
@@ -284,7 +284,7 @@ export function ThoughtMap({ mobileMode = false, onAward, onSaved, onPlanExperim
         {statementField}
         {contextFields}
         <button type="button" className="btn btn-primary" disabled={!statement.trim()} onClick={runAnalysis}>
-          פתח למפת מחשבה
+          פתחו למפת מחשבה
         </button>
       </section>
 
