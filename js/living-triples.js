@@ -23,14 +23,6 @@ function awardXP(amount) {
   } catch (_) {}
 }
 
-function awardStars(amount) {
-  try {
-    if (window.MetaGamification && typeof window.MetaGamification.addStars === 'function') {
-      window.MetaGamification.addStars(amount, 'livingTriples');
-    }
-  } catch (_) {}
-}
-
 const DEFAULT_TRIPLES_MAP = {
   rows: {
     '1': ['Lost Performative', 'Assumptions', 'Mind Reading'],
@@ -630,14 +622,7 @@ function readGamificationSummary() {
       return window.MetaGamification.getSummary();
     }
   } catch (_) {}
-  return {
-    level: 1,
-    totalStars: 0,
-    streak: 0,
-    xp: 0,
-    xpProgressPct: 0,
-    levelTitle: 'צעד ראשון'
-  };
+  return { xp: 0, streak: 0 };
 }
 
 function scenarioCount() {
@@ -827,16 +812,12 @@ function buildDesktopSidebarMarkup() {
             <strong>${state.roundScore}</strong>
           </article>
           <article class="ltv3-side-stat">
-            <span>כוכבים</span>
-            <strong>${esc(summary.totalStars)}</strong>
-          </article>
-          <article class="ltv3-side-stat">
             <span>רצף</span>
             <strong>${esc(summary.streak)}</strong>
           </article>
           <article class="ltv3-side-stat">
-            <span>רמה</span>
-            <strong>${esc(summary.level)}</strong>
+            <span>XP</span>
+            <strong>${esc(summary.xp)}</strong>
           </article>
         </div>
         <div class="ltv3-side-tools">
@@ -1042,7 +1023,6 @@ function askQuestion(slotKey) {
   if (allQuestionsAsked()) {
     addScore(20);
     awardXP(20);
-    awardStars(1);
     showToast('3/3 הושלמו', 'info');
   }
   render();
@@ -1341,9 +1321,8 @@ function buildWelcomeChromeBottomMarkup() {
     <div class="meta-feature-chrome meta-feature-chrome--bottom">
       <div class="meta-feature-chrome__bar meta-feature-chrome__bar--welcome">
         <div class="meta-feature-chrome__meta meta-feature-chrome__meta--welcome">
-          <span>רמה ${esc(summary.level)}</span>
-          <span>⭐ ${esc(summary.totalStars)}</span>
-          <span>🔥 ${esc(summary.streak)}</span>
+          <span>${esc(summary.xp)} XP</span>
+          <span>רצף ${esc(summary.streak)} ימים</span>
         </div>
       </div>
     </div>
@@ -1447,9 +1426,8 @@ function buildProgressOverlayMarkup() {
     </section>
     <section class="meta-feature-modal__surface meta-feature-modal__surface--tint">
       <span class="meta-feature-modal__eyebrow">במערכת כולה</span>
-      <p>רמה <strong>${esc(summary.level)}</strong> · ${esc(summary.levelTitle || '')}</p>
-      <p>כוכבים <strong>${esc(summary.totalStars)}</strong> · רצף <strong>${esc(summary.streak)}</strong></p>
-      <p>XP מצטבר <strong>${esc(summary.xp)}</strong> · התקדמות לרמה הבאה <strong>${esc(summary.xpProgressPct)}%</strong></p>
+      <p>רצף ימים <strong>${esc(summary.streak)}</strong></p>
+      <p>XP מצטבר <strong>${esc(summary.xp)}</strong></p>
     </section>
     <button type="button" class="btn btn-primary meta-feature-modal__cta" data-action="close-overlay">סגור</button>
   `;

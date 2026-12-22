@@ -90,7 +90,7 @@
   const readProgress = () => {
     try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
   };
-  const summary = () => { const p = readProgress(); return { xp: p.xp || 0, streak: p.streak || 0, stars: 0 }; };
+  const summary = () => { const p = readProgress(); return { xp: p.xp || 0, streak: p.streak || 0 }; };
   const day = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   window.MetaGamification = {
     addXP(amount) {
@@ -108,7 +108,6 @@
       try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch { /* storage unavailable */ }
       return summary();
     },
-    addStars: () => summary(),
     getSummary: summary,
   };
 
