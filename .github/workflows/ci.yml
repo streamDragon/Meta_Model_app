@@ -26,8 +26,8 @@ jobs:
       - name: Run tests
         run: npm run test:all
 
-      - name: Run server hidden-belief tests
-        run: node --test server/hidden-belief-core.test.mjs
+      - name: Run server tests
+        run: node --test server/hidden-belief-core.test.mjs server/feedback-core.test.mjs
 
       - name: Validate Michael Hall daily cards
         run: npm run validate:michael-hall

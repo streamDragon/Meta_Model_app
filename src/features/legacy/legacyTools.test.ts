@@ -5,7 +5,7 @@ import page from './LegacyToolsPage.tsx?raw';
 import { normalizeProgress } from '../../store/progress';
 
 const pages = import.meta.glob<string>(['../../../*.html', '../../../lab/*/index.html'], { query: '?raw', import: 'default', eager: true });
-const html = (href: string) => pages[`../../../${href.endsWith('/') ? `${href}index.html` : href}`];
+const html = (href: string) => pages[`../../..${href.endsWith('/') ? `${href}index.html` : href}`];
 const hrefs = [...page.matchAll(/href: '([^']+)'/g)].map((m) => m[1]);
 
 afterEach(() => { vi.useRealTimers(); localStorage.clear(); });

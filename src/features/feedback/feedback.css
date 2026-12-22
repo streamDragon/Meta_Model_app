@@ -1,0 +1,25 @@
+.feedback-page { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: var(--sp-6); align-items: start; max-width: 1120px; }
+.feedback-page h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-block-end: var(--sp-5); }
+.feedback-main form { display: grid; gap: var(--sp-5); }
+.feedback-main label { display: grid; gap: var(--sp-2); font-weight: 700; }
+.feedback-main :is(textarea, select, input) { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1.5px solid #7d969c; border-radius: 10px; padding: 11px 13px; width: 100%; min-height: 48px; }
+.feedback-main textarea { resize: vertical; line-height: 1.55; }
+.feedback-main fieldset { border: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.feedback-main legend { font-weight: 700; margin-block-end: var(--sp-2); }
+.feedback-main fieldset button { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 1.5px solid #7d969c; background: var(--surface); color: var(--ink); cursor: pointer; }
+.feedback-main fieldset button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.feedback-main .btn { justify-self: start; }
+.feedback-main .feedback-trap { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.feedback-note { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.5; }
+.feedback-error { color: #a3271c; font-weight: 700; }
+.feedback-sent { display: grid; gap: var(--sp-4); justify-items: start; font-size: var(--fs-lg); }
+
+.share-panel { background: #0a303c; color: #e4f0f0; border-radius: 18px; padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.share-panel h2 { font-size: 1.5rem; color: #fff; }
+.share-panel figure { margin: 0; }
+.share-panel img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.share-panel figcaption { font-size: var(--fs-sm); margin-block-start: var(--sp-2); }
+.share-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.share-panel p:empty { display: none; }
+@media (max-width: 860px) { .feedback-page { grid-template-columns: minmax(0, 1fr); } }
+.share-whatsapp { background: #ffc02e; color: #0a303c; text-decoration: none; }

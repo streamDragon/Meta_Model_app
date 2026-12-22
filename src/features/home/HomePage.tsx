@@ -71,6 +71,7 @@ export function HomePage() {
     </div>
     {!isNew && <div className="learning-summary"><span>{progress.sessions} אימונים הושלמו</span><span>{progress.xp} נקודות תרגול</span><span>{learning.sessions.filter((s) => s.transfer === 'tried').length} ניסיונות בשיחה (דיווח עצמי)</span></div>}
     <p className="learning-muted">המעקב נשמר בדפדפן הזה. ניסוח חופשי באימון אינו נשמר.</p>
+    <p className="home-feedback"><strong>משהו עבד לכם, או נתקעתם?</strong> <a href="#feedback">לכתוב לנו או לשתף חבר</a></p>
     {!stored && <p role="alert">הדפדפן לא אפשר לשמור את המעקב. הוא זמין כרגע עד סגירת העמוד.</p>}
   </div>;
 }

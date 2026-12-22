@@ -1,10 +1,11 @@
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { FEATURES, getFeature } from './registry';
-import { SPACE_GROUPS, SPACES, spaceOf, type Space } from './spaces';
+import { SPACE_GROUPS, SPACES, spaceOf, tabLabel, type Space } from './spaces';
 import { Icon } from './components/Icon';
 import { PathStrip, SpaceTabs } from './components/PathStrip';
 import { ScreenBoundary } from './components/ScreenBoundary';
 import { LearningPathProvider } from './store/learningPath';
+import { rememberScreen } from './lib/lastScreen';
 import { resolveRoute } from './lib/navigation';
 import { ConversationLearningProvider } from './store/conversationLearning';
 import { MobileFallback } from './components/MobileFallback';
@@ -124,6 +125,11 @@ function AppShell() {
   // Returning to a space reopens the tab the person used last.
   const [lastTab, setLastTab] = useState<Record<string, string>>({});
   useEffect(() => setLastTab((old) => ({ ...old, [spaceOf(activeTab).id]: activeTab })), [activeTab]);
+  // Feedback names the screen the person came from.
+  useEffect(() => {
+    const space = spaceOf(activeTab);
+    if (space.id !== 'about') rememberScreen(space.tabs.length > 1 ? `${space.label}: ${tabLabel(activeTab)}` : space.label);
+  }, [activeTab]);
   const openSpace = (space: Space) => { setMoreOpen(false); navigate(lastTab[space.id] ?? space.tabs[0].id); };
   const warmUp = (space: Space) => { getFeature(space.tabs[0].id)?.component.preload().catch(() => undefined); };
 
@@ -178,6 +184,10 @@ function AppShell() {
 
         <RailProgress />
 
+        <button type="button" className="sound-toggle" onClick={() => navigate('feedback')}>
+          <Icon name="talk" size={18} />
+          <span>משוב ושיתוף</span>
+        </button>
         <button type="button" className="sound-toggle" onClick={sound.toggle}>
           <Icon name={sound.enabled ? 'sound' : 'mute'} size={18} />
           <span>{sound.enabled ? 'צלילים פעילים' : 'צלילים כבויים'}</span>

@@ -48,7 +48,7 @@ export function AboutPage() {
 
       <div className="about-video">
         <h3>🎬 סרטון היכרות קצר</h3>
-        <video controls preload="metadata" src="assets/images/INTRO_720p.mp4">
+        <video controls preload="metadata" src="/assets/images/INTRO_720p.mp4">
           הדפדפן שלך לא תומך בניגון וידאו.
         </video>
       </div>

@@ -58,3 +58,9 @@
 - Tool XP (Living Triples) now goes to `userProgress`, the same record as the app. The old separate `meta_gamification_v1` total is not migrated.
 - Tools no longer load `js/freemium/*`. It was inert (empty Supabase settings, test bypass on). Files kept for a future sign-in or payment decision by the owner.
 - Colours remapped to the app palette with luminance preserved; fonts are self-hosted in `assets/fonts`.
+
+## 2026-12-22: Feedback and sharing
+- New `feedback` screen (tab of the about space) with a share panel. Answers go through `api/feedback.mjs` to the owner's Google Form. The page reports success only after Google accepted the answer; otherwise the text stays and the public form is linked.
+- Field ids are read from the public form at run time: matched by question title, then by position. Keep five questions in the form.
+- Link preview: Open Graph tags in `index.html` and `assets/images/share.jpg`, checked for presence and size in every build.
+- Fixed: the about video and the 12 tool links broke when opened from `/feature/about` and `/feature/legacy-tools`.

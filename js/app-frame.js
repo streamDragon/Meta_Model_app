@@ -61,6 +61,7 @@
       el('div', { className: 'app-help-head' }, el('h2', { textContent: title }), close),
       facts,
       el('a', { href: url(`index.html#${relatedId}`), textContent: `להמשיך באפליקציה: ${relatedLabel}` }),
+      el('a', { href: url('index.html#feedback'), textContent: 'משוב על הכלי הזה' }),
       ...ownHelp()));
     document.body.append(dialog);
     dialog.showModal();
@@ -69,6 +70,8 @@
   function mount() {
     if (document.querySelector('.app-bar')) return;
     document.title = `${tool[0]} | Meta Model Gym`;
+    // The app's feedback screen reads this (src/lib/lastScreen.ts).
+    try { sessionStorage.setItem('lastScreen', `כלים שמורים: ${tool[0]}`); } catch { /* storage unavailable */ }
     const logo = el('a', { className: 'app-bar-logo', href: url('index.html#home') });
     logo.setAttribute('aria-label', 'Meta Model Gym, לדף הבית');
     logo.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16M3.500 15h5M9.500 8h5M15.500 12h5"/></svg>';

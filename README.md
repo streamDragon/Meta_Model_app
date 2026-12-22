@@ -30,12 +30,14 @@
 | **מפות עומק** | `prismlab`, `valueslab`, `hidden-belief-xray` |
 | **ממחשבה לצעד** | `beliefs-reality-lab`, `blueprint`, `michael-hall-daily-gym` |
 | **גוף וקשב** | `coach-crash-gym`, `body-cue-lab` |
-| **עוד** | `legacy-tools`, `about` |
+| **עוד** | `legacy-tools`, `about`, `feedback` |
 
 מוסיפים מסך ב־`src/registry.ts`, ומשבצים אותו במרחב ב־`src/spaces.ts`. המסלולים מוגדרים ב־`src/data/paths.ts`.
 כללי מעבדת המנופים הם מודל לימודי שנכתב מראש (`src/features/levers/leverEngine.ts`), לא מדידה ולא ניבוי.
 
 כל תרגולי הליבה עובדים **באופן מקומי ללא AI** מתוך חבילות JSON מובנות (`packs/`) ומודולי תוכן ב-`src/data/` שאפשר להחליף ולהרחיב.  
+**משוב:** המסך `feedback` שולח ל-`api/feedback.mjs`, שמעביר את התשובות לטופס Google של בעל הפרויקט. אין סוד בקוד; מזהי השדות נקראים מהטופס הציבורי. תמונת השיתוף: `assets/images/share.jpg`.
+
 קיים בנוסף מודול AI אופציונלי ב-`api/hidden-belief.mjs` (דרך `server/hidden-belief-core.mjs` ו-Vercel AI Gateway) עבור **רנטגן אמונות נסתרות** — הוא כבוי כברירת מחדל (fail-closed) ומופעל רק כשמוגדרים משתני הסביבה והבקרות הנדרשות.
 
 ## 🧰 כלים שמורים מהגרסה הפרודקשנית

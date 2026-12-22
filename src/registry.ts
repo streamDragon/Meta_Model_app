@@ -20,6 +20,7 @@ const PrismLabPage = lazyScreen(() => import('./features/prismlab/PrismLabPage')
 const ValuesLabPage = lazyScreen(() => import('./features/valueslab/ValuesLabPage').then((m) => m.ValuesLabPage));
 const BeliefsRealityLab = lazyScreen(() => import('./features/cbt/BeliefsRealityLab').then((m) => m.BeliefsRealityLab));
 const AboutPage = lazyScreen(() => import('./features/about/AboutPage').then((m) => m.AboutPage));
+const FeedbackPage = lazyScreen(() => import('./features/feedback/FeedbackPage').then((m) => m.FeedbackPage));
 const MichaelHallDailyGym = lazyScreen(() => import('./components/MichaelHallDailyGym').then((m) => m.MichaelHallDailyGym));
 const LegacyToolsPage = lazyScreen(() => import('./features/legacy/LegacyToolsPage').then((m) => m.LegacyToolsPage));
 const LeversLab = lazyScreen(() => import('./features/levers/LeversLab').then((m) => m.LeversLab));
@@ -380,6 +381,23 @@ export const FEATURES: FeatureDef[] = [
     sourceValidation: 'verified',
     navLabel: 'על הפרויקט',
     icon: 'ℹ️',
+  },
+  {
+    id: 'feedback',
+    title: 'משוב ושיתוף',
+    shortDescription: 'לכתוב מה עבד ואיפה נתקעתם, או לשלוח את האפליקציה הלאה',
+    theoryFamily: 'dashboard',
+    skillTrained: '—',
+    difficulty: 1,
+    desktopSupport: 'full',
+    mobileSupport: 'full',
+    dataSource: 'api/feedback.mjs',
+    route: '#feedback',
+    component: FeedbackPage,
+    status: 'production',
+    sourceValidation: 'verified',
+    navLabel: 'משוב ושיתוף',
+    icon: '✉️',
   },
   {
     id: 'legacy-tools',
