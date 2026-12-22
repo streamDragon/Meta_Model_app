@@ -7,8 +7,6 @@
     const STYLE_PATH = 'css/prism-necessity.css';
     const DATA_SOURCE = 'data/prism-necessity.json';
     const STANDALONE_PAGE = '/prism_lab_trainer.html';
-    const FONT_STYLESHEET =
-        'https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Noto+Sans+Hebrew:wght@300;400;500;700;800&display=swap';
 
     const FAMILY_ORDER = Object.freeze(['deletion', 'generalization', 'distortion']);
     const DISPLAY_LEVEL_ORDER = Object.freeze([
@@ -50,8 +48,8 @@
             label: 'עיוותים',
             shortLabel: 'עיוותים',
             description: 'המציאות עברה סידור מחדש',
-            color: '#5C4B99',
-            soft: 'rgba(92, 75, 153, 0.11)'
+            color: '#803f7c',
+            soft: 'rgba(128, 63, 124, 0.11)'
         })
     });
 
@@ -61,7 +59,7 @@
             label: 'סביבה',
             shortLabel: 'סביבה',
             question: 'איפה, מתי ועם מי זה קורה?',
-            color: '#9C8269'
+            color: '#658d9a'
         }),
         behavior: Object.freeze({
             id: 'behavior',
@@ -82,7 +80,7 @@
             label: 'ערכים ואמונות',
             shortLabel: 'אמונות',
             question: 'למה זה מרגיש נכון, הכרחי או מחייב?',
-            color: '#7C7598'
+            color: '#936e90'
         }),
         identity: Object.freeze({
             id: 'identity',
@@ -96,7 +94,7 @@
             label: 'למען מי?',
             shortLabel: 'מעבר לעצמי',
             question: 'לשם מה זה שייך למשהו רחב יותר?',
-            color: '#B68B64'
+            color: '#5d9cb1'
         })
     });
 
@@ -329,15 +327,6 @@
         const version = String(global.__META_MODEL_ASSET_V__ || global.__PRISM_LAB_ASSET_V__ || '').trim();
         if (!version) return filePath;
         return `${filePath}${filePath.includes('?') ? '&' : '?'}v=${encodeURIComponent(version)}`;
-    }
-
-    function ensureFonts() {
-        if (document.querySelector('link[data-prism-logical-fonts="true"]')) return;
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = FONT_STYLESHEET;
-        link.setAttribute('data-prism-logical-fonts', 'true');
-        document.head.appendChild(link);
     }
 
     function ensureStylesheet() {
@@ -1174,7 +1163,7 @@
                         <p>"${escapeHtml(INTRO_DIALOG.clientLine)}"</p>
                     </div>
                     <div class="pnm-lib-example-id">
-                        <span class="pnm-lib-id-pill" style="background:#5C4B99;color:#fff">שם עצם מופשט</span>
+                        <span class="pnm-lib-id-pill" style="background:#803f7c;color:#fff">שם עצם מופשט</span>
                         <span class="pnm-lib-example-id__desc">"תקשורת" – תהליך חי שקופא למילה</span>
                     </div>
                     <div class="pnm-lib-sep-note">
@@ -1194,12 +1183,12 @@
                         }).join('')}
                     </div>
                     <div class="pnm-lib-discovery-row">
-                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #B85C38;background:#FFF8F5">
+                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #B85C38;background:#f6faf9">
                             <span class="pnm-lib-discovery-card__label" style="color:#B85C38">הגרעין</span>
                             <p>${escapeHtml(INTRO_DIALOG.core)}</p>
                         </div>
-                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #5C4B99;background:#F6F4FC">
-                            <span class="pnm-lib-discovery-card__label" style="color:#5C4B99">הסדק</span>
+                        <div class="pnm-lib-discovery-card" style="border-right:4px solid #803f7c;background:#edf7f9">
+                            <span class="pnm-lib-discovery-card__label" style="color:#803f7c">הסדק</span>
                             <p>${escapeHtml(INTRO_DIALOG.crack)}</p>
                         </div>
                         <div class="pnm-lib-discovery-card" style="border-right:4px solid #2D6A4F;background:#F2FAF6">
@@ -1272,7 +1261,7 @@
         }).join('');
 
         const chips = [
-            { id: 'all', label: `הכול ${totalCount}`, color: '#6B5B45', dot: false },
+            { id: 'all', label: `הכול ${totalCount}`, color: '#45626b', dot: false },
             ...FAMILY_ORDER.map((fid) => ({
                 id: fid,
                 label: `${FAMILY_META[fid].label} ${PATTERN_CATALOG.filter((p) => p.family === fid).length}`,
@@ -1353,7 +1342,7 @@
 
     function renderFilterRow(state) {
         const chips = [
-            { id: 'all', label: 'הכול', count: PATTERN_CATALOG.length, color: '#6B5B45' },
+            { id: 'all', label: 'הכול', count: PATTERN_CATALOG.length, color: '#45626b' },
             ...FAMILY_ORDER.map((familyId) => ({
                 id: familyId,
                 label: FAMILY_META[familyId].label,
@@ -1753,7 +1742,7 @@
         return `
             <article class="pnm-card pnm-library-lead">
                 <div class="pnm-library-lead__copy">
-                    <span class="pnm-eyebrow">Prism Lab</span>
+                    <span class="pnm-eyebrow">מעבדת פריזמות</span>
                     <h1>בחרו תבנית, עברו פתיח קצר, ואז היכנסו למעבדה</h1>
                     <p>הספרייה כאן כדי להכניס אתכם מהר אל התבנית הנכונה. כל בחירה נפתחת קודם למסך פתיחה קצר עם שאלת המפתח, משפט הדוגמה, ומה בדיוק תעשו שם.</p>
                     <div class="pnm-chip-row">
@@ -1882,7 +1871,7 @@
         }).join('');
 
         const chips = [
-            { id: 'all', label: `הכול ${totalCount}`, color: '#6B5B45', dot: false },
+            { id: 'all', label: `הכול ${totalCount}`, color: '#45626b', dot: false },
             ...FAMILY_ORDER.map((familyId) => ({
                 id: familyId,
                 label: `${FAMILY_META[familyId].label} ${PATTERN_CATALOG.filter((pattern) => pattern.family === familyId).length}`,
@@ -2234,7 +2223,6 @@
 
     async function mount(root) {
         const state = createState(root);
-        ensureFonts();
         ensureStylesheet();
         bindEvents(state);
         renderApp(state);

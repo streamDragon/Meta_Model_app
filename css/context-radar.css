@@ -1,16 +1,16 @@
 :root {
-  --cr-bg: #f8fafc;
+  --cr-bg: #f7fafb;
   --cr-card: #ffffff;
-  --cr-border: #dbe5f1;
-  --cr-text: #0f172a;
-  --cr-muted: #475569;
-  --cr-primary: #1d4ed8;
-  --cr-primary-soft: #eff6ff;
+  --cr-border: #d2e8ed;
+  --cr-text: #0b1a1d;
+  --cr-muted: #40585e;
+  --cr-primary: #106479;
+  --cr-primary-soft: #e8f8fc;
   --cr-hot: #fff7ed;
   --cr-hot-border: #fdba74;
   --cr-good: #16a34a;
   --cr-bad: #dc2626;
-  --cr-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  --cr-shadow: 0 14px 28px rgba(11, 26, 29, 0.08);
 }
 
 *,
@@ -31,9 +31,9 @@ body {
   font-family: "Assistant", "Heebo", "Noto Sans Hebrew", "Segoe UI", sans-serif;
   color: var(--cr-text);
   background:
-    radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.1), transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(14, 116, 144, 0.09), transparent 34%),
-    linear-gradient(180deg, #f8fbff 0%, #f8fafc 65%, #f1f5f9 100%);
+    radial-gradient(circle at 12% 10%, rgba(16, 100, 121, 0.1), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(17, 116, 141, 0.09), transparent 34%),
+    linear-gradient(180deg, #f5fcfe 0%, #f7fafb 65%, #eef6f8 100%);
 }
 
 a {
@@ -90,9 +90,9 @@ a {
 }
 
 .cr-btn {
-  border: 1px solid #bfdbfe;
+  border: 1px solid #a1e3f3;
   background: #ffffff;
-  color: #1e3a8a;
+  color: #124653;
   border-radius: 12px;
   min-height: 38px;
   padding: 8px 12px;
@@ -104,7 +104,7 @@ a {
 
 .cr-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.12);
+  box-shadow: 0 8px 18px rgba(17, 82, 98, 0.12);
 }
 
 .cr-btn:disabled {
@@ -115,8 +115,8 @@ a {
 }
 
 .cr-btn-primary {
-  border-color: #1d4ed8;
-  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+  border-color: #106479;
+  background: linear-gradient(135deg, #106479, #19a9cd);
   color: #ffffff;
 }
 
@@ -127,9 +127,9 @@ a {
 }
 
 .cr-stepper {
-  border: 1px solid #dbeafe;
+  border: 1px solid #caeff8;
   border-radius: 12px;
-  background: #f8fbff;
+  background: #f5fcfe;
   padding: 8px;
   display: flex;
   gap: 6px;
@@ -138,17 +138,17 @@ a {
 
 .cr-step-pill {
   border-radius: 999px;
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d2e8ed;
   background: #ffffff;
-  color: #1e3a8a;
+  color: #124653;
   padding: 4px 9px;
   font-size: 0.77rem;
   font-weight: 800;
 }
 
 .cr-step-pill.is-active {
-  border-color: #1d4ed8;
-  background: #dbeafe;
+  border-color: #106479;
+  background: #caeff8;
 }
 
 .cr-grid {
@@ -182,10 +182,10 @@ a {
 }
 
 .cr-chip {
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c3d8dd;
   border-radius: 999px;
-  background: #f8fafc;
-  color: #1f2937;
+  background: #f7fafb;
+  color: #1a2b2f;
   min-height: 34px;
   padding: 6px 11px;
   font-size: 0.82rem;
@@ -194,9 +194,9 @@ a {
 }
 
 .cr-chip.is-active {
-  border-color: #1d4ed8;
-  background: #dbeafe;
-  color: #1e3a8a;
+  border-color: #106479;
+  background: #caeff8;
+  color: #124653;
 }
 
 .cr-chip.is-good {
@@ -220,7 +220,7 @@ a {
 }
 
 .cr-bubble {
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d2e8ed;
   border-radius: 12px;
   background: #ffffff;
   padding: 8px 10px;
@@ -231,13 +231,13 @@ a {
 
 .cr-bubble[data-speaker="A"] {
   justify-self: start;
-  border-inline-start: 4px solid #60a5fa;
+  border-inline-start: 4px solid #1ab0d6;
 }
 
 .cr-bubble[data-speaker="B"] {
   justify-self: end;
   border-inline-start: 4px solid #22c55e;
-  background: #f8fafc;
+  background: #f7fafb;
 }
 
 .cr-bubble.is-hot {
@@ -261,9 +261,9 @@ a {
 }
 
 .cr-slot {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ddeaed;
   border-radius: 10px;
-  background: #f8fafc;
+  background: #f7fafb;
   padding: 8px;
   display: grid;
   gap: 6px;
@@ -272,7 +272,7 @@ a {
 .cr-slot h5 {
   margin: 0;
   font-size: 0.84rem;
-  color: #334155;
+  color: #2c444a;
 }
 
 .cr-completion {
@@ -281,9 +281,9 @@ a {
 }
 
 .cr-completion-core {
-  border: 1px solid #dbeafe;
+  border: 1px solid #caeff8;
   border-radius: 12px;
-  background: #f8fbff;
+  background: #f5fcfe;
   padding: 9px;
 }
 
@@ -299,7 +299,7 @@ a {
 }
 
 .cr-assumption {
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d2e8ed;
   border-radius: 10px;
   padding: 7px 8px;
   display: flex;
@@ -321,10 +321,10 @@ a {
   position: sticky;
   top: 8px;
   z-index: 10;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c3d8dd;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+  box-shadow: 0 8px 20px rgba(11, 26, 29, 0.09);
   padding: 8px;
   display: grid;
   gap: 8px;
@@ -341,7 +341,7 @@ a {
 .cr-pressure-meter {
   height: 9px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #ddeaed;
   overflow: hidden;
 }
 
@@ -356,7 +356,7 @@ a {
 .cr-timer {
   height: 10px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #ddeaed;
   overflow: hidden;
 }
 
@@ -365,7 +365,7 @@ a {
   height: 100%;
   width: 100%;
   transition: width 120ms linear;
-  background: linear-gradient(90deg, #0ea5e9, #1d4ed8);
+  background: linear-gradient(90deg, #19a9cd, #106479);
 }
 
 .cr-pulse {
@@ -385,7 +385,7 @@ a {
 }
 
 .cr-repair-item {
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d2e8ed;
   border-radius: 12px;
   background: #ffffff;
   padding: 9px;
@@ -419,7 +419,7 @@ a {
 }
 
 .cr-kpi {
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d2e8ed;
   border-radius: 12px;
   background: #ffffff;
   padding: 8px;

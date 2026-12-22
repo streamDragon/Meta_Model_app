@@ -1,0 +1,55 @@
+/* Shared look of the standalone tools. Mirrors the tokens in src/styles/app.css. */
+@font-face { font-family: 'Heebo Variable'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/heebo-hebrew-wght-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Heebo Variable'; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/heebo-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-200B, U+2011-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: 'Suez One'; font-display: swap; src: url('../assets/fonts/suez-one-hebrew-400-normal.woff2') format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Suez One'; font-display: swap; src: url('../assets/fonts/suez-one-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-200B, U+2011-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+
+html body { margin: 0 !important; padding: 0 0 48px !important; background: #e8f0ee !important; color: #12303a; font-family: 'Heebo Variable', 'Segoe UI', Arial, sans-serif !important; min-height: 100vh; }
+html body::before, html body::after { display: none !important; }
+body :where(*) { font-family: inherit !important; }
+body :is(h1, h2) { font-family: 'Suez One', 'Heebo Variable', serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+body :focus-visible { outline: 3px solid #0b5f73; outline-offset: 2px; }
+
+.app-bar { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; gap: 14px; min-height: 72px; box-sizing: border-box; padding: 10px clamp(14px, 3vw, 32px); margin-block-end: 20px; background: #0a303c; color: #fff; }
+.app-bar-logo { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 12px; background: #ffc02e; color: #0a303c; }
+.app-bar-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.app-bar-title a { color: #b4cdd1; font-size: 14px; width: fit-content; }
+.app-bar-title strong { font-family: 'Suez One', 'Heebo Variable', serif !important; font-weight: 400; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-bar nav { display: flex; gap: 8px; }
+.app-bar button { font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #fff; cursor: pointer; }
+.app-bar button:hover { background: rgba(255, 255, 255, 0.12); }
+.app-bar :focus-visible { outline-color: #ffc02e; }
+
+.app-help { margin: auto !important; width: min(640px, calc(100vw - 32px)); max-height: 85vh; padding: 0; border: 0; border-radius: 18px; color: #12303a; background: #fff; direction: rtl; }
+.app-help::backdrop { background: rgba(6, 28, 36, 0.6); }
+.app-help-body { padding: 24px; display: grid; gap: 16px; }
+.app-help-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.app-help h2 { margin: 0; font-size: 1.6rem; }
+.app-help-close { min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1.5px solid #0b5f73; background: #fff; color: #0b5f73; font-size: 15px; font-weight: 600; cursor: pointer; }
+.app-help dl { margin: 0; display: grid; gap: 12px; }
+.app-help dt { font-weight: 700; color: #0b5f73; }
+.app-help dd { margin: 2px 0 0; line-height: 1.6; }
+.app-help a { color: #0b5f73; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.app-help-own { border-block-start: 1px solid #d3e0dd; padding-block-start: 16px; }
+[data-trainer-help-content]:not(.app-help *), [class*='theory-bridge']:not(.app-help *) { display: none !important; }
+
+/* Tool-level chrome that the bar replaces. */
+.mtp-nav { display: none !important; }
+
+@media (max-width: 640px) {
+  .app-bar { gap: 10px; margin-block-end: 12px; }
+  .app-bar-title strong { font-size: 17px; }
+  .app-bar button { padding: 8px 11px; font-size: 14px; }
+  select, textarea, input:not([type='range']):not([type='checkbox']):not([type='radio']) { font-size: 16px !important; max-width: 100%; box-sizing: border-box; }
+}
+@media print { .app-bar { display: none; } }
+
+/* Fixes for individual tools */
+.fw-cta, .page .btn-start, [data-verb-unzip-action='start'] { background: #0b5f73 !important; color: #fff !important; }
+.fw-cta:hover, [data-verb-unzip-action='start']:hover { background: #08485a !important; }
+body.living-triples-standalone .ltv3-welcome-page { grid-template-columns: minmax(0, 1fr); }
+body.living-triples-standalone .ltv3-shell { grid-template-columns: minmax(0, 1fr); width: auto !important; max-width: 100% !important; min-width: 0; margin-inline: 0 !important; }
+/* The top bar already shows the title and the way back. */
+.ltv3-welcome-page > .meta-feature-chrome--top { display: none !important; }
+.ltv3-welcome-page :is(.meta-feature-welcome-shell, .meta-feature-shell__frame, .meta-feature-shell__frame > *) { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box; }
+@media (min-width: 1025px) { .ltv3-welcome-page .meta-feature-shell__frame { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) !important; } }

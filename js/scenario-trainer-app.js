@@ -2419,7 +2419,7 @@
         return `
           <section class="scenario-workspace-card scenario-home-card scenario-home-card--landing">
             <div class="scenario-home-hero scenario-home-hero--landing">
-              <p class="scenario-panel-kicker">Scenario Simulator</p>
+              <p class="scenario-panel-kicker">סצנות מהחיים</p>
               <h2>סימולטור הסצנות</h2>
               <p class="scenario-home-hero-subtitle">נכנסים לסיטואציה אנושית, רואים איך היא בנויה, ורק אז בוחרים תגובה.</p>
               <p class="scenario-home-hero-note">כל ההסבר וההגדרות נשארים כאן. בזמן הריצה המסך מתפקס רק בסיפור הפעיל.</p>

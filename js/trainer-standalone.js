@@ -11,15 +11,15 @@
     }
 
     function buildStyles(accent) {
-        const primary = accent?.primary || '#1d4ed8';
-        const border = accent?.border || '#bfdbfe';
-        const glow = accent?.glow || 'rgba(59,130,246,0.18)';
-        const background = accent?.background || 'radial-gradient(circle at 10% 10%, #dbeafe, #f8fafc 45%, #ecfeff)';
+        const primary = accent?.primary || '#106479';
+        const border = accent?.border || '#a1e3f3';
+        const glow = accent?.glow || 'rgba(22, 145, 176,0.18)';
+        const background = accent?.background || 'radial-gradient(circle at 10% 10%, #caeff8, #f7fafb 45%, #f4fcfe)';
         return `
 html, body { margin: 0; padding: 0; }
 body {
   font-family: "Assistant", "Heebo", "Noto Sans Hebrew", "Segoe UI", sans-serif;
-  color: #0f172a;
+  color: #0b1a1d;
   background: ${background};
   min-height: 100vh;
   padding: 12px;
@@ -56,14 +56,14 @@ body {
   padding: 9px 12px;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 6px 14px rgba(11, 26, 29, 0.05);
 }
 .mtp-btn:hover {
   background: rgba(255,255,255,0.92);
   border-color: ${primary};
 }
 .mtp-meta {
-  color: #475569;
+  color: #40585e;
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -73,7 +73,7 @@ body {
   border: 1px solid ${border};
   background: rgba(255,255,255,0.92);
   border-radius: 18px;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.07), 0 0 0 1px ${glow};
+  box-shadow: 0 18px 36px rgba(11, 26, 29, 0.07), 0 0 0 1px ${glow};
   padding: 18px;
 }
 .mtp-title {
@@ -83,7 +83,7 @@ body {
 }
 .mtp-text {
   margin: 0;
-  color: #475569;
+  color: #40585e;
   line-height: 1.45;
 }
 .mtp-meta-line {
@@ -239,13 +239,6 @@ body {
             for (const src of scripts) {
                 await loadScript(createVersionedUrl(src, buildMeta));
             }
-        }
-
-        if (!document.querySelector('script[data-trainer-shell-nav="1"]')) {
-            const navScript = document.createElement('script');
-            navScript.src = createVersionedUrl('js/trainer-shell-nav.js', buildMeta);
-            navScript.dataset.trainerShellNav = '1';
-            document.body.appendChild(navScript);
         }
     }
 

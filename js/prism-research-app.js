@@ -1108,7 +1108,7 @@
 
     function render() {
         if (!state.loaded) {
-            const msg = state.loadError ? escapeHtml(state.loadError) : 'טוען Prism Research Mode...';
+            const msg = state.loadError ? escapeHtml(state.loadError) : 'טוענים את המחקר...';
             appEl.innerHTML = `<div class="prm-loading">${msg}</div>`;
             return;
         }
@@ -1120,7 +1120,7 @@
             <div class="prm-shell" dir="rtl">
                 <header class="prm-hero">
                     <div>
-                        <p class="prm-eyebrow">Prism Research Mode</p>
+                        <p class="prm-eyebrow">מחקר פריזמות</p>
                         <h1>מודל הפריזמה: חקירת טקסט דרך קטגוריות לשוניות-לוגיות</h1>
                         <p class="prm-subtitle">לולאה קבועה: סימון → קטגוריה → שאלה → תשובה → חזור לבסיס / המשך מהתשובה.</p>
                         <div class="prm-hero-help-row">

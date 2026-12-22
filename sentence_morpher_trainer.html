@@ -48,17 +48,17 @@
   </script>
   <style>
     :root {
-      --sm-page-bg: radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 26%), radial-gradient(circle at left top, rgba(37, 99, 235, 0.16), transparent 34%), linear-gradient(180deg, #f8fbff 0%, #eff5fb 100%);
+      --sm-page-bg: radial-gradient(circle at top right, rgba(18, 115, 139, 0.14), transparent 26%), radial-gradient(circle at left top, rgba(18, 119, 144, 0.16), transparent 34%), linear-gradient(180deg, #f5fcfe 0%, #eaf7fa 100%);
       --sm-card-bg: rgba(255, 255, 255, 0.94);
       --sm-card-strong: #ffffff;
-      --sm-text: #10243b;
-      --sm-text-soft: #4e647c;
-      --sm-line: rgba(148, 163, 184, 0.2);
-      --sm-line-strong: rgba(37, 99, 235, 0.22);
-      --sm-blue: #1d4ed8;
-      --sm-teal: #0f766e;
+      --sm-text: #0c262d;
+      --sm-text-soft: #46676f;
+      --sm-line: rgba(135, 167, 175, 0.2);
+      --sm-line-strong: rgba(18, 119, 144, 0.22);
+      --sm-blue: #106479;
+      --sm-teal: #12738b;
       --sm-amber: #b45309;
-      --sm-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+      --sm-shadow: 0 22px 48px rgba(11, 26, 29, 0.08);
     }
 
     * {
@@ -114,7 +114,7 @@
 
     .sentence-morpher-hero {
       padding: 24px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(239, 246, 255, 0.96));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(232, 248, 252, 0.96));
       overflow: hidden;
       position: relative;
       isolation: isolate;
@@ -128,7 +128,7 @@
       width: 260px;
       height: 260px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.12), transparent 70%);
+      background: radial-gradient(circle, rgba(18, 119, 144, 0.12), transparent 70%);
       z-index: -1;
     }
 
@@ -142,7 +142,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       background: rgba(240, 253, 250, 0.98);
-      border: 1px solid rgba(15, 118, 110, 0.18);
+      border: 1px solid rgba(18, 115, 139, 0.18);
       color: var(--sm-teal);
       font-size: 0.79rem;
       font-weight: 800;
@@ -190,8 +190,8 @@
       padding: 0 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(37, 99, 235, 0.16);
-      color: #1e3a8a;
+      border: 1px solid rgba(18, 119, 144, 0.16);
+      color: #124653;
       font-size: 0.82rem;
       font-weight: 800;
     }
@@ -221,7 +221,7 @@
     .sentence-morpher-positioning__item {
       padding: 14px;
       border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(135, 167, 175, 0.18);
       background: rgba(255, 255, 255, 0.92);
       display: grid;
       gap: 6px;
@@ -233,7 +233,7 @@
 
     .sentence-morpher-positioning__item[data-tone="yes"] {
       background: rgba(236, 253, 245, 0.94);
-      border-color: rgba(15, 118, 110, 0.18);
+      border-color: rgba(18, 115, 139, 0.18);
     }
 
     .sentence-morpher-positioning__item[data-tone="yes"] strong {
@@ -313,8 +313,8 @@
     .sentence-morpher-video__placeholder {
       padding: 14px;
       border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid rgba(135, 167, 175, 0.18);
+      background: rgba(247, 250, 251, 0.92);
     }
 
     .sentence-morpher-dialogue {
@@ -326,7 +326,7 @@
       display: grid;
       gap: 4px;
       padding-inline-start: 12px;
-      border-inline-start: 3px solid rgba(37, 99, 235, 0.18);
+      border-inline-start: 3px solid rgba(18, 119, 144, 0.18);
     }
 
     .sentence-morpher-dialogue__line span {
@@ -346,7 +346,7 @@
     }
 
     .sentence-morpher-example-compare[data-tone="open"] {
-      border-color: rgba(15, 118, 110, 0.18);
+      border-color: rgba(18, 115, 139, 0.18);
       background: rgba(236, 253, 245, 0.94);
     }
 
@@ -362,7 +362,7 @@
       place-items: center;
       text-align: center;
       border-style: dashed;
-      color: #1e3a8a;
+      color: #124653;
       font-weight: 800;
     }
 
@@ -401,9 +401,9 @@
     .sentence-morpher-runtime__microcopy {
       padding: 12px 14px;
       border-radius: 16px;
-      border: 1px solid rgba(14, 165, 233, 0.16);
-      background: rgba(240, 249, 255, 0.94);
-      color: #0f4c81;
+      border: 1px solid rgba(25, 169, 205, 0.16);
+      background: rgba(238, 250, 253, 0.94);
+      color: #0c5162;
       font-size: 0.92rem;
       line-height: 1.65;
     }
@@ -423,13 +423,7 @@
       border-radius: 18px;
     }
 
-    body[data-product-guidance-screen="home"] #sentenceMorpherTrainer,
-    body[data-product-guidance-screen="home"] .trainer-shell-nav {
-      display: none !important;
-    }
-
-    [data-product-guidance-welcome="sentence-morpher"],
-    [data-product-guidance="sentence-morpher"] {
+    body[data-product-guidance-screen="home"] #sentenceMorpherTrainer {
       display: none !important;
     }
 
@@ -476,7 +470,7 @@
       }
     }
   </style>
-  <script src="js/surface-hidden-violations.js"></script>
+  <script src="js/app-frame.js" data-tool="morpher"></script>
 </head>
 <body data-product-guidance-screen="home" class="product-guidance-screen-home">
   <main id="sentenceMorpherPage" class="sentence-morpher-page" data-trainer-platform="1" data-trainer-id="sentence-morpher" data-screen="home">
@@ -873,7 +867,5 @@
       });
     })();
   </script>
-  <script src="js/trainer-shell-nav.js"></script>
-<script src="js/tool-guide.js" data-tool="morpher"></script>
 </body>
 </html>

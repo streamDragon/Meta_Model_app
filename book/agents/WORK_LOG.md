@@ -52,3 +52,9 @@
 - `src/features/levers/dialogueWorld.ts` maps existing simulator state to the shared world picture; no new score. `WorldPanel` is used by `conversation` (replaces the vertical meter) and `sleight-workshop`; both end with a before/after pair.
 - Sleight keeps its calibration rule: body and distance react at once, conviction and choices only after the trainee asks.
 - Inner sentences in `CONVERSATION_INNER_VOICE` are [AI ASSISTED DRAFT], pending the owner's review.
+
+## 2026-12-22: One frame for the 12 standalone tools
+- `js/app-frame.js` + `css/app-frame.css` replace trainer-shell-nav, tool-guide, surface-hidden strip, product-guidance panels, the alchemy particle layer and gamification.js. Those files were removed; Git history before this date has them.
+- Tool XP (Living Triples) now goes to `userProgress`, the same record as the app. The old separate `meta_gamification_v1` total is not migrated.
+- Tools no longer load `js/freemium/*`. It was inert (empty Supabase settings, test bypass on). Files kept for a future sign-in or payment decision by the owner.
+- Colours remapped to the app palette with luminance preserved; fonts are self-hosted in `assets/fonts`.

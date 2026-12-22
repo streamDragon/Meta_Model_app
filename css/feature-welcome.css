@@ -1,7 +1,6 @@
 /* feature-welcome.css — Welcome page overlay for standalone trainer files */
 /* RTL Hebrew, warm palette matching Meta Model app */
 
-@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap');
 
 .fw-overlay {
   max-width: 680px;
@@ -28,14 +27,14 @@
   font-family: 'Frank Ruhl Libre', Georgia, serif;
   font-size: 2rem;
   font-weight: 700;
-  color: #2C2418;
+  color: #18272c;
   margin: 0 0 10px;
   line-height: 1.25;
 }
 
 .fw-hook {
   font-size: 0.97rem;
-  color: #5A5045;
+  color: #455459;
   line-height: 1.7;
   max-width: 520px;
   margin: 0 auto 24px;
@@ -50,20 +49,20 @@
 }
 
 .fw-card {
-  background: #FFFDF9;
-  border: 1px solid #DDD5C8;
+  background: #fcfdfd;
+  border: 1px solid #c4dbd5;
   border-radius: 14px;
   padding: 16px 18px;
   flex: 1;
   min-width: 180px;
   max-width: 220px;
-  text-align: right;
+  text-align: start;
 }
 
 .fw-card__kicker {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #7A6E5E;
+  color: #5e737a;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: block;
@@ -73,29 +72,29 @@
 .fw-card__title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #2C2418;
+  color: #18272c;
   margin: 0 0 6px;
 }
 
 .fw-card__body {
   font-size: 0.82rem;
-  color: #5A5045;
+  color: #455459;
   line-height: 1.6;
   margin: 0;
 }
 
 .fw-example {
-  background: #F5F1EB;
+  background: #eaf3f1;
   border-radius: 14px;
   padding: 16px 20px;
   margin-bottom: 24px;
-  text-align: right;
+  text-align: start;
 }
 
 .fw-example__label {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #A69580;
+  color: #809ca6;
   display: block;
   margin-bottom: 6px;
   text-transform: uppercase;
@@ -105,14 +104,14 @@
 .fw-example__sentence {
   font-family: 'Frank Ruhl Libre', Georgia, serif;
   font-size: 1.1rem;
-  color: #2C2418;
+  color: #18272c;
   margin: 0 0 6px;
   line-height: 1.5;
 }
 
 .fw-example__note {
   font-size: 0.8rem;
-  color: #7A6E5E;
+  color: #5e737a;
   margin: 0;
   font-style: italic;
 }

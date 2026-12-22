@@ -58,7 +58,7 @@ export const SPACES: readonly Space[] = [
     ] },
   { id: 'body', label: 'גוף וקשב', hint: 'תנועות מעבר והתבוננות', icon: 'body', group: 'deepen',
     tabs: [{ id: 'coach-crash-gym', label: 'COACH / CRASH' }, { id: 'body-cue-lab', label: 'התבוננות בגוף' }] },
-  { id: 'tools', label: 'כלים שמורים', hint: '12 תרגילים מהגרסה הקודמת', icon: 'box', group: 'more',
+  { id: 'tools', label: 'כלים שמורים', hint: '12 תרגילים ממוקדים', icon: 'box', group: 'more',
     tabs: [{ id: 'legacy-tools', label: 'כלים שמורים' }] },
   { id: 'about', label: 'על הפרויקט', hint: 'מקורות, שיטה וגבולות', icon: 'info', group: 'more',
     tabs: [{ id: 'about', label: 'על הפרויקט' }] },

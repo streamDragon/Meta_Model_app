@@ -9,7 +9,7 @@
         ? root.getMetaTrainerPlatformContract('classic-classic')
         : null;
     if (!engine || !configApi) {
-        appEl.innerHTML = '<div class="cc-loading">שגיאה בטעינת מנוע Classic Classic.</div>';
+        appEl.innerHTML = '<div class="cc-loading">שגיאה בטעינת התרגיל.</div>';
         return;
     }
 
@@ -1525,8 +1525,8 @@
             <div class="cc-modal-card">
               <div class="cc-modal-head">
                 <div>
-                  <div class="cc-modal-kicker">${escapeHtml(trainerContract?.settingsTitle || 'הגדרות Classic Classic')}</div>
-                  <h2>${escapeHtml(trainerContract?.title || 'Classic Classic — זיהוי תבניות')}</h2>
+                  <div class="cc-modal-kicker">${escapeHtml(trainerContract?.settingsTitle || 'הגדרות התרגיל')}</div>
+                  <h2>${escapeHtml(trainerContract?.title || 'זיהוי תבנית, שאלה ויעד')}</h2>
                   <p>${escapeHtml(trainerContract?.settingsSubtitle || 'מכווננים מצב, קושי, עומס וסוגי קטגוריות לפני הסשן או במהלכו.')}</p>
                 </div>
                 <button type="button" class="cc-icon-btn" data-cc-action="close-setup" aria-label="סגור">×</button>
@@ -2024,7 +2024,7 @@
         return `
           <header class="cc-practice-bar">
             <div class="cc-practice-bar-brand">
-              <span class="cc-practice-bar-kicker">Classic Classic</span>
+              <span class="cc-practice-bar-kicker">זיהוי תבניות</span>
               <strong>תרגול קלאסי</strong>
               <small>${escapeHtml(stageLabel(round?.stage || 'question'))}</small>
             </div>
@@ -2096,7 +2096,7 @@
               <div class="cc-drawer-head">
                 <div>
                   <div class="cc-modal-kicker">${escapeHtml(trainerContract?.settingsTitle || 'הגדרות')}</div>
-                  <h2>${escapeHtml(trainerContract?.title || 'Classic Classic')}</h2>
+                  <h2>${escapeHtml(trainerContract?.title || 'זיהוי תבנית, שאלה ויעד')}</h2>
                   <p>${escapeHtml(trainerContract?.settingsSubtitle || 'הגדרות נשמרות אוטומטית. כדי להחיל על הסשן הנוכחי, הפעילו מחדש.')}</p>
                 </div>
                 <button type="button" class="cc-icon-btn" data-cc-action="close-settings-drawer" aria-label="סגור">×</button>
@@ -2159,9 +2159,9 @@
         return `
           <section data-trainer-help-content="1" hidden aria-hidden="true">
             <div class="cc-hidden-help">
-              <span class="cc-modal-kicker">Classic Classic · ${escapeHtml(screenLabel)}</span>
-              <h2>איך משתמשים ב-Classic Classic</h2>
-              <p>Classic Classic מאמן מעבר שיטתי בין שאלה, מבנה, ויעד בירור. המטרה היא לא רק לבחור תשובה נכונה אלא להבין למה היא נכונה בתוך רצף העבודה.</p>
+              <span class="cc-modal-kicker">זיהוי תבניות · ${escapeHtml(screenLabel)}</span>
+              <h2>איך משתמשים בתרגיל</h2>
+              <p>התרגיל מאמן מעבר שיטתי בין שאלה, מבנה, ויעד בירור. המטרה היא לא רק לבחור תשובה נכונה אלא להבין למה היא נכונה בתוך רצף העבודה.</p>
               <p>מה זה נותן: כשמפרידים בין פתיחה, תרגול, וסיכום, אפשר להיכנס ישר לשאלה הפעילה בלי לגלול דרך תיאוריה ארוכה.</p>
               <p>מצב לימוד משאיר רמזים, עצירה ומשוב מלא. מצב מבחן שומר על אותו מנוע אבל מפחית תמיכה בזמן הריצה.</p>
               <p>ההגדרות הנוכחיות: ${escapeHtml(currentSettingsSummaryText())}.</p>
@@ -2283,7 +2283,7 @@
             <section class="cc-entry-card">
               <section class="cc-entry-purpose" data-trainer-zone="purpose" ${getMobileZoneStyle('purpose')}>
                 <div class="cc-modal-kicker">${escapeHtml(trainerContract?.familyLabel || 'משפחת קלאסיק')}</div>
-                <h1>${escapeHtml(trainerContract?.title || 'Classic Classic — זיהוי תבניות')}</h1>
+                <h1>${escapeHtml(trainerContract?.title || 'זיהוי תבנית, שאלה ויעד')}</h1>
                 <p>${escapeHtml(trainerContract?.subtitle || 'מזהים את המבנה המרכזי, בודקים תשובה, ומבינים למה הבחירה נכונה או שגויה.')}</p>
                 <p class="cc-entry-sub">כאן שומעים משפט, מזהים איזה מבנה לשוני מחזיק אותו, ומקבלים הסבר יציב שמחבר בין השלב, הבחירה והלקח להמשך.</p>
                 <p class="cc-entry-sub"><strong>מה הבעיה שמנסים לפתור?</strong> כששומעים רק את התוכן של המשפט, קל להתבלבל בין שאלה טובה, הבעיה הלשונית עצמה, ויעד הבירור.</p>
@@ -2460,7 +2460,7 @@
             state.appStage = SESSION_STATE_INTRO;
             render();
         } catch (error) {
-            state.loadError = `שגיאה בטעינת Classic Classic: ${error.message || error}`;
+            state.loadError = `שגיאה בטעינת התרגיל: ${error.message || error}`;
             state.loaded = false;
             render();
         }

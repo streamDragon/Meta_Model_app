@@ -23,16 +23,16 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-app {
-  --pnm-bg: #fafaf8;
-  --pnm-surface: #faf7f3;
+  --pnm-bg: #f8fafa;
+  --pnm-surface: #f3f9f7;
   --pnm-card: rgba(255, 255, 255, 0.92);
-  --pnm-border: #e8e4df;
-  --pnm-ink: #322d28;
-  --pnm-muted: #6f665d;
-  --pnm-primary: #6b5b45;
-  --pnm-shadow: 0 18px 42px rgba(54, 44, 32, 0.08);
+  --pnm-border: #dde7e4;
+  --pnm-ink: #282f32;
+  --pnm-muted: #5c6a6e;
+  --pnm-primary: #45626b;
+  --pnm-shadow: 0 18px 42px rgba(32, 48, 54, 0.08);
   --pnm-core: #b85c38;
-  --pnm-crack: #5c4b99;
+  --pnm-crack: #803f7c;
   --pnm-punch: #2d6a4f;
   width: min(100%, 1160px);
   margin: 0 auto;
@@ -57,7 +57,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   border-radius: 28px;
   background:
     radial-gradient(circle at 0% 0%, rgba(184, 92, 56, 0.08), transparent 24%),
-    radial-gradient(circle at 100% 0%, rgba(92, 75, 153, 0.08), transparent 26%),
+    radial-gradient(circle at 100% 0%, rgba(128, 63, 124, 0.08), transparent 26%),
     linear-gradient(180deg, var(--pnm-bg), var(--pnm-surface));
   border: 1px solid var(--pnm-border);
   box-shadow: var(--pnm-shadow);
@@ -74,7 +74,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   padding: 8px;
   border: 1px solid var(--pnm-border);
   border-radius: 22px;
-  background: rgba(250, 247, 243, 0.94);
+  background: rgba(243, 249, 247, 0.94);
   backdrop-filter: blur(10px);
 }
 
@@ -94,12 +94,12 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-progress-step.is-enabled:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(54, 44, 32, 0.08);
+  box-shadow: 0 8px 18px rgba(32, 48, 54, 0.08);
 }
 
 .pnm-progress-step.is-current {
-  border-color: rgba(107, 91, 69, 0.25);
-  background: rgba(107, 91, 69, 0.11);
+  border-color: rgba(69, 98, 107, 0.25);
+  background: rgba(69, 98, 107, 0.11);
   color: var(--pnm-primary);
 }
 
@@ -114,7 +114,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(107, 91, 69, 0.12);
+  background: rgba(69, 98, 107, 0.12);
   font-weight: 800;
   font-size: 0.82rem;
 }
@@ -141,16 +141,16 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-card--hero {
   background:
-    radial-gradient(circle at 100% 0%, rgba(107, 91, 69, 0.11), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 247, 243, 0.98));
+    radial-gradient(circle at 100% 0%, rgba(69, 98, 107, 0.11), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 249, 247, 0.98));
 }
 
 .pnm-card--flow-muted {
-  background: rgba(244, 239, 233, 0.9);
+  background: rgba(232, 242, 239, 0.9);
 }
 
 .pnm-card--flow-innovation {
-  border-color: rgba(107, 91, 69, 0.22);
+  border-color: rgba(69, 98, 107, 0.22);
 }
 
 .pnm-card--aside {
@@ -167,8 +167,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-card--discovery.pnm-card--crack,
 .pnm-callout-card--crack,
 .pnm-chip--crack {
-  border-color: rgba(92, 75, 153, 0.28);
-  background: rgba(92, 75, 153, 0.08);
+  border-color: rgba(128, 63, 124, 0.28);
+  background: rgba(128, 63, 124, 0.08);
 }
 
 .pnm-card--discovery.pnm-card--punch,
@@ -179,7 +179,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-callout-card--answer {
-  border-color: rgba(107, 91, 69, 0.22);
+  border-color: rgba(69, 98, 107, 0.22);
 }
 
 .pnm-section-head,
@@ -209,7 +209,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
   font-weight: 700;
   line-height: 1.14;
-  color: #2d2723;
+  color: #22292c;
 }
 
 .pnm-card p,
@@ -253,7 +253,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-chip,
 .pnm-pattern-pill {
   border: 1px solid var(--pnm-border);
-  background: rgba(107, 91, 69, 0.08);
+  background: rgba(69, 98, 107, 0.08);
   color: var(--pnm-primary);
 }
 
@@ -290,7 +290,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-pattern-card:hover,
 .pnm-filter-chip:hover {
   transform: translateX(-4px);
-  box-shadow: 0 14px 28px rgba(54, 44, 32, 0.08);
+  box-shadow: 0 14px 28px rgba(32, 48, 54, 0.08);
 }
 
 .pnm-btn--primary {
@@ -300,7 +300,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-btn--ghost,
 .pnm-btn--compact {
-  background: rgba(107, 91, 69, 0.08);
+  background: rgba(69, 98, 107, 0.08);
   color: var(--pnm-primary);
 }
 
@@ -367,12 +367,12 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-bubble--client {
   justify-self: end;
-  background: rgba(107, 91, 69, 0.08);
+  background: rgba(69, 98, 107, 0.08);
 }
 
 .pnm-bubble--therapist {
   justify-self: start;
-  background: rgba(92, 75, 153, 0.08);
+  background: rgba(128, 63, 124, 0.08);
 }
 
 .pnm-bubble__speaker {
@@ -387,8 +387,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   justify-self: center;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(92, 75, 153, 0.1);
-  color: #4c3f85;
+  background: rgba(128, 63, 124, 0.1);
+  color: #6e346a;
   font-weight: 800;
 }
 
@@ -426,8 +426,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-flow-chip.is-emphasis {
-  background: rgba(107, 91, 69, 0.09);
-  border-color: rgba(107, 91, 69, 0.24);
+  background: rgba(69, 98, 107, 0.09);
+  border-color: rgba(69, 98, 107, 0.24);
 }
 
 .pnm-flow-arrow,
@@ -569,7 +569,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(107, 91, 69, 0.1);
+  background: rgba(69, 98, 107, 0.1);
 }
 
 .pnm-stage-progress > span {
@@ -619,8 +619,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-map-cell.is-active {
-  border-color: rgba(107, 91, 69, 0.3);
-  background: rgba(107, 91, 69, 0.08);
+  border-color: rgba(69, 98, 107, 0.3);
+  background: rgba(69, 98, 107, 0.08);
 }
 
 .pnm-map-cell--empty {
@@ -633,7 +633,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-map-row.is-crack .pnm-map-row__level {
-  border-color: rgba(92, 75, 153, 0.28);
+  border-color: rgba(128, 63, 124, 0.28);
 }
 
 .pnm-row-marker {
@@ -651,7 +651,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-row-marker--crack {
-  background: rgba(92, 75, 153, 0.12);
+  background: rgba(128, 63, 124, 0.12);
   color: var(--pnm-crack);
 }
 
@@ -662,7 +662,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(31, 24, 18, 0.42);
+  background: rgba(17, 27, 30, 0.42);
 }
 
 .pnm-insight-modal {
@@ -674,8 +674,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   padding: 18px;
   border-radius: 28px;
   border: 1px solid var(--pnm-border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(250, 247, 243, 0.98));
-  box-shadow: 0 26px 70px rgba(31, 24, 18, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(243, 249, 247, 0.98));
+  box-shadow: 0 26px 70px rgba(17, 27, 30, 0.18);
 }
 
 .pnm-button-row {
@@ -814,9 +814,9 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-pattern-pill--advanced {
-  background: #FFF3E0;
+  background: #eff6f4;
   color: #E65100;
-  border-color: #FFE0B2;
+  border-color: #d6e8e4;
 }
 
 /* ─── Discovery cards: left-border accent per category ──────────────────────── */
@@ -825,7 +825,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-card--discovery.pnm-card--crack {
-  border-inline-start: 3px solid #5C4B99;
+  border-inline-start: 3px solid #803f7c;
 }
 
 .pnm-card--discovery.pnm-card--punch {
@@ -839,7 +839,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-card--discovery.pnm-card--core .pnm-eyebrow { color: #B85C38; }
-.pnm-card--discovery.pnm-card--crack .pnm-eyebrow { color: #5C4B99; }
+.pnm-card--discovery.pnm-card--crack .pnm-eyebrow { color: #803f7c; }
 .pnm-card--discovery.pnm-card--punch .pnm-eyebrow { color: #2D6A4F; }
 
 /* ─── Key question pill in pattern cards uses family color ──────────────────── */
@@ -914,7 +914,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   max-height: 220px;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(135deg, #E8DFD3 0%, #D4C8B8 30%, #C4B8A8 60%, #B5A898 100%);
+  background: linear-gradient(135deg, #d0e5e0 0%, #D4C8B8 30%, #C4B8A8 60%, #B5A898 100%);
   position: relative;
 }
 
@@ -933,8 +933,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   text-align: center;
   font-family: "Frank Ruhl Libre", serif;
   font-size: 0.82rem;
-  color: #8B7355;
-  background: rgba(248, 245, 240, 0.82);
+  color: #557d8a;
+  background: rgba(240, 247, 245, 0.82);
   padding: 4px 16px;
   border-radius: 20px;
   width: fit-content;
@@ -950,14 +950,14 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   font-family: "Frank Ruhl Libre", serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2C2418;
+  color: #18272c;
   margin: 0 0 8px;
   line-height: 1.3;
 }
 
 .pnm-lib-greeting__text {
   font-size: 0.94rem;
-  color: #5A5045;
+  color: #455459;
   line-height: 1.7;
   margin: 0 auto;
   max-width: 520px;
@@ -973,7 +973,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-example-id__desc {
   font-size: 0.82rem;
-  color: #7A6E5E;
+  color: #5e737a;
   font-style: italic;
 }
 
@@ -985,8 +985,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   margin: 0 auto;
   padding: 22px 20px 32px;
   gap: 18px;
-  background: linear-gradient(180deg, #F8F5F0, #F3EDE4);
-  border-color: #DDD5C8;
+  background: linear-gradient(180deg, #f0f7f5, #e5f0ed);
+  border-color: #c4dbd5;
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
@@ -999,22 +999,22 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   font-family: "Frank Ruhl Libre", serif;
   font-size: 1.65rem;
   font-weight: 700;
-  color: #2C2418;
+  color: #18272c;
   margin: 0 0 6px;
   line-height: 1.2;
 }
 
 .pnm-lib-subtitle {
   font-size: 0.84rem;
-  color: #7A6E5E;
+  color: #5e737a;
   margin: 0;
 }
 
 /* ─── Collapsible dialog wrapper ─────────────────────────────────────────────── */
 .pnm-lib-dialog-wrap {
-  border: 1px solid #E2D9CE;
+  border: 1px solid #c9dfda;
   border-radius: 14px;
-  background: #F3EDE4;
+  background: #e5f0ed;
   overflow: hidden;
 }
 
@@ -1027,7 +1027,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   padding: 13px 18px;
   background: transparent;
   border: none;
-  color: #6B5B45;
+  color: #45626b;
   font-size: 0.81rem;
   font-family: inherit;
   cursor: pointer;
@@ -1036,13 +1036,13 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-dialog-toggle:hover {
-  background: rgba(107, 91, 69, 0.07);
+  background: rgba(69, 98, 107, 0.07);
 }
 
 .pnm-lib-dialog-indicator {
   font-size: 1rem;
   flex-shrink: 0;
-  color: #A69580;
+  color: #809ca6;
 }
 
 /* ─── Dialog expanded body ───────────────────────────────────────────────────── */
@@ -1050,11 +1050,11 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   padding: 0 18px 18px;
   display: grid;
   gap: 12px;
-  border-top: 1px solid #DDD5C8;
+  border-top: 1px solid #c4dbd5;
 }
 
 .pnm-lib-bubble {
-  background: #EDE6DC;
+  background: #daeae6;
   border-radius: 14px 14px 4px 14px;
   padding: 11px 15px;
   margin-top: 14px;
@@ -1064,7 +1064,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: block;
   font-size: 0.68rem;
   font-weight: 700;
-  color: #A69580;
+  color: #809ca6;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1073,14 +1073,14 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-lib-bubble p {
   margin: 0;
   font-size: 0.88rem;
-  color: #2C2418;
+  color: #18272c;
 }
 
 .pnm-lib-id-pill {
   font-size: 0.76rem;
-  color: #5C4B99;
-  background: rgba(92, 75, 153, 0.08);
-  border: 1px solid rgba(92, 75, 153, 0.2);
+  color: #803f7c;
+  background: rgba(128, 63, 124, 0.08);
+  border: 1px solid rgba(128, 63, 124, 0.2);
   border-radius: 999px;
   padding: 4px 12px;
   display: inline-block;
@@ -1089,18 +1089,18 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-sep-note {
   font-size: 0.78rem;
-  color: #7A6E5E;
+  color: #5e737a;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
   padding: 8px 0;
-  border-top: 1px solid #DDD5C8;
-  border-bottom: 1px solid #DDD5C8;
+  border-top: 1px solid #c4dbd5;
+  border-bottom: 1px solid #c4dbd5;
 }
 
 .pnm-lib-sep-note__arrow {
-  color: #A69580;
+  color: #809ca6;
   font-size: 0.95rem;
 }
 
@@ -1117,7 +1117,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   align-items: start;
   font-size: 0.78rem;
   padding: 7px 0;
-  border-bottom: 1px solid #EDE6DC;
+  border-bottom: 1px solid #daeae6;
 }
 
 .pnm-lib-level-row:last-child {
@@ -1134,13 +1134,13 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-level-row__q {
-  color: #2C2418;
+  color: #18272c;
   font-weight: 500;
   line-height: 1.45;
 }
 
 .pnm-lib-level-row__a {
-  color: #7A6E5E;
+  color: #5e737a;
   font-style: italic;
   line-height: 1.45;
 }
@@ -1155,8 +1155,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-lib-discovery-card {
   padding: 10px 12px;
   border-radius: 10px;
-  background: #FFFDF9;
-  border: 1px solid #DDD5C8;
+  background: #fcfdfd;
+  border: 1px solid #c4dbd5;
   display: grid;
   gap: 5px;
 }
@@ -1170,14 +1170,14 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-lib-discovery-card p {
   margin: 0;
   font-size: 0.76rem;
-  color: #5A5045;
+  color: #455459;
   line-height: 1.45;
 }
 
 .pnm-lib-dialog-closing {
   margin: 0;
   font-size: 0.76rem;
-  color: #A69580;
+  color: #809ca6;
   text-align: center;
   padding-top: 2px;
 }
@@ -1186,10 +1186,10 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: block;
   margin: 0 auto;
   padding: 5px 18px;
-  border: 1px solid #DDD5C8;
+  border: 1px solid #c4dbd5;
   border-radius: 999px;
-  background: #FFFDF9;
-  color: #6B5B45;
+  background: #fcfdfd;
+  color: #45626b;
   font-size: 0.76rem;
   cursor: pointer;
   font-family: inherit;
@@ -1197,7 +1197,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-dialog-close:hover {
-  background: rgba(107, 91, 69, 0.08);
+  background: rgba(69, 98, 107, 0.08);
 }
 
 /* ─── Filter chips row ───────────────────────────────────────────────────────── */
@@ -1212,10 +1212,10 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   align-items: center;
   gap: 5px;
   padding: 5px 14px;
-  border: 1px solid #DDD5C8;
+  border: 1px solid #c4dbd5;
   border-radius: 999px;
-  background: #FFFDF9;
-  color: #5A5045;
+  background: #fcfdfd;
+  color: #455459;
   font-size: 0.77rem;
   font-weight: 500;
   cursor: pointer;
@@ -1224,7 +1224,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-filter-chip:not(.is-active):hover {
-  background: rgba(107, 91, 69, 0.07);
+  background: rgba(69, 98, 107, 0.07);
 }
 
 .pnm-lib-filter-dot {
@@ -1267,7 +1267,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-shelf-tagline {
   font-size: 0.74rem;
-  color: #A69580;
+  color: #809ca6;
 }
 
 /* ─── Books row ──────────────────────────────────────────────────────────────── */
@@ -1287,8 +1287,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   height: 78px;
   border-radius: 7px;
   overflow: hidden;
-  background: #EDE5DA; /* fallback */
-  background: color-mix(in srgb, var(--pnm-book-color, #6B5B45) 14%, #F3EDE4);
+  background: #d9eae6; /* fallback */
+  background: color-mix(in srgb, var(--pnm-book-color, #45626b) 14%, #e5f0ed);
   margin-bottom: 2px;
   flex-shrink: 0;
 }
@@ -1305,8 +1305,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   width: 155px;
   min-height: 256px;
   padding: 15px 13px 12px;
-  background: #FFFDF9;
-  border: 1px solid #DDD5C8;
+  background: #fcfdfd;
+  border: 1px solid #c4dbd5;
   border-radius: 4px 10px 10px 4px;
   box-sizing: border-box;
   cursor: pointer;
@@ -1333,7 +1333,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   font-family: "Frank Ruhl Libre", serif;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #2C2418;
+  color: #18272c;
   margin: 0;
   line-height: 1.3;
 }
@@ -1354,13 +1354,13 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 }
 
 .pnm-lib-book__level--advanced {
-  background: #FFF3E0;
+  background: #eff6f4;
   color: #E65100;
 }
 
 .pnm-lib-book__concept {
   font-size: 0.74rem;
-  color: #7A6E5E;
+  color: #5e737a;
   line-height: 1.5;
   margin: 0;
   display: -webkit-box;
@@ -1371,7 +1371,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 
 .pnm-lib-book__sep {
   height: 1px;
-  background: #EBE5DB;
+  background: #d9e9e5;
   margin: 1px 0;
 }
 
@@ -1477,8 +1477,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.95fr);
   gap: 18px;
   align-items: stretch;
-  border-color: rgba(107, 91, 69, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 240, 232, 0.98));
+  border-color: rgba(69, 98, 107, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(233, 243, 241, 0.98));
 }
 
 .pnm-library-lead__copy,
@@ -1516,7 +1516,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: grid;
   gap: 8px;
   padding: 14px 16px;
-  border: 1px solid rgba(107, 91, 69, 0.14);
+  border: 1px solid rgba(69, 98, 107, 0.14);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.78);
 }
@@ -1524,7 +1524,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-library-lead__signal strong {
   font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
   font-size: 1.24rem;
-  color: #2d2723;
+  color: #22292c;
 }
 
 .pnm-lib-books {
@@ -1570,7 +1570,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.98),
-    color-mix(in srgb, var(--pnm-family-soft, rgba(107, 91, 69, 0.08)) 72%, white)
+    color-mix(in srgb, var(--pnm-family-soft, rgba(69, 98, 107, 0.08)) 72%, white)
   );
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
 }
@@ -1597,7 +1597,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
 .pnm-stage-side-card strong {
   font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
   font-size: 1.04rem;
-  color: #2d2723;
+  color: #22292c;
 }
 
 .pnm-stage-board__side .pnm-session-nav {
@@ -1632,7 +1632,7 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(107, 91, 69, 0.1);
+  background: rgba(69, 98, 107, 0.1);
   color: var(--pnm-primary);
   font-weight: 800;
 }
@@ -1664,8 +1664,8 @@ body.shell-feature-active[data-active-tab="prismlab"] {
   gap: 14px;
   padding: 18px;
   border-radius: 24px;
-  border: 1px solid rgba(107, 91, 69, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(246, 240, 232, 0.98));
+  border: 1px solid rgba(69, 98, 107, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(233, 243, 241, 0.98));
 }
 
 .pnm-button-row--insight {

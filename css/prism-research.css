@@ -1,13 +1,13 @@
 :root {
-  --prm-bg: #f4efe2;
-  --prm-ink: #1f1d17;
-  --prm-muted: #6f6858;
-  --prm-card: #fffaf0;
+  --prm-bg: #e7f2ef;
+  --prm-ink: #181e20;
+  --prm-muted: #5a6b71;
+  --prm-card: #f8fbfa;
   --prm-line: #d7ccb2;
-  --prm-accent: #0f766e;
+  --prm-accent: #12738b;
   --prm-accent-2: #b45309;
   --prm-danger: #b91c1c;
-  --prm-shadow: 0 12px 32px rgba(34, 28, 12, 0.12);
+  --prm-shadow: 0 12px 32px rgba(17, 31, 35, 0.12);
 }
 
 * {
@@ -19,7 +19,7 @@ html, body {
   padding: 0;
   background:
     radial-gradient(circle at 10% 10%, rgba(180, 83, 9, 0.08), transparent 48%),
-    radial-gradient(circle at 90% 20%, rgba(15, 118, 110, 0.08), transparent 42%),
+    radial-gradient(circle at 90% 20%, rgba(18, 115, 139, 0.08), transparent 42%),
     var(--prm-bg);
   color: var(--prm-ink);
   font-family: "Segoe UI", Tahoma, sans-serif;
@@ -96,7 +96,7 @@ body {
 
 .prm-card {
   border: 1px solid var(--prm-line);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 240, 0.95));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 250, 0.95));
   border-radius: 16px;
   box-shadow: var(--prm-shadow);
   padding: 14px;
@@ -110,11 +110,11 @@ body {
 
 .prm-recursive-guide {
   margin-bottom: 14px;
-  border-color: rgba(15, 118, 110, 0.22);
+  border-color: rgba(18, 115, 139, 0.22);
   background:
-    radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.08), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(18, 115, 139, 0.08), transparent 45%),
     radial-gradient(circle at 0% 100%, rgba(180, 83, 9, 0.08), transparent 50%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 240, 0.96));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 250, 0.96));
 }
 
 .prm-recursive-guide-head h2 {
@@ -131,7 +131,7 @@ body {
 }
 
 .prm-recursive-flow > span {
-  border: 1px solid rgba(15, 118, 110, 0.18);
+  border: 1px solid rgba(18, 115, 139, 0.18);
   background: rgba(255, 255, 255, 0.86);
   color: var(--prm-ink);
   border-radius: 999px;
@@ -154,7 +154,7 @@ body {
 }
 
 .prm-recursive-step {
-  border: 1px solid rgba(15, 118, 110, 0.14);
+  border: 1px solid rgba(18, 115, 139, 0.14);
   background: rgba(255, 255, 255, 0.9);
   border-radius: 12px;
   padding: 10px;
@@ -172,7 +172,7 @@ body {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
-  color: #3d392f;
+  color: #303b3f;
 }
 
 .prm-recursive-step-index {
@@ -190,7 +190,7 @@ body {
 
 .prm-recursive-note {
   margin-top: 10px;
-  border-top: 1px dashed rgba(15, 118, 110, 0.18);
+  border-top: 1px dashed rgba(18, 115, 139, 0.18);
   padding-top: 10px;
 }
 
@@ -202,7 +202,7 @@ body {
 .prm-recursive-note p {
   margin: 0;
   line-height: 1.5;
-  color: #3d392f;
+  color: #303b3f;
 }
 
 .prm-base-config {
@@ -229,7 +229,7 @@ body {
 
 .prm-base-preview {
   margin-top: 8px;
-  border: 1px dashed rgba(15, 118, 110, 0.18);
+  border: 1px dashed rgba(18, 115, 139, 0.18);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.9);
   padding: 10px 12px;
@@ -249,7 +249,7 @@ body {
 
 .prm-base-preview.has-draft-changes {
   border-color: rgba(180, 83, 9, 0.35);
-  background: rgba(255, 251, 235, 0.9);
+  background: rgba(249, 251, 251, 0.9);
 }
 
 .prm-badge-draft {
@@ -310,13 +310,15 @@ body {
 
 .prm-layout {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 14px;
   align-items: start;
 }
 
 .prm-column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 14px;
 }
 
@@ -348,8 +350,8 @@ body {
 }
 
 .prm-token:hover {
-  border-color: rgba(15, 118, 110, 0.25);
-  background: rgba(15, 118, 110, 0.07);
+  border-color: rgba(18, 115, 139, 0.25);
+  background: rgba(18, 115, 139, 0.07);
 }
 
 .prm-token.is-anchor {
@@ -358,8 +360,8 @@ body {
 }
 
 .prm-token.is-selected {
-  border-color: rgba(15, 118, 110, 0.35);
-  background: rgba(15, 118, 110, 0.16);
+  border-color: rgba(18, 115, 139, 0.35);
+  background: rgba(18, 115, 139, 0.16);
 }
 
 .prm-selection-box {
@@ -374,7 +376,7 @@ body {
 }
 
 .prm-selection-box.has-selection {
-  border-color: rgba(15, 118, 110, 0.35);
+  border-color: rgba(18, 115, 139, 0.35);
 }
 
 .prm-selection-box small {
@@ -388,7 +390,7 @@ body {
 }
 
 .prm-cat-line {
-  color: #475569;
+  color: #40585e;
   font-size: 12px;
   line-height: 1.35;
 }
@@ -397,9 +399,9 @@ body {
   display: grid;
   gap: 8px;
   padding: 10px;
-  border: 1px solid rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(18, 119, 144, 0.14);
   border-radius: 12px;
-  background: rgba(248, 251, 255, 0.92);
+  background: rgba(245, 252, 254, 0.92);
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -407,7 +409,7 @@ body {
 
 .prm-breen-5x3-title {
   font-weight: 800;
-  color: #1e3a8a;
+  color: #124653;
   font-size: 13px;
 }
 
@@ -441,12 +443,12 @@ body {
 .prm-breen-5x3-row-head strong {
   font-size: 12px;
   font-weight: 800;
-  color: #334155;
+  color: #2c444a;
   line-height: 1.2;
 }
 
 .prm-breen-5x3-row-head small {
-  color: #64748b;
+  color: #5b787f;
   font-size: 10px;
   line-height: 1.25;
 }
@@ -458,7 +460,7 @@ body {
 }
 
 .prm-breen-5x3-cell {
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(135, 167, 175, 0.28);
   border-radius: 10px;
   background: #fff;
   min-height: 46px;
@@ -468,7 +470,7 @@ body {
   text-align: center;
   font-size: 11px;
   line-height: 1.25;
-  color: #334155;
+  color: #2c444a;
 }
 
 .prm-theory-bridge p {
@@ -497,7 +499,7 @@ body {
 }
 
 .prm-cat-btn:hover:not(:disabled) {
-  border-color: rgba(15, 118, 110, 0.35);
+  border-color: rgba(18, 115, 139, 0.35);
   transform: translateY(-1px);
 }
 
@@ -519,11 +521,11 @@ body {
 .prm-philosophy-panel {
   padding: 0;
   overflow: hidden;
-  border-color: rgba(15, 118, 110, 0.18);
+  border-color: rgba(18, 115, 139, 0.18);
   background:
-    radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.08), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(18, 115, 139, 0.08), transparent 34%),
     radial-gradient(circle at 0% 100%, rgba(180, 83, 9, 0.08), transparent 42%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 240, 0.96));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 250, 0.96));
 }
 
 .prm-philosophy-library {
@@ -537,9 +539,9 @@ body {
   display: grid;
   gap: 5px;
   background:
-    linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(15, 118, 110, 0.04)),
+    linear-gradient(135deg, rgba(18, 115, 139, 0.12), rgba(18, 115, 139, 0.04)),
     rgba(255, 255, 255, 0.82);
-  border-bottom: 1px solid rgba(15, 118, 110, 0.16);
+  border-bottom: 1px solid rgba(18, 115, 139, 0.16);
 }
 
 .prm-philosophy-library-summary::-webkit-details-marker {
@@ -548,7 +550,7 @@ body {
 
 .prm-philosophy-library-summary span {
   font-weight: 800;
-  color: #0f172a;
+  color: #0b1a1d;
 }
 
 .prm-philosophy-library-summary small {
@@ -565,7 +567,7 @@ body {
 .prm-philosophy-intro {
   margin: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(15, 118, 110, 0.14);
+  border: 1px solid rgba(18, 115, 139, 0.14);
   background: rgba(255, 255, 255, 0.92);
   border-radius: 14px;
   line-height: 1.55;
@@ -581,13 +583,13 @@ body {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.92);
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(34, 28, 12, 0.06);
+  box-shadow: 0 10px 24px rgba(17, 31, 35, 0.06);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .prm-philosophy-item[open] {
-  border-color: rgba(15, 118, 110, 0.24);
-  box-shadow: 0 16px 34px rgba(34, 28, 12, 0.1);
+  border-color: rgba(18, 115, 139, 0.24);
+  box-shadow: 0 16px 34px rgba(17, 31, 35, 0.1);
   transform: translateY(-1px);
 }
 
@@ -618,7 +620,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.18);
+  border: 1px solid rgba(18, 115, 139, 0.18);
   background: rgba(255, 255, 255, 0.88);
   color: var(--prm-accent);
   font-size: 18px;
@@ -629,7 +631,7 @@ body {
 
 .prm-philosophy-item[open] .prm-philosophy-item-summary::after {
   content: "−";
-  background: rgba(15, 118, 110, 0.1);
+  background: rgba(18, 115, 139, 0.1);
 }
 
 .prm-philosophy-item-title {
@@ -680,7 +682,7 @@ body {
   padding: 14px;
   display: grid;
   gap: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  border: 1px solid rgba(135, 167, 175, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
@@ -713,7 +715,7 @@ body {
 }
 
 .prm-philosophy-guidance-card small {
-  color: rgba(31, 29, 23, 0.72);
+  color: rgba(24, 30, 32, 0.72);
   line-height: 1.45;
 }
 
@@ -721,7 +723,7 @@ body {
   border-color: rgba(185, 28, 28, 0.18);
   background:
     radial-gradient(circle at 100% 0%, rgba(185, 28, 28, 0.12), transparent 42%),
-    linear-gradient(180deg, rgba(255, 244, 242, 0.98), rgba(255, 250, 245, 0.96));
+    linear-gradient(180deg, rgba(255, 244, 242, 0.98), rgba(249, 251, 251, 0.96));
 }
 
 .prm-philosophy-guidance-card--avoid .prm-philosophy-guidance-kicker {
@@ -729,9 +731,9 @@ body {
 }
 
 .prm-philosophy-guidance-card--do {
-  border-color: rgba(15, 118, 110, 0.22);
+  border-color: rgba(18, 115, 139, 0.22);
   background:
-    radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.14), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(18, 115, 139, 0.14), transparent 42%),
     linear-gradient(180deg, rgba(239, 253, 250, 0.98), rgba(250, 255, 252, 0.96));
 }
 
@@ -749,7 +751,7 @@ body {
   content: "";
   position: absolute;
   inset: 50% 5px auto;
-  border-top: 2px dashed rgba(15, 118, 110, 0.32);
+  border-top: 2px dashed rgba(18, 115, 139, 0.32);
   transform: translateY(-50%);
 }
 
@@ -760,8 +762,8 @@ body {
   left: 6px;
   width: 10px;
   height: 10px;
-  border-top: 2px solid rgba(15, 118, 110, 0.5);
-  border-left: 2px solid rgba(15, 118, 110, 0.5);
+  border-top: 2px solid rgba(18, 115, 139, 0.5);
+  border-left: 2px solid rgba(18, 115, 139, 0.5);
   transform: rotate(-45deg);
   animation: prmGuidancePulse 1.8s ease-in-out infinite;
 }
@@ -773,21 +775,21 @@ body {
 }
 
 .prm-philosophy-fact {
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(135, 167, 175, 0.18);
   border-radius: 14px;
   padding: 12px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 244, 236, 0.9));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(239, 246, 244, 0.9));
   display: grid;
   gap: 6px;
 }
 
 .prm-philosophy-fact--question {
-  border-color: rgba(37, 99, 235, 0.18);
-  background: linear-gradient(180deg, rgba(239, 246, 255, 0.98), rgba(255, 255, 255, 0.94));
+  border-color: rgba(18, 119, 144, 0.18);
+  background: linear-gradient(180deg, rgba(232, 248, 252, 0.98), rgba(255, 255, 255, 0.94));
 }
 
 .prm-philosophy-fact--benefit {
-  border-color: rgba(15, 118, 110, 0.16);
+  border-color: rgba(18, 115, 139, 0.16);
   background: linear-gradient(180deg, rgba(240, 253, 250, 0.98), rgba(255, 255, 255, 0.94));
 }
 
@@ -809,9 +811,9 @@ body {
   margin: 0;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px dashed rgba(37, 99, 235, 0.28);
-  background: rgba(239, 246, 255, 0.76);
-  color: #1e3a8a;
+  border: 1px dashed rgba(18, 119, 144, 0.28);
+  background: rgba(232, 248, 252, 0.76);
+  color: #124653;
   line-height: 1.55;
   font-size: 13px;
 }
@@ -874,7 +876,7 @@ body {
 }
 
 .prm-question-variant-btn {
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  border: 1px solid rgba(135, 167, 175, 0.35);
   background: #fff;
   color: var(--prm-ink);
   border-radius: 10px;
@@ -889,21 +891,21 @@ body {
 }
 
 .prm-question-variant-btn:hover {
-  border-color: rgba(14, 116, 144, 0.35);
-  background: rgba(248, 250, 252, 0.9);
+  border-color: rgba(17, 116, 141, 0.35);
+  background: rgba(247, 250, 251, 0.9);
 }
 
 .prm-question-variant-btn.is-active {
-  border-color: rgba(15, 118, 110, 0.35);
+  border-color: rgba(18, 115, 139, 0.35);
   background: rgba(240, 253, 250, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(18, 115, 139, 0.08);
 }
 
 .prm-question-variant-index {
   min-width: 22px;
   height: 22px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.45);
+  border: 1px solid rgba(135, 167, 175, 0.45);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -913,8 +915,8 @@ body {
 }
 
 .prm-question-variant-btn.is-active .prm-question-variant-index {
-  color: #0f766e;
-  border-color: rgba(15, 118, 110, 0.35);
+  color: #12738b;
+  border-color: rgba(18, 115, 139, 0.35);
   background: rgba(240, 253, 250, 1);
 }
 
@@ -941,8 +943,8 @@ body {
 }
 
 .prm-big-btn.primary {
-  background: linear-gradient(180deg, rgba(15, 118, 110, 0.16), rgba(15, 118, 110, 0.08));
-  border-color: rgba(15, 118, 110, 0.32);
+  background: linear-gradient(180deg, rgba(18, 115, 139, 0.16), rgba(18, 115, 139, 0.08));
+  border-color: rgba(18, 115, 139, 0.32);
 }
 
 .prm-big-btn.secondary {
@@ -955,13 +957,13 @@ body {
 }
 
 .prm-small-btn.prm-small-btn-help {
-  border-color: rgba(15, 118, 110, 0.26);
-  background: rgba(15, 118, 110, 0.08);
-  color: #0f5f59;
+  border-color: rgba(18, 115, 139, 0.26);
+  background: rgba(18, 115, 139, 0.08);
+  color: #125c6f;
 }
 
 .prm-small-btn.prm-small-btn-help:hover:not(:disabled) {
-  background: rgba(15, 118, 110, 0.14);
+  background: rgba(18, 115, 139, 0.14);
 }
 
 .prm-small-btn:hover:not(:disabled),
@@ -1052,7 +1054,7 @@ body {
 
 @media (max-width: 1024px) {
   .prm-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .prm-hero {

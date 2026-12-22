@@ -48,6 +48,8 @@ Prism Lab, Sentence Morpher, Living Triples, Verb Unzip ו-Context Radar.
 בבנייה (`npm run build`) הקבצים הסטטיים האלה מועתקים ל-`dist/` לצד האפליקציה
 החדשה, כדי שאפשר יהיה לבדוק ולפרוס אותם בלי לערבב את הקוד הישן לתוך מעטפת React.
 
+לכל הכלים מסגרת אחת: `js/app-frame.js` (סרגל עליון, עזרה, XP משותף עם האפליקציה) ו־`css/app-frame.css` (גופנים וצבעים). כלי חדש צריך רק את הסקריפט ב־`<head>` עם `data-tool`.
+
 ## 🛠️ פיתוח
 
 ```bash

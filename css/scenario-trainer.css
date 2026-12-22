@@ -3,11 +3,11 @@
 
 /* ═══ TOKEN LAYER ═══ */
 .scenario-platform-root {
-    --scenario-surface: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-    --scenario-border: #dbe7f3;
-    --scenario-ink: #0f172a;
-    --scenario-soft-ink: #475569;
-    --scenario-teal: #0f766e;
+    --scenario-surface: linear-gradient(180deg, #ffffff 0%, #f5fcfe 100%);
+    --scenario-border: #d2eaf0;
+    --scenario-ink: #0b1a1d;
+    --scenario-soft-ink: #40585e;
+    --scenario-teal: #12738b;
     --scenario-gold: #f59e0b;
 }
 
@@ -52,7 +52,7 @@
     border: 1px solid var(--scenario-border);
     border-radius: 18px;
     padding: 18px;
-    box-shadow: 0 12px 28px rgba(15,23,42,0.05);
+    box-shadow: 0 12px 28px rgba(11, 26, 29,0.05);
 }
 
 .scenario-support-card h4 {
@@ -71,8 +71,8 @@
 .scenario-support-quote {
     padding: 12px 14px;
     border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #dbe7f3;
+    background: #f7fafb;
+    border: 1px solid #d2eaf0;
     color: var(--scenario-ink);
     font-weight: 700;
     line-height: 1.6;
@@ -103,9 +103,9 @@
     min-height: 32px;
     padding: 5px 12px;
     border-radius: 999px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: #ffffff;
-    color: #64748b;
+    color: #5b787f;
     font-size: 0.82rem;
     font-weight: 700;
 }
@@ -117,15 +117,15 @@
 }
 
 .scenario-flow-guide-step.is-active {
-    background: #ecfeff;
-    border-color: #67e8f9;
-    color: #155e75;
+    background: #f4fcfe;
+    border-color: #9be1f3;
+    color: #145f71;
 }
 
 .scenario-flow-guide-step.is-upcoming {
-    background: #f8fafc;
-    border-color: #e2e8f0;
-    color: #94a3b8;
+    background: #f7fafb;
+    border-color: #ddeaed;
+    color: #87a7af;
 }
 
 /* ═══ MAIN AREA ═══ */
@@ -165,11 +165,11 @@
 .scenario-play-topbar-btn {
     min-height: 38px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.26);
+    border: 1px solid rgba(135, 167, 175, 0.26);
     background: rgba(255, 255, 255, 0.72);
     color: var(--scenario-ink);
     backdrop-filter: blur(14px);
-    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 16px 30px rgba(11, 26, 29, 0.08);
 }
 
 .scenario-play-status-pill {
@@ -194,8 +194,8 @@
 .scenario-play-topbar-btn:hover,
 .scenario-play-topbar-btn:focus-visible {
     transform: translateY(-1px);
-    border-color: rgba(15, 118, 110, 0.38);
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    border-color: rgba(18, 115, 139, 0.38);
+    box-shadow: 0 18px 36px rgba(11, 26, 29, 0.12);
     outline: none;
 }
 
@@ -214,23 +214,23 @@
 }
 
 .scenario-play-stage {
-    --scenario-domain-glow: rgba(45, 212, 191, 0.24);
-    --scenario-domain-glow-strong: rgba(56, 189, 248, 0.24);
+    --scenario-domain-glow: rgba(111, 203, 226, 0.24);
+    --scenario-domain-glow-strong: rgba(45, 192, 229, 0.24);
     position: relative;
     min-height: clamp(640px, calc(100svh - 126px), 840px);
     border-radius: 32px;
     overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(135, 167, 175, 0.22);
     background:
-        radial-gradient(circle at top, rgba(255,255,255,0.88), rgba(255,255,255,0.18) 52%, rgba(15,23,42,0.16) 100%),
-        linear-gradient(160deg, #f7fbff 0%, #eef4ff 42%, #f8f7fb 100%);
-    box-shadow: 0 32px 72px rgba(15, 23, 42, 0.16);
+        radial-gradient(circle at top, rgba(255,255,255,0.88), rgba(255,255,255,0.18) 52%, rgba(11, 26, 29,0.16) 100%),
+        linear-gradient(160deg, #f4fcfe 0%, #e4f7fc 42%, #f4f8f9 100%);
+    box-shadow: 0 32px 72px rgba(11, 26, 29, 0.16);
     isolation: isolate;
 }
 
 .scenario-play-stage[data-domain="parenting"] {
     --scenario-domain-glow: rgba(34, 197, 94, 0.20);
-    --scenario-domain-glow-strong: rgba(45, 212, 191, 0.20);
+    --scenario-domain-glow-strong: rgba(111, 203, 226, 0.20);
 }
 
 .scenario-play-stage[data-domain="relationships"] {
@@ -239,18 +239,18 @@
 }
 
 .scenario-play-stage[data-domain="work"] {
-    --scenario-domain-glow: rgba(59, 130, 246, 0.18);
-    --scenario-domain-glow-strong: rgba(14, 165, 233, 0.18);
+    --scenario-domain-glow: rgba(22, 145, 176, 0.18);
+    --scenario-domain-glow-strong: rgba(25, 169, 205, 0.18);
 }
 
 .scenario-play-stage[data-domain="bureaucracy"] {
     --scenario-domain-glow: rgba(250, 204, 21, 0.16);
-    --scenario-domain-glow-strong: rgba(168, 85, 247, 0.16);
+    --scenario-domain-glow-strong: rgba(191, 88, 185, 0.16);
 }
 
 .scenario-play-stage[data-domain="home_tech"] {
-    --scenario-domain-glow: rgba(6, 182, 212, 0.16);
-    --scenario-domain-glow-strong: rgba(59, 130, 246, 0.18);
+    --scenario-domain-glow: rgba(27, 181, 219, 0.16);
+    --scenario-domain-glow-strong: rgba(22, 145, 176, 0.18);
 }
 
 .scenario-play-stage::after {
@@ -262,8 +262,8 @@
     border-radius: 999px;
     background:
         linear-gradient(90deg,
-            rgba(15, 118, 110, 0.82) 0%,
-            rgba(56, 189, 248, 0.92) var(--scenario-progress, 0%),
+            rgba(18, 115, 139, 0.82) 0%,
+            rgba(45, 192, 229, 0.92) var(--scenario-progress, 0%),
             rgba(255,255,255,0.14) var(--scenario-progress, 0%),
             rgba(255,255,255,0.14) 100%);
     opacity: 0.72;
@@ -281,7 +281,7 @@
 .scenario-play-stage-gradient {
     background:
         radial-gradient(circle at 50% 18%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.36) 34%, rgba(255,255,255,0) 62%),
-        linear-gradient(180deg, rgba(15,23,42,0.04) 0%, rgba(15,23,42,0.18) 100%);
+        linear-gradient(180deg, rgba(11, 26, 29,0.04) 0%, rgba(11, 26, 29,0.18) 100%);
 }
 
 .scenario-play-stage-glow {
@@ -333,7 +333,7 @@
     margin: 0 0 8px;
     font-size: 0.82rem;
     font-weight: 800;
-    color: #0f766e;
+    color: #12738b;
     letter-spacing: 0.02em;
 }
 
@@ -341,14 +341,14 @@
     margin: 0;
     font-size: clamp(1.8rem, 4vw, 2.9rem);
     line-height: 1.08;
-    color: #10203b;
+    color: #0b2329;
     text-wrap: balance;
 }
 
 .scenario-play-scene-context {
     margin: 10px auto 0;
     max-width: 44rem;
-    color: rgba(15, 23, 42, 0.74);
+    color: rgba(11, 26, 29, 0.74);
     line-height: 1.7;
     font-size: clamp(0.94rem, 1.5vw, 1.02rem);
 }
@@ -365,7 +365,7 @@
     border-radius: 34px;
     background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.70) 100%);
     border: 1px solid rgba(255,255,255,0.56);
-    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 24px 56px rgba(11, 26, 29, 0.14);
     backdrop-filter: blur(14px);
 }
 
@@ -389,14 +389,14 @@
     margin-bottom: 8px;
     font-size: 0.8rem;
     font-weight: 800;
-    color: #0f766e;
+    color: #12738b;
 }
 
 .scenario-stage-bubble p {
     margin: 0;
     font-size: clamp(1.15rem, 2vw, 1.55rem);
     line-height: 1.6;
-    color: #10203b;
+    color: #0b2329;
     text-wrap: balance;
 }
 
@@ -411,15 +411,15 @@
     margin-inline-start: clamp(4px, 2vw, 22px);
     padding: 18px 18px 16px;
     border-radius: 24px;
-    background: linear-gradient(180deg, rgba(8, 15, 30, 0.70) 0%, rgba(15, 23, 42, 0.78) 100%);
-    color: #f8fafc;
+    background: linear-gradient(180deg, rgba(5, 17, 20, 0.70) 0%, rgba(11, 26, 29, 0.78) 100%);
+    color: #f7fafb;
     border: 1px solid rgba(255,255,255,0.16);
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+    box-shadow: 0 24px 48px rgba(11, 26, 29, 0.24);
     backdrop-filter: blur(12px);
 }
 
 .scenario-option-preview-card--ambient {
-    background: linear-gradient(180deg, rgba(12, 19, 33, 0.58) 0%, rgba(15, 23, 42, 0.66) 100%);
+    background: linear-gradient(180deg, rgba(9, 21, 24, 0.58) 0%, rgba(11, 26, 29, 0.66) 100%);
 }
 
 .scenario-option-preview-heading {
@@ -445,7 +445,7 @@
 
 .scenario-option-preview-kicker {
     margin: 0 0 4px;
-    color: rgba(226, 232, 240, 0.84);
+    color: rgba(221, 234, 237, 0.84);
     font-size: 0.76rem;
     font-weight: 700;
 }
@@ -471,14 +471,14 @@
 .scenario-option-preview-list dt {
     font-size: 0.76rem;
     font-weight: 700;
-    color: rgba(148, 163, 184, 0.92);
+    color: rgba(135, 167, 175, 0.92);
 }
 
 .scenario-option-preview-list dd {
     margin: 0;
     font-size: 0.89rem;
     line-height: 1.62;
-    color: rgba(248, 250, 252, 0.96);
+    color: rgba(247, 250, 251, 0.96);
 }
 
 .scenario-play-choice-band {
@@ -499,12 +499,12 @@
 .scenario-play-choice-kicker {
     font-size: 0.76rem;
     font-weight: 700;
-    color: rgba(15, 23, 42, 0.58);
+    color: rgba(11, 26, 29, 0.58);
 }
 
 .scenario-play-choice-heading strong {
     font-size: 1rem;
-    color: #10203b;
+    color: #0b2329;
 }
 
 .scenario-arc-options {
@@ -524,9 +524,9 @@
     padding: 14px 16px;
     border-radius: 999px;
     border: 1px solid rgba(255,255,255,0.42);
-    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(245,247,251,0.74) 100%);
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
-    color: #10203b;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(242, 248, 250,0.74) 100%);
+    box-shadow: 0 18px 40px rgba(11, 26, 29, 0.14);
+    color: #0b2329;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -539,15 +539,15 @@
 .scenario-arc-option:hover,
 .scenario-arc-option:focus-visible {
     transform: translateY(calc((var(--scenario-option-rise) * -1 * var(--scenario-option-rise-factor)) - 6px));
-    box-shadow: 0 26px 52px rgba(15, 23, 42, 0.18);
-    border-color: rgba(15, 118, 110, 0.38);
+    box-shadow: 0 26px 52px rgba(11, 26, 29, 0.18);
+    border-color: rgba(18, 115, 139, 0.38);
     outline: none;
 }
 
 .scenario-arc-option.is-previewed {
-    border-color: rgba(15, 118, 110, 0.48);
+    border-color: rgba(18, 115, 139, 0.48);
     background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(236, 253, 245, 0.78) 100%);
-    box-shadow: 0 30px 56px rgba(15, 118, 110, 0.18);
+    box-shadow: 0 30px 56px rgba(18, 115, 139, 0.18);
 }
 
 .scenario-arc-option-icon {
@@ -558,8 +558,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 23, 42, 0.05);
-    color: #0f766e;
+    background: rgba(11, 26, 29, 0.05);
+    color: #12738b;
     font-size: 0.84rem;
     font-weight: 800;
 }
@@ -574,13 +574,13 @@
 .scenario-arc-option-label {
     font-size: 0.92rem;
     font-weight: 800;
-    color: #10203b;
+    color: #0b2329;
 }
 
 .scenario-arc-option-support {
     font-size: 0.74rem;
     line-height: 1.35;
-    color: rgba(15, 23, 42, 0.70);
+    color: rgba(11, 26, 29, 0.70);
 }
 
 /* ═══ WORKSPACE CARD — shared white surface ═══ */
@@ -589,7 +589,7 @@
     border: 1px solid var(--scenario-border);
     border-radius: 18px;
     padding: 24px;
-    box-shadow: 0 12px 28px rgba(15,23,42,0.06);
+    box-shadow: 0 12px 28px rgba(11, 26, 29,0.06);
 }
 
 /* ═══ HOME PAGE ═══ */
@@ -620,7 +620,7 @@
 
 .scenario-home-section {
     padding: 16px 0;
-    border-top: 1px solid #e8eef5;
+    border-top: 1px solid #e3f0f3;
 }
 
 .scenario-home-section h4 {
@@ -681,12 +681,12 @@
 
 /* Example */
 .scenario-home-example {
-    background: #f8fbff;
+    background: #f5fcfe;
     border-radius: 12px;
     padding: 16px !important;
     margin: 16px 0 0;
-    border: 1px solid #dbeafe !important;
-    border-top: 1px solid #dbeafe !important;
+    border: 1px solid #caeff8 !important;
+    border-top: 1px solid #caeff8 !important;
 }
 
 .scenario-home-example-title {
@@ -699,7 +699,7 @@
     margin: 8px 0;
     padding: 10px 14px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #ddeaed;
     border-radius: 10px;
     color: var(--scenario-ink);
     font-weight: 600;
@@ -709,12 +709,12 @@
 
 .scenario-home-example-note {
     font-size: 0.82rem !important;
-    color: #64748b !important;
+    color: #5b787f !important;
 }
 
 /* Collapsible details */
 .scenario-home-details {
-    border-top: 1px solid #e8eef5;
+    border-top: 1px solid #e3f0f3;
     padding: 12px 0;
 }
 
@@ -744,8 +744,8 @@
 
 .scenario-home-process-step {
     padding: 8px 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
     border-radius: 8px;
     border-inline-start: 3px solid var(--scenario-teal);
 }
@@ -784,7 +784,7 @@
 
 /* CTA section */
 .scenario-home-cta-section {
-    border-top: 1px solid #e8eef5;
+    border-top: 1px solid #e3f0f3;
     padding: 20px 0 4px;
     display: flex;
     flex-direction: column;
@@ -803,7 +803,7 @@
     text-align: right;
     padding: 14px;
     border-radius: 16px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: #ffffff;
     color: var(--scenario-ink);
     cursor: pointer;
@@ -814,14 +814,14 @@
 .scenario-home-scenario-card:focus-visible {
     transform: translateY(-1px);
     outline: none;
-    border-color: rgba(15, 118, 110, 0.46);
-    box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
+    border-color: rgba(18, 115, 139, 0.46);
+    box-shadow: 0 14px 26px rgba(11, 26, 29, 0.08);
 }
 
 .scenario-home-scenario-card.is-active {
-    border-color: rgba(15, 118, 110, 0.72);
+    border-color: rgba(18, 115, 139, 0.72);
     background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
-    box-shadow: 0 16px 28px rgba(15, 118, 110, 0.12);
+    box-shadow: 0 16px 28px rgba(18, 115, 139, 0.12);
 }
 
 .scenario-home-scenario-card strong {
@@ -904,8 +904,8 @@
     justify-content: space-between;
     gap: 12px;
     padding: 8px 14px;
-    background: rgba(15, 118, 110, 0.08);
-    border: 1px solid rgba(15, 118, 110, 0.18);
+    background: rgba(18, 115, 139, 0.08);
+    border: 1px solid rgba(18, 115, 139, 0.18);
     border-radius: 12px;
     margin-bottom: 8px;
     font-size: 0.84rem;
@@ -917,7 +917,7 @@
 }
 
 .scenario-session-bar-end {
-    border: 1px solid rgba(15, 118, 110, 0.3);
+    border: 1px solid rgba(18, 115, 139, 0.3);
     background: #ffffff;
     color: var(--scenario-teal);
     border-radius: 999px;
@@ -982,8 +982,8 @@
 
 .scenario-scene-meta-card {
     padding: 10px 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
     border-radius: 10px;
 }
 
@@ -1010,8 +1010,8 @@
 }
 
 .scenario-bubble.other {
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: #eef6f8;
+    border: 1px solid #ddeaed;
 }
 
 .scenario-bubble.player {
@@ -1169,9 +1169,9 @@
 }
 
 .scenario-impact-card[data-scenario-impact="process"] {
-    background: linear-gradient(180deg, #f5faff 0%, #ffffff 100%);
-    border-color: #bfdbfe;
-    border-inline-start: 3px solid #3b82f6;
+    background: linear-gradient(180deg, #f2fbfd 0%, #ffffff 100%);
+    border-color: #a1e3f3;
+    border-inline-start: 3px solid #1691b0;
 }
 
 /* Consequence box */
@@ -1213,7 +1213,7 @@
 
 /* Accordion / details */
 .scenario-meta-accordion {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #ddeaed;
     border-radius: 12px;
     margin-bottom: 10px;
     overflow: hidden;
@@ -1225,7 +1225,7 @@
     font-size: 0.9rem;
     color: var(--scenario-ink);
     cursor: pointer;
-    background: #f8fafc;
+    background: #f7fafb;
     list-style: none;
 }
 
@@ -1259,8 +1259,8 @@
 
 .scenario-tote-slot {
     padding: 10px 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
     border-radius: 10px;
 }
 
@@ -1317,7 +1317,7 @@
 /* Progress bar */
 .progress-bar {
     height: 4px;
-    background: #e2e8f0;
+    background: #ddeaed;
     border-radius: 4px;
     margin-bottom: 16px;
     overflow: hidden;
@@ -1354,7 +1354,7 @@
 .scenario-settings-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15,23,42,0.4);
+    background: rgba(11, 26, 29,0.4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1370,7 +1370,7 @@
     max-height: 90vh;
     overflow-y: auto;
     padding: 24px;
-    box-shadow: 0 24px 48px rgba(15,23,42,0.18);
+    box-shadow: 0 24px 48px rgba(11, 26, 29,0.18);
 }
 
 .scenario-settings-actions {
@@ -1384,7 +1384,7 @@
 }
 
 .scenario-settings-card[data-kind="advanced"] {
-    background: linear-gradient(180deg, #fcfffe 0%, #f8fafc 100%);
+    background: linear-gradient(180deg, #fcfffe 0%, #f7fafb 100%);
     border-radius: 12px;
     padding: 14px;
     margin-top: 12px;
@@ -1402,11 +1402,11 @@
 
 /* Summary pill */
 .scenario-summary-pill {
-    background: #ecfeff;
-    border: 1px solid #bae6fd;
+    background: #f4fcfe;
+    border: 1px solid #b3e8f6;
     border-radius: 999px;
     padding: 4px 14px;
-    color: #155e75;
+    color: #145f71;
     font-weight: 700;
     font-size: 0.82rem;
 }
@@ -1417,14 +1417,14 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    background: #0f172a;
+    background: #0b1a1d;
     color: #fff;
     padding: 10px 20px;
     border-radius: 12px;
     font-size: 0.88rem;
     font-weight: 600;
     z-index: 200;
-    box-shadow: 0 8px 24px rgba(15,23,42,0.3);
+    box-shadow: 0 8px 24px rgba(11, 26, 29,0.3);
 }
 
 /* Prism wheel */
@@ -1446,7 +1446,7 @@
 
 .scenario-prism-item {
     padding: 5px 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #ddeaed;
     border-radius: 999px;
     background: #fff;
     font-size: 0.82rem;
@@ -1462,8 +1462,8 @@
 .scenario-prism-detail {
     margin-top: 10px;
     padding: 10px 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
     border-radius: 10px;
 }
 
@@ -1484,8 +1484,8 @@
 
 .scenario-history-item {
     padding: 10px 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
     border-radius: 10px;
 }
 
@@ -1698,13 +1698,13 @@
 .scenario-home-hero-subtitle {
     font-size: clamp(1rem, 2vw, 1.12rem);
     line-height: 1.7;
-    color: #1e293b;
+    color: #192b30;
 }
 
 .scenario-home-hero-note {
     margin-top: 10px;
     font-size: 0.92rem;
-    color: #64748b;
+    color: #5b787f;
 }
 
 .scenario-home-setup-card {
@@ -1712,9 +1712,9 @@
     gap: 14px;
     padding: 18px;
     border-radius: 20px;
-    border: 1px solid #dbe7f3;
-    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    border: 1px solid #d2eaf0;
+    background: linear-gradient(180deg, #ffffff 0%, #f4fcfe 100%);
+    box-shadow: 0 12px 26px rgba(11, 26, 29, 0.06);
 }
 
 .scenario-home-setup-head {
@@ -1738,9 +1738,9 @@
     min-height: 38px;
     padding: 0 12px;
     border-radius: 999px;
-    background: #ecfeff;
-    border: 1px solid #bae6fd;
-    color: #155e75;
+    background: #f4fcfe;
+    border: 1px solid #b3e8f6;
+    color: #145f71;
     font-weight: 800;
     font-size: 0.84rem;
 }
@@ -1752,9 +1752,9 @@
     align-items: stretch;
     padding: 18px;
     border-radius: 22px;
-    border: 1px solid #dbe7f3;
-    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
-    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.06);
+    border: 1px solid #d2eaf0;
+    background: linear-gradient(180deg, #f5fcfe 0%, #ffffff 100%);
+    box-shadow: 0 16px 30px rgba(11, 26, 29, 0.06);
 }
 
 .scenario-home-preview-copy {
@@ -1779,8 +1779,8 @@
     min-height: 220px;
     border-radius: 18px;
     overflow: hidden;
-    border: 1px solid #dbe7f3;
-    background: linear-gradient(180deg, #eaf7fb 0%, #f8fafc 100%);
+    border: 1px solid #d2eaf0;
+    background: linear-gradient(180deg, #e9f7fb 0%, #f7fafb 100%);
 }
 
 .scenario-home-preview-media .scenario-story-stage-image,
@@ -1795,7 +1795,7 @@
 }
 
 .scenario-home-details {
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     border-radius: 16px;
     background: #ffffff;
     overflow: hidden;
@@ -1826,8 +1826,8 @@
     gap: 4px;
     padding: 10px 12px;
     border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
 }
 
 .scenario-play-view--story {
@@ -1844,11 +1844,11 @@
     gap: 0;
     border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(135, 167, 175, 0.2);
     background:
-        radial-gradient(circle at top, rgba(255,255,255,0.94), rgba(255,255,255,0.78) 50%, rgba(248,250,252,0.94) 100%),
-        linear-gradient(160deg, #f7fbff 0%, #eef4ff 42%, #f8f7fb 100%);
-    box-shadow: 0 22px 44px rgba(15, 23, 42, 0.12);
+        radial-gradient(circle at top, rgba(255,255,255,0.94), rgba(255,255,255,0.78) 50%, rgba(247, 250, 251,0.94) 100%),
+        linear-gradient(160deg, #f4fcfe 0%, #e4f7fc 42%, #f4f8f9 100%);
+    box-shadow: 0 22px 44px rgba(11, 26, 29, 0.12);
 }
 
 .scenario-story-stage::after {
@@ -1860,8 +1860,8 @@
     border-radius: 999px;
     background:
         linear-gradient(90deg,
-            rgba(15, 118, 110, 0.85) 0%,
-            rgba(56, 189, 248, 0.95) var(--scenario-progress, 0%),
+            rgba(18, 115, 139, 0.85) 0%,
+            rgba(45, 192, 229, 0.95) var(--scenario-progress, 0%),
             rgba(255,255,255,0.16) var(--scenario-progress, 0%),
             rgba(255,255,255,0.16) 100%);
     opacity: 0.72;
@@ -1871,8 +1871,8 @@
     position: relative;
     height: clamp(240px, 40vh, 360px);
     background:
-        radial-gradient(circle at 18% 18%, rgba(15, 118, 110, 0.12), transparent 34%),
-        linear-gradient(180deg, #e6f7f5 0%, #eef4ff 100%);
+        radial-gradient(circle at 18% 18%, rgba(18, 115, 139, 0.12), transparent 34%),
+        linear-gradient(180deg, #eaf6f8 0%, #e4f7fc 100%);
     overflow: hidden;
 }
 
@@ -1892,13 +1892,13 @@
     margin: 0;
     font-size: clamp(1.5rem, 2.8vw, 2.24rem);
     line-height: 1.12;
-    color: #10203b;
+    color: #0b2329;
     text-wrap: balance;
 }
 
 .scenario-story-stage-context {
     margin: 0;
-    color: rgba(15, 23, 42, 0.76);
+    color: rgba(11, 26, 29, 0.76);
     line-height: 1.72;
     font-size: 0.97rem;
 }
@@ -1914,9 +1914,9 @@
 
 .scenario-story-stage-image--placeholder {
     background:
-        radial-gradient(circle at 25% 24%, rgba(15, 118, 110, 0.18), transparent 22%),
-        radial-gradient(circle at 76% 20%, rgba(59, 130, 246, 0.16), transparent 24%),
-        linear-gradient(180deg, #ecfeff 0%, #eff6ff 100%);
+        radial-gradient(circle at 25% 24%, rgba(18, 115, 139, 0.18), transparent 22%),
+        radial-gradient(circle at 76% 20%, rgba(22, 145, 176, 0.16), transparent 24%),
+        linear-gradient(180deg, #f4fcfe 0%, #e8f8fc 100%);
 }
 
 .scenario-story-frame-card {
@@ -1930,9 +1930,9 @@
 .scenario-story-focus-box {
     padding: 16px;
     border-radius: 18px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 24px rgba(11, 26, 29, 0.06);
 }
 
 .scenario-story-frame-copy h3 {
@@ -1955,13 +1955,13 @@
 }
 
 .scenario-story-focus-box strong {
-    color: #0f172a;
+    color: #0b1a1d;
     line-height: 1.55;
     font-size: 0.98rem;
 }
 
 .scenario-story-focus-box span:last-child {
-    color: #475569;
+    color: #40585e;
     line-height: 1.6;
     font-size: 0.88rem;
 }
@@ -1974,7 +1974,7 @@
     padding: 0 10px;
     border-radius: 999px;
     background: #ccfbf1;
-    color: #115e59;
+    color: #145c6e;
     font-size: 0.78rem;
     font-weight: 800;
 }
@@ -1983,9 +1983,9 @@
     margin: 12px 0 0;
     padding: 12px 14px;
     border-radius: 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #10203b;
+    background: #f7fafb;
+    border: 1px solid #ddeaed;
+    color: #0b2329;
     font-weight: 700;
     line-height: 1.7;
 }
@@ -2000,9 +2000,9 @@
     min-height: 40px;
     padding: 0 14px;
     border-radius: 999px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: rgba(255, 255, 255, 0.9);
-    color: #334155;
+    color: #2c444a;
     font-weight: 700;
     cursor: pointer;
     transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -2011,16 +2011,16 @@
 .scenario-story-chip:hover,
 .scenario-story-chip:focus-visible {
     transform: translateY(-1px);
-    border-color: rgba(15, 118, 110, 0.35);
-    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    border-color: rgba(18, 115, 139, 0.35);
+    box-shadow: 0 10px 20px rgba(11, 26, 29, 0.08);
     outline: none;
 }
 
 .scenario-story-chip.is-active {
-    background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
-    border-color: #0f766e;
-    color: #f8fafc;
-    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.2);
+    background: linear-gradient(180deg, #12738b 0%, #145c6e 100%);
+    border-color: #12738b;
+    color: #f7fafb;
+    box-shadow: 0 14px 28px rgba(18, 115, 139, 0.2);
 }
 
 .scenario-play-options-card {
@@ -2028,9 +2028,9 @@
     gap: 14px;
     padding: 18px;
     border-radius: 22px;
-    border: 1px solid #dbe7f3;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.06);
+    border: 1px solid #d2eaf0;
+    background: linear-gradient(180deg, #ffffff 0%, #f5fcfe 100%);
+    box-shadow: 0 16px 30px rgba(11, 26, 29, 0.06);
 }
 
 .scenario-play-options-head {
@@ -2064,7 +2064,7 @@
     gap: 10px;
     padding: 16px;
     border-radius: 18px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: #ffffff;
     text-align: right;
     cursor: pointer;
@@ -2074,8 +2074,8 @@
 .scenario-compact-option:hover,
 .scenario-compact-option:focus-visible {
     transform: translateY(-1px);
-    border-color: rgba(15, 118, 110, 0.32);
-    box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
+    border-color: rgba(18, 115, 139, 0.32);
+    box-shadow: 0 14px 26px rgba(11, 26, 29, 0.08);
     outline: none;
 }
 
@@ -2100,8 +2100,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #eff6ff;
-    color: #0f766e;
+    background: #e8f8fc;
+    color: #12738b;
     font-size: 0.82rem;
     font-weight: 800;
     flex: 0 0 auto;
@@ -2114,13 +2114,13 @@
 }
 
 .scenario-compact-option-text {
-    color: #1e293b;
+    color: #192b30;
     line-height: 1.68;
     font-size: 0.93rem;
 }
 
 .scenario-compact-option-note {
-    color: #64748b;
+    color: #5b787f;
     line-height: 1.55;
     font-size: 0.82rem;
 }
@@ -2143,9 +2143,9 @@
     gap: 14px;
     padding: 18px;
     border-radius: 24px;
-    border: 1px solid #dbe7f3;
-    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.94));
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    border: 1px solid #d2eaf0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247, 250, 251,0.94));
+    box-shadow: 0 18px 36px rgba(11, 26, 29, 0.08);
 }
 
 .scenario-runtime-stage-panel {
@@ -2162,10 +2162,10 @@
     border-radius: 999px;
     background:
         linear-gradient(90deg,
-            rgba(15, 118, 110, 0.92) 0%,
-            rgba(56, 189, 248, 0.94) var(--scenario-progress, 0%),
-            rgba(226, 232, 240, 0.72) var(--scenario-progress, 0%),
-            rgba(226, 232, 240, 0.72) 100%);
+            rgba(18, 115, 139, 0.92) 0%,
+            rgba(45, 192, 229, 0.94) var(--scenario-progress, 0%),
+            rgba(221, 234, 237, 0.72) var(--scenario-progress, 0%),
+            rgba(221, 234, 237, 0.72) 100%);
     opacity: 0.78;
 }
 
@@ -2174,8 +2174,8 @@
     gap: 8px;
     padding: 14px 16px;
     border-radius: 18px;
-    border: 1px solid rgba(191, 219, 254, 0.9);
-    background: linear-gradient(180deg, rgba(239, 246, 255, 0.96), rgba(255, 255, 255, 0.96));
+    border: 1px solid rgba(161, 227, 243, 0.9);
+    background: linear-gradient(180deg, rgba(232, 248, 252, 0.96), rgba(255, 255, 255, 0.96));
 }
 
 .scenario-runtime-context-card h2 {
@@ -2203,19 +2203,19 @@
     width: min(100%, 430px);
     padding: 14px 14px 18px;
     border-radius: 28px;
-    border: 1px solid rgba(15, 23, 42, 0.18);
-    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 1px solid rgba(11, 26, 29, 0.18);
+    background: linear-gradient(180deg, #f7fafb 0%, #ddeaed 100%);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.84),
-        0 18px 32px rgba(15, 23, 42, 0.12);
+        0 18px 32px rgba(11, 26, 29, 0.12);
 }
 
 .scenario-tv-screen {
     aspect-ratio: 4 / 3;
     border-radius: 18px;
     overflow: hidden;
-    border: 8px solid #111827;
-    background: #dbeafe;
+    border: 8px solid #0d1a1d;
+    background: #caeff8;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
@@ -2235,7 +2235,7 @@
     gap: 10px;
     padding: 12px 14px;
     border-radius: 18px;
-    border: 1px solid rgba(191, 209, 234, 0.78);
+    border: 1px solid rgba(169, 215, 227, 0.78);
     background: rgba(255, 255, 255, 0.92);
 }
 
@@ -2319,7 +2319,7 @@
     min-height: 42px;
     padding: 0 16px;
     border-radius: 999px;
-    border: 1px solid #dbe7f3;
+    border: 1px solid #d2eaf0;
     background: #ffffff;
     color: var(--scenario-ink);
     font-weight: 800;
@@ -2331,7 +2331,7 @@
 .scenario-reaction-btn:focus-visible {
     transform: translateY(-1px);
     outline: none;
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 24px rgba(11, 26, 29, 0.08);
 }
 
 .scenario-reaction-btn.is-red {
@@ -2345,10 +2345,10 @@
 }
 
 .scenario-reaction-btn.is-active {
-    border-color: #0f766e;
-    background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
-    color: #f8fafc;
-    box-shadow: 0 16px 28px rgba(15, 118, 110, 0.2);
+    border-color: #12738b;
+    background: linear-gradient(180deg, #12738b 0%, #145c6e 100%);
+    color: #f7fafb;
+    box-shadow: 0 16px 28px rgba(18, 115, 139, 0.2);
 }
 
 .scenario-reaction-btn:disabled {
@@ -2363,7 +2363,7 @@
     grid-template-rows: auto 1fr;
     background:
         radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 34%),
-        linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.95));
+        linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247, 250, 251,0.95));
 }
 
 .scenario-runtime-chat-head {
@@ -2381,9 +2381,9 @@
     min-height: 100%;
     padding: 14px;
     border-radius: 20px;
-    border: 1px solid rgba(191, 209, 234, 0.74);
+    border: 1px solid rgba(169, 215, 227, 0.74);
     background:
-        linear-gradient(135deg, rgba(255,255,255,0.78), rgba(248,250,252,0.92)),
+        linear-gradient(135deg, rgba(255,255,255,0.78), rgba(247, 250, 251,0.92)),
         radial-gradient(circle at 18% 16%, rgba(16, 185, 129, 0.08), transparent 24%);
 }
 
@@ -2395,8 +2395,8 @@
 }
 
 .scenario-bubble--system {
-    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
-    border: 1px solid #bfdbfe;
+    background: linear-gradient(180deg, #e8f8fc 0%, #f7fafb 100%);
+    border: 1px solid #a1e3f3;
 }
 
 .scenario-runtime-results-card,

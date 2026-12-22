@@ -6,12 +6,12 @@
   var STYLE_ID = 'agreement-radar-style';
   var SEGMENT_ORDER = ['camera', 'sequence', 'trigger', 'protection', 'mechanism', 'detailed'];
   var SEGMENT_META = Object.freeze({
-    camera: { label: 'Camera / Physical', color: '#0ea5e9' },
-    sequence: { label: 'Steps / Sequence', color: '#14b8a6' },
-    trigger: { label: 'Trigger', color: '#f59e0b' },
-    protection: { label: 'Protection', color: '#a855f7' },
-    mechanism: { label: 'Mechanism', color: '#ec4899' },
-    detailed: { label: 'Detailed Action', color: '#22c55e' }
+    camera: { label: 'מה שמצלמה רואה', color: '#1f6fd0' },
+    sequence: { label: 'שלבים', color: '#0b8a7a' },
+    trigger: { label: 'טריגר', color: '#f59e0b' },
+    protection: { label: 'הגנה', color: '#bf58b9' },
+    mechanism: { label: 'מנגנון', color: '#ec4899' },
+    detailed: { label: 'פעולה מפורטת', color: '#22c55e' }
   });
 
   function injectStyleOnce() {
@@ -26,17 +26,17 @@
       '.agreement-radar__arc--inactive { opacity:0.28; }',
       '.agreement-radar__arc--active { opacity:1; filter: drop-shadow(0 0 5px rgba(34,197,94,0.22)); }',
       '.agreement-radar__arc--hidden { opacity:0.12; stroke-dasharray:7 5; }',
-      '.agreement-radar__center { fill:#ffffff; stroke:#bfdbfe; stroke-width:2; }',
-      '.agreement-radar__center-label { font:700 12px "Segoe UI",Arial,sans-serif; fill:#1e3a5f; text-anchor:middle; dominant-baseline:middle; }',
+      '.agreement-radar__center { fill:#ffffff; stroke:#a1e3f3; stroke-width:2; }',
+      '.agreement-radar__center-label { font:700 12px "Segoe UI",Arial,sans-serif; fill:#173e48; text-anchor:middle; dominant-baseline:middle; }',
       '.agreement-radar[data-mode="expanded"] .agreement-radar__center-label, .agreement-radar[data-mode="static"] .agreement-radar__center-label { font-size:14px; }',
       '.agreement-radar__legend { list-style:none; margin:0; padding:0; width:100%; display:grid; gap:6px; }',
       '.agreement-radar[data-mode="compact"] .agreement-radar__legend { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }',
-      '.agreement-radar__legend-item { display:flex; align-items:center; gap:6px; border:1px solid #dbeafe; background:#f8fbff; border-radius:10px; padding:5px 7px; min-height:34px; }',
+      '.agreement-radar__legend-item { display:flex; align-items:center; gap:6px; border:1px solid #caeff8; background:#f5fcfe; border-radius:10px; padding:5px 7px; min-height:34px; }',
       '.agreement-radar__legend-item[data-hidden="true"] { opacity:0.55; border-style:dashed; }',
       '.agreement-radar__dot { width:10px; height:10px; border-radius:50%; flex:0 0 10px; }',
       '.agreement-radar__legend-text { display:grid; gap:1px; min-width:0; }',
-      '.agreement-radar__legend-label { font:700 12px "Segoe UI",Arial,sans-serif; color:#1e3a5f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
-      '.agreement-radar__legend-chip { font:600 11px "Segoe UI",Arial,sans-serif; color:#4a647d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }'
+      '.agreement-radar__legend-label { font:700 12px "Segoe UI",Arial,sans-serif; color:#173e48; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
+      '.agreement-radar__legend-chip { font:600 11px "Segoe UI",Arial,sans-serif; color:#426770; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }'
     ].join('');
     document.head.appendChild(style);
   }

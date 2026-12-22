@@ -12,7 +12,7 @@
     var contracts = deepFreeze({
   "classic2": {
     "id": "classic2",
-    "title": "Classic 2 · Structure of Magic",
+    "title": "סימון קטגוריות בטקסט",
     "subtitle": "קוראים טקסט קצר, מסמנים איפה הקטגוריה באמת מופיעה, ובודקים הכול מול טבלת ברין אחת שנשארת תמיד באותו סדר.",
     "familyLabel": "משפחת קלאסיק",
     "quickStartLabel": "מתחילים מכאן",
@@ -106,10 +106,10 @@
         }
       ],
       "accent": {
-        "primary": "#1d4ed8",
-        "border": "#bfdbfe",
-        "glow": "rgba(59,130,246,0.18)",
-        "background": "radial-gradient(circle at 10% 10%, #dbeafe, #f8fafc 45%, #ecfeff)"
+        "primary": "#106479",
+        "border": "#a1e3f3",
+        "glow": "rgba(22, 145, 176,0.18)",
+        "background": "radial-gradient(circle at 10% 10%, #caeff8, #f7fafb 45%, #f4fcfe)"
       },
       "standalone": {
         "htmlFile": "classic2_trainer.html",
@@ -121,7 +121,7 @@
   },
   "classic-classic": {
     "id": "classic-classic",
-    "title": "Classic Classic · זיהוי תבניות",
+    "title": "זיהוי תבנית, שאלה ויעד",
     "subtitle": "שומעים משפט, מזהים את המבנה הלשוני המרכזי, ובודקים למה הבחירה מדויקת או מפספסת.",
     "familyLabel": "משפחת קלאסיק",
     "quickStartLabel": "פתיחת תרגול",
@@ -213,10 +213,10 @@
         }
       ],
       "accent": {
-        "primary": "#2563eb",
-        "border": "#bfdbfe",
-        "glow": "rgba(37,99,235,0.16)",
-        "background": "radial-gradient(circle at 15% 12%, #dbeafe 0%, transparent 38%), radial-gradient(circle at 88% 18%, #e0f2fe 0%, transparent 34%), radial-gradient(circle at 80% 80%, #fef3c7 0%, transparent 30%), linear-gradient(160deg, #eff6ff, #f8fafc 60%, #fff7ed)"
+        "primary": "#127790",
+        "border": "#a1e3f3",
+        "glow": "rgba(18, 119, 144,0.16)",
+        "background": "radial-gradient(circle at 15% 12%, #caeff8 0%, transparent 38%), radial-gradient(circle at 88% 18%, #daf4fa 0%, transparent 34%), radial-gradient(circle at 80% 80%, #fef3c7 0%, transparent 30%), linear-gradient(160deg, #e8f8fc, #f7fafb 60%, #fff7ed)"
       },
       "standalone": {
         "htmlFile": "classic_classic_trainer.html",
@@ -334,7 +334,7 @@
         "primary": "#92400e",
         "border": "#fde68a",
         "glow": "rgba(245,158,11,0.16)",
-        "background": "radial-gradient(circle at 10% 8%, #fef3c7, #fffaf0 35%, #f8fafc)"
+        "background": "radial-gradient(circle at 10% 8%, #fef3c7, #fffaf0 35%, #f7fafb)"
       },
       "standalone": {
         "htmlFile": "iceberg_templates_trainer.html",
@@ -420,10 +420,10 @@
         }
       ],
       "accent": {
-        "primary": "#4338ca",
-        "border": "#c7d2fe",
-        "glow": "rgba(99,102,241,0.18)",
-        "background": "radial-gradient(circle at 12% 10%, #e0e7ff, transparent 34%), radial-gradient(circle at 88% 18%, #cffafe, transparent 30%), linear-gradient(165deg, #f8fafc 0%, #eef2ff 58%, #fff7ed 100%)"
+        "primary": "#1c5868",
+        "border": "#94dff2",
+        "glow": "rgba(19, 130, 157,0.18)",
+        "background": "radial-gradient(circle at 12% 10%, #c7eef8, transparent 34%), radial-gradient(circle at 88% 18%, #e1f6fb, transparent 30%), linear-gradient(165deg, #f7fafb 0%, #e1f6fb 58%, #fff7ed 100%)"
       },
       "standalone": {
         "htmlFile": "breen_table_lab.html",
@@ -527,10 +527,10 @@
         }
       ],
       "accent": {
-        "primary": "#0f766e",
+        "primary": "#12738b",
         "border": "#99f6e4",
-        "glow": "rgba(15,118,110,0.16)",
-        "background": "radial-gradient(circle at 12% 10%, #ccfbf1, transparent 34%), radial-gradient(circle at 88% 18%, #fef3c7, transparent 30%), linear-gradient(165deg, #f0fdfa 0%, #f8fafc 60%, #fff7ed 100%)"
+        "glow": "rgba(18, 115, 139,0.16)",
+        "background": "radial-gradient(circle at 12% 10%, #ccfbf1, transparent 34%), radial-gradient(circle at 88% 18%, #fef3c7, transparent 30%), linear-gradient(165deg, #f0fdfa 0%, #f7fafb 60%, #fff7ed 100%)"
       },
       "standalone": {
         "htmlFile": "scenario_trainer.html",
