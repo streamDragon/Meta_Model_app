@@ -1,0 +1,38 @@
+.world-panel { margin: 0; background: #0a303c; color: #e4f0f0; border-radius: 16px; overflow: hidden; }
+.world-panel-view { aspect-ratio: 800 / 350; }
+.world-scene { display: block; width: 100%; height: 100%; }
+.world-voice { font-family: var(--font-display); }
+.world-panel figcaption { padding: 9px 14px; min-height: 2.9em; display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; font-size: var(--fs-sm); line-height: 1.4; }
+.world-panel figcaption strong { color: #ffc02e; }
+.world-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.world-pair figure { margin: 0; background: #0a303c; color: #e4f0f0; border-radius: 14px; overflow: hidden; }
+.world-pair .world-scene { height: auto; aspect-ratio: 800 / 440; }
+.world-pair figcaption { padding: 8px 12px; font-weight: 700; }
+
+/* The caption updates while the page scrolls to the reply; scroll anchoring would cancel that scroll. */
+.therapist-play-layout, .som-main { overflow-anchor: none; }
+
+/* Conversation gym: the picture replaces the old vertical meter. */
+.connection-line { display: flex; align-items: center; gap: 10px; padding: 0 14px 12px; font-size: var(--fs-sm); }
+.connection-track { flex: 1; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.connection-track span { display: block; height: 100%; border-radius: 8px; background: #ffc02e; transition: width 0.3s ease; }
+.therapist-side { min-width: 0; }
+.therapist-side details { color: var(--ink-soft); font-size: var(--fs-sm); margin-block-start: var(--sp-2); }
+.therapist-side summary { cursor: pointer; min-height: 32px; }
+@media (min-width: 1024px) {
+  .therapist-workout { max-width: 1120px; }
+  .therapist-play-layout.with-world { grid-template-columns: minmax(0, 1fr) minmax(340px, 430px); gap: var(--sp-5); direction: rtl; align-items: start; }
+  .therapist-play-layout.with-world .therapist-side { order: 2; position: sticky; top: var(--sp-4); }
+}
+@media (max-width: 1023px) {
+  .therapist-play-layout.with-world { grid-template-columns: minmax(0, 1fr); direction: rtl; }
+  /* The reply arrives below; keep the picture in view while reading it. */
+  .therapist-play-layout.with-world .therapist-side { display: contents; }
+  .therapist-side .world-panel { position: sticky; top: calc(var(--topbar-h) + 4px); z-index: 6; }
+  .therapist-side .world-panel-view { aspect-ratio: 800 / 335; }
+  .therapist-side .world-panel figcaption { box-sizing: border-box; height: 52px; min-height: 0; padding-block: 5px; }
+  .therapist-side .connection-line { padding-block-end: 8px; }
+}
+.therapist-play-layout:not(.with-world) { grid-template-columns: minmax(0, 1fr); }
+.som-work-panel .world-panel { margin-block-end: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .connection-track span { transition: none; } }

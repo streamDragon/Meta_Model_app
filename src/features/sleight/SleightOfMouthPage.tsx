@@ -21,6 +21,8 @@ import {
 } from './simulation';
 import { RuptureWorkshop } from './RuptureWorkshop';
 import { BeliefDiagram } from './DiltsBeliefMap';
+import { worldFromSleight } from '../levers/dialogueWorld';
+import { WorldBeforeAfter, WorldPanel } from '../levers/WorldPanel';
 import './sleight-of-mouth.css';
 
 type Phase = 'clarify' | 'challenge' | 'complete';
@@ -144,6 +146,9 @@ export function SleightOfMouthPage() {
   const [workshopStep, setWorkshopStep] = useState<number | null>(null);
   const [lastShift, setLastShift] = useState<'open' | 'mixed' | 'resist' | 'rupture' | null>(null);
   const hasBelief = readyToChallenge(asked);
+  const world = useMemo(() => worldFromSleight(state, calibrated, asked), [state, calibrated, asked]);
+  // The sentence in the person's head stays unknown until the trainee asks what the event means.
+  const innerVoice = asked.includes('meaning') ? currentCase.inference : '?';
 
   const availableMoves = useMemo(() => movesFor(family, system), [family, system]);
   const selectedMove: DialogueMove | undefined = chosenMove ? DIALOGUE_MOVES.find((move) => move.id === chosenMove) : undefined;
@@ -324,6 +329,7 @@ export function SleightOfMouthPage() {
           {phase === 'clarify' && (
             <section className="som-panel som-work-panel">
               <div className="som-panel-header"><h3>איזו שאלה תשאל?</h3><small>בוחרים שאלה אחת בכל פעם</small></div>
+              <WorldPanel world={world} innerVoice={innerVoice} idle="העולם שלו עוד מעורפל. כל שאלה מגלה חלק ממנו." />
               {latestPersonMessage && <div className="som-latest-reply" role="status"><small>התשובה האחרונה של {currentCase.speaker}</small><p>{latestPersonMessage.text}</p></div>}
               <div className="som-meta-options">
                 {currentCase.questions.map((question) => (
@@ -367,6 +373,7 @@ export function SleightOfMouthPage() {
                     <div><small>שלב 2 · אתגור רוחבי</small><h3>בחר סוג אתגור</h3></div>
                     <button type="button" className="som-text-btn" onClick={() => setShowMap(true)}>מפת המהלכים ◈</button>
                   </div>
+                  <WorldPanel world={world} innerVoice={innerVoice} idle="אמרו משפט, ותראו קודם מה קורה לגוף ולמרחק ביניכם." />
                   {latestPersonMessage && <div ref={replyRef} tabIndex={-1} className="som-latest-reply" role="status"><small>התשובה האחרונה של {currentCase.speaker}</small><p>{latestPersonMessage.text}</p></div>}
                   <div className="som-families" role="group" aria-label="שלוש משפחות של מהלכי אתגור">
                     {CHALLENGE_FAMILIES.map((entry) => (
@@ -434,6 +441,7 @@ export function SleightOfMouthPage() {
                 <section className="som-panel som-complete">
                   <small>סיכום האימון</small>
                   <h3>מה השתנה במשפט המרכזי?</h3>
+                  <WorldBeforeAfter before={worldFromSleight(initialModel(caseIndex), initialModel(caseIndex), [])} after={worldFromSleight(state, state, asked)} voiceBefore="?" voiceAfter={innerVoice} />
                   <p>ניסית {state.turns} מהלכי שיחה, מהם {used.length} שונים. השתמשת במפה כדי לבחור תנועה ולא רק לענות מתוך אינסטינקט.</p>
                   <div className="som-complete-actions">
                     <button className="btn btn-primary" type="button" onClick={() => setPhase('challenge')}>עוד סיבוב על אותה אמונה</button>
@@ -455,7 +463,7 @@ export function SleightOfMouthPage() {
             <ScoreBar title="מצב רגשי" value={calibrated.feeling} hint="0 = מוצף · 10 = נוח ובטוח" stale={needsCalibration} />
             <ScoreBar title="ודאות באמונה" value={calibrated.conviction} inverse hint="0 = לא בטוח · 10 = בטוח לגמרי" stale={needsCalibration} />
             <ScoreBar title="אפשרויות טובות" value={calibrated.choices} hint="0 = לא רואה · 10 = אפשרויות רבות" stale={needsCalibration} />
-            {needsCalibration && <p className="som-calibration-pending">המדדים מציגים את הדיווח האחרון. שאל שוב כדי לגלות אם משהו השתנה.</p>}
+            {needsCalibration && <p className="som-calibration-pending">המדדים מציגים את הדיווח האחרון. בתמונה הגוף והמרחק כבר הגיבו, אבל את הקול שבראש ואת הדרכים הפתוחות תגלה רק אם תשאל שוב.</p>}
             {phase === 'challenge' && !explosion && <button type="button" className="som-calibrate-btn" onClick={askCalibration}>שאל את שלוש השאלות</button>}
           </section>
 

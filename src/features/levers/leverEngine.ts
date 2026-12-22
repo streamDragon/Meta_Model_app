@@ -21,7 +21,7 @@ export interface World {
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 export const WORLD_KEYS = ['light', 'width', 'crowd', 'loom', 'fog', 'paths', 'voice', 'weight', 'contact'] as const;
 
-function clampWorld(world: World): World {
+export function clampWorld(world: World): World {
   const next = { ...world };
   for (const key of WORLD_KEYS) next[key] = clamp(world[key]);
   return next;

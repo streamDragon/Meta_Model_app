@@ -47,3 +47,8 @@
 - New `levers-lab`: authored teaching model, [AI ASSISTED DRAFT] texts and rules, pending the owner's professional review. `sourceValidation: placeholder`.
 - Fixes: streak uses the local day instead of UTC; a rupture scenario pays XP once across both entrances; the Michael Hall card now awards XP.
 - Verification and push status: see the commit and CI run.
+
+## 2026-12-22: World picture inside both dialogue simulators
+- `src/features/levers/dialogueWorld.ts` maps existing simulator state to the shared world picture; no new score. `WorldPanel` is used by `conversation` (replaces the vertical meter) and `sleight-workshop`; both end with a before/after pair.
+- Sleight keeps its calibration rule: body and distance react at once, conviction and choices only after the trainee asks.
+- Inner sentences in `CONVERSATION_INNER_VOICE` are [AI ASSISTED DRAFT], pending the owner's review.

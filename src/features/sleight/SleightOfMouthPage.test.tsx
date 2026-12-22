@@ -107,6 +107,14 @@ describe('Sleight of Mouth conversation simulator', () => {
     expect(screen.getAllByText(/אני מרגיש 4\/10/).length).toBeGreaterThanOrEqual(2);
   });
 
+  it('hides the inner sentence until the trainee asks what the event means', () => {
+    startCase();
+    const voice = () => document.querySelector('.world-voice')?.textContent;
+    expect(voice()).toBe('?');
+    fireEvent.click(screen.getByRole('button', { name: 'מה זה אומר לך שהוא איחר?' }));
+    expect(voice()).toBe('הוא לא מכבד אותי');
+  });
+
   it('lets a sharp challenge reinforce a belief and eventually cause a rupture', () => {
     const initial = { feeling: 3, conviction: 9, choices: 2, pressure: 0, turns: 0 };
     const move = DIALOGUE_MOVES[0];

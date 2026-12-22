@@ -50,6 +50,7 @@ describe('therapist mind conversation training', () => {
     act(section);
     fireEvent.click(within(section).getByRole('button', { name: scenario.turns[0].options[2].text }));
     expect(within(section).getByText('נסגר מעט')).toBeTruthy();
+    expect(within(section).getByText(/אתם מתרחקים ממנו/)).toBeTruthy();
     const beforeRepair = Number(within(section).getByRole('meter').getAttribute('aria-valuenow'));
     expect(beforeRepair).toBeLessThan(STARTING_CONNECTION);
     fireEvent.click(within(section).getByRole('button', { name: /נסה לתקן/ }));
@@ -66,6 +67,8 @@ describe('therapist mind conversation training', () => {
     fireEvent.click(within(section).getByRole('button', { name: scenario.turns[1].options[0].text }));
     fireEvent.click(within(section).getByRole('button', { name: 'סיים את האימון' }));
     expect(within(section).getByText('מסלול הקשר שלך')).toBeTruthy();
+    expect(within(section).getByRole('img', { name: /^בתחילת השיחה/ })).toBeTruthy();
+    expect(within(section).getByRole('img', { name: /^בסוף השיחה/ })).toBeTruthy();
     const saved = localStorage.getItem(LEARNING_KEY)!;
     expect(JSON.parse(saved).sessions[0].results[0].quality).toBe('unhelpful');
     expect(JSON.parse(localStorage.getItem('userProgress')!).xp).toBe(10);

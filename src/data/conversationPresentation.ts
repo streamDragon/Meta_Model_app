@@ -25,6 +25,16 @@ export interface ConversationPresentation {
   moments: [ConversationMoment, ConversationMoment];
 }
 
+/** The short sentence the person keeps hearing, written into their world picture. */
+export const CONVERSATION_INNER_VOICE: Record<string, string> = {
+  meeting: 'לא מקשיבים לי',
+  reply: 'לא אכפת לה ממני',
+  presentation: 'אני לא יכול',
+  study: 'אין לי זמן',
+  repair: 'שוב מתווכחים איתי',
+  boundary: 'לא מכבדים אותי',
+};
+
 export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation> = {
   meeting: {
     image: workConversation,

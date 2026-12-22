@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import './world-panel.css';
 import { WORLD_KEYS, type World } from './leverEngine';
 
 function mix(from: string, to: string, t: number): string {
@@ -43,8 +44,10 @@ const CROWD = [
 const TRAILS = [400, 262, 548, 128, 682];
 const STARS = [[60, 40], [130, 92], [205, 30], [270, 74], [345, 38], [460, 60], [520, 26], [585, 88], [650, 44], [735, 76], [95, 140], [690, 132]];
 
-export function WorldScene({ world: target, innerVoice, description, showGuide = false }: {
+export function WorldScene({ world: target, innerVoice, description, showGuide = false, wide = false }: {
   world: World; innerVoice: string; description: string; showGuide?: boolean;
+  /** Wide frames crop the top edge, so the inner sentence sits lower. */
+  wide?: boolean;
 }) {
   const world = useSmoothWorld(target);
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -129,7 +132,7 @@ export function WorldScene({ world: target, innerVoice, description, showGuide =
         </g>
       </g>
 
-      <text className="world-voice" x="400" y={58 + voice * 22} textAnchor="middle" fontSize={15 + voice * 37} opacity={0.35 + voice * 0.65}
+      <text className="world-voice" x="400" y={(wide ? 104 : 58) + voice * 22} textAnchor="middle" fontSize={15 + voice * 37} opacity={0.35 + voice * 0.65}
         fill="#fff" stroke="#061820" strokeWidth={3 + voice * 3} strokeOpacity=".55" paintOrder="stroke" direction="rtl">
         {innerVoice}
       </text>

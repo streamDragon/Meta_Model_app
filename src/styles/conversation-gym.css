@@ -199,15 +199,6 @@
 /* Therapist scene vs. therapist internal mind. Two distinct visual spaces. */
 .therapist-workout { max-width: 850px; }
 .therapist-play-layout { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 13px; align-items: stretch; direction: ltr; }
-.therapist-eval { direction: rtl; position: sticky; top: 12px; align-self: start; display: flex; align-items: center; flex-direction: column; gap: 8px; border: 1px solid #dde2ec; background: #fff; border-radius: 14px; padding: 12px 5px; min-height: 275px; }
-.therapist-eval-heading { font-weight: 800; font-size: .87rem; }
-.therapist-eval-track { position: relative; display: flex; flex-direction: column; justify-content: end; overflow: hidden; height: 150px; width: 24px; border-radius: 20px; background: linear-gradient(to top,#fce5e3,#f6e9b5 50%,#d5f3e3); border: 1px solid #d2d8e0; }
-.therapist-eval-track > span { display: block; width: 100%; background: linear-gradient(to top,#e35c58,#f1c34d 53%,#2da677); transition: height .28s ease; border-radius: 20px; }
-.therapist-eval-center { position: absolute; top: 50%; left: 0; right: 0; border-top: 2px dashed #34425b; }
-.therapist-eval > strong { max-width: 60px; text-align: center; font-size: .73rem; line-height: 1.3; }
-.therapist-eval details { font-size: .69rem; color: var(--ink-soft); width: 100%; text-align: center; }
-.therapist-eval details summary { cursor: pointer; font-size: .68rem; color: var(--primary-deep); }
-.therapist-eval details p { width: 180px; background: #fff; border: 1px solid #dde2ec; border-radius: 10px; padding: 10px; position: absolute; z-index: 3; margin-top: 5px; text-align: start; box-shadow: var(--shadow-md); }
 .therapist-scene-main { direction: rtl; min-width: 0; display: grid; align-content: start; gap: 14px; }
 .therapist-client { display: grid; gap: 10px; }
 .therapist-client .conversation-spoken { padding: 16px; }
@@ -254,17 +245,10 @@
 .therapist-history span { display: block; flex: 1; max-width: 40px; background: linear-gradient(0deg,#df846b,#5ab79b); border-radius: 7px 7px 0 0; }
 @media (max-width: 650px) {
   .therapist-play-layout { grid-template-columns: 51px minmax(0,1fr); gap: 9px; }
-  .therapist-eval { min-height: 228px; padding: 9px 3px; }
-  .therapist-eval-track { height: 122px; width: 19px; }
-  .therapist-eval > strong { font-size: .63rem; max-width: 46px; }
-  .therapist-eval details summary { font-size: .63rem; }
   .therapist-actions button { font-size: 1.03rem; min-height: 53px; }
   .therapist-mind-backdrop { padding: 9px 9px max(84px, env(safe-area-inset-bottom)); }
   .therapist-mind-sheet { padding: 15px; border-radius: 17px; }
   .therapist-client .conversation-spoken { padding: 12px; font-size: 1.05rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .therapist-eval-track > span { transition: none; }
 }
 
 /* Hide the generic help orb while inside this dedicated scene, not across the other labs. */
@@ -276,7 +260,6 @@
 .conversation-exit::before, .conversation-framing-link::before { content: none; }
 .conversation-top-tools { flex: none; gap: 8px; }
 .conversation-turn-count { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
-.therapist-eval details p { left: 0; right: auto; width: min(220px, calc(100vw - 40px)); max-width: none; }
 .therapist-play-layout { min-width: 0; }
 .therapist-scene-main { min-width: 0; }
 .therapist-after-move { scroll-margin-bottom: 96px; }

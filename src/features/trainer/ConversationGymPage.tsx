@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
 import type { ConversationOption, ConversationScenario } from '../../data/conversationSkills';
-import { getConversationPresentation } from '../../data/conversationPresentation';
+import { CONVERSATION_INNER_VOICE, getConversationPresentation } from '../../data/conversationPresentation';
 import { getConversationDecisionPath, type ConversationPathChoice } from '../../data/conversationDecisionPaths';
 import { recommendScenario, type ConversationResult } from '../../lib/conversationLearning';
 import { applyConversationMove, applyRepairChoice, connectionDescription, illustratedEmotion, STARTING_CONNECTION } from '../../lib/conversationMomentum';
@@ -10,10 +10,12 @@ import { useConversationLearning } from '../../store/conversationLearning';
 import { useProgress } from '../../store/useProgress';
 import { shuffle } from '../../lib/random';
 import { revealElement } from '../../lib/reveal';
+import { worldFromConversation, type DialogueTurnResult } from '../levers/dialogueWorld';
+import { WorldBeforeAfter, WorldPanel } from '../levers/WorldPanel';
 
 type InnerLens = 'direction' | 'method' | 'language';
 type Room = 'scene' | 'mind';
-type MoveRecap = { turn: number; text: string; quality: ConversationOption['quality']; repaired: boolean };
+type MoveRecap = { turn: number; text: string; quality: ConversationOption['quality']; repair?: RepairResponse['quality'] };
 const RECAP_LABEL: Record<string, { icon: string; label: string }> = {
   helpful: { icon: '✓', label: 'קידם את השיחה' },
   mixed: { icon: '◐', label: 'אפשר לדייק' },
@@ -56,6 +58,13 @@ export function ConversationGymPage() {
   const advancing = useRef(false);
   const feedbackRef = useRef<HTMLElement | null>(null);
   const nextScenario = recommendScenario(learning);
+  const turnCount = scenario?.turns.length ?? 1;
+  const world = useMemo(() => {
+    const played: DialogueTurnResult[] = [...moves];
+    if (first) played.push({ quality: first.quality, repair: repairChoice?.quality });
+    return worldFromConversation(connection, played, turnCount);
+  }, [connection, moves, first, repairChoice, turnCount]);
+  const startingWorld = useMemo(() => worldFromConversation(STARTING_CONNECTION, [], turnCount), [turnCount]);
 
   useEffect(() => {
     if (!timerOn || !scenario || done) return;
@@ -67,6 +76,12 @@ export function ConversationGymPage() {
     // Bring the reply + feedback into view above the fixed bottom nav ('nearest' often did not move).
     if (selected && room === 'scene') revealElement(feedbackRef.current, 'end');
   }, [selected, room]);
+
+  const actionsRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    // On a phone the answers open under the bottom nav.
+    if (showActions && !selected && room === 'scene') revealElement(actionsRef.current, 'end');
+  }, [showActions, selected, room]);
 
   const start = (value: ConversationScenario) => {
     sessionId.current = crypto.randomUUID();
@@ -139,7 +154,7 @@ export function ConversationGymPage() {
     advancing.current = true;
     const nextResults: ConversationResult[] = [...results, { skill: scenario.turns[turnIndex].skill, quality: first.quality }];
     setResults(nextResults);
-    setMoves((old) => [...old, { turn: turnIndex, text: first.text, quality: first.quality, repaired }]);
+    setMoves((old) => [...old, { turn: turnIndex, text: first.text, quality: first.quality, repair: repairChoice?.quality }]);
     setDraft('');
     setDirection(null);
     setMethod(null);
@@ -198,6 +213,7 @@ export function ConversationGymPage() {
   }
 
   const path = getConversationDecisionPath(scenario);
+  const innerVoice = CONVERSATION_INNER_VOICE[scenario.id] ?? scenario.title;
   const visual = getConversationPresentation(scenario);
   const moment = visual?.moments[turnIndex];
   const speakerLine = turnIndex === 0 ? scenario.opening : (moment?.speakerLine ?? scenario.opening);
@@ -227,16 +243,21 @@ export function ConversationGymPage() {
         {visual?.image && <img src={visual.image} alt="" className="conversation-scene-image" />}
         <div><span className="conversation-kicker">{path.focus}</span><h2>{scenario.title}</h2><p>{scenario.context}</p></div>
       </header>
-      <div className="therapist-play-layout">
-        <aside className="therapist-eval" aria-label="מד קשר מדומה">
-          <span className="therapist-eval-heading">קשר</span>
-          <div className="therapist-eval-track" role="meter" aria-label="מד קשר לצורך משחק בלבד" aria-valuemin={0} aria-valuemax={100} aria-valuenow={connection} aria-valuetext={connectionDescription(connection)}>
-            <span style={{ height: connection + '%' }} />
-            <i className="therapist-eval-center" />
-          </div>
-          <strong>{connectionDescription(connection)}</strong>
-          <details><summary>מה המד הזה?</summary><p>מחוון משחקי המדגים תנועה בקשר. לא קריאת רגשות ולא אבחון. מהלך חלש אינו סוף השיחה: אפשר לתקן ולהתקרב בהמשך.</p></details>
-        </aside>
+      <div className={'therapist-play-layout' + (done ? '' : ' with-world')}>
+        {!done && (
+          <aside className="therapist-side" aria-label="העולם של האדם שמולך">
+            <WorldPanel world={world} innerVoice={innerVoice} idle="ככה זה נראה מהצד שלו. כל תגובה שלכם תשנה את התמונה.">
+              <div className="connection-line">
+                <span>קשר</span>
+                <div className="connection-track" role="meter" aria-label="מד קשר לצורך משחק בלבד" aria-valuemin={0} aria-valuemax={100} aria-valuenow={connection} aria-valuetext={connectionDescription(connection)}>
+                  <span style={{ width: connection + '%' }} />
+                </div>
+                <span>{connectionDescription(connection)}</span>
+              </div>
+            </WorldPanel>
+            <details><summary>מה התמונה הזאת מראה?</summary><p>המחשה משחקית של הקשר ושל התגובות שבחרתם. לא קריאת רגשות ולא אבחון. גם מהלך חלש אינו סוף השיחה: אפשר לתקן ולהתקרב.</p></details>
+          </aside>
+        )}
         <div className="therapist-scene-main">
           {!done && (
             <section className="therapist-client" aria-label="מה האדם אומר">
@@ -255,7 +276,7 @@ export function ConversationGymPage() {
           )}
 
           {!done && room === 'scene' && showActions && !selected && (
-            <section className="therapist-action-panel" aria-label="בחר תגובה">
+            <section ref={actionsRef} className="therapist-action-panel" aria-label="בחר תגובה">
               <h3>מה תגיד?</h3>
               <div className="conversation-options" role="group" aria-label="תגובות אפשריות">
                 {options.map((value) => <button type="button" key={value.id} className="learning-option conversation-option" onClick={() => choose(value)}>{value.text}</button>)}
@@ -317,6 +338,7 @@ export function ConversationGymPage() {
             <section className="conversation-summary" aria-live="polite">
               <span className="learning-eyebrow">האימון הושלם</span>
               <h3>מסלול הקשר שלך</h3>
+              <WorldBeforeAfter before={startingWorld} after={world} voiceBefore={innerVoice} />
               <div className="therapist-history" aria-label="מהלכי הקשר בתרגול">{history.map((score, index) => <span key={index} title={connectionDescription(score)} style={{ height: score + '%' }} />)}</div>
               {moves.length > 0 && (
                 <ol className="conversation-summary-list conversation-recap" aria-label="מה בחרת בכל מהלך">
@@ -326,7 +348,7 @@ export function ConversationGymPage() {
                       <li key={move.turn} className={'recap-' + move.quality}>
                         <span aria-hidden="true">{verdict.icon}</span>
                         <div>
-                          <small>מהלך {move.turn + 1} · {verdict.label}{move.repaired ? ' · תוקן' : ''}</small>
+                          <small>מהלך {move.turn + 1} · {verdict.label}{move.repair ? ' · תוקן' : ''}</small>
                           <strong>{move.text}</strong>
                         </div>
                       </li>
