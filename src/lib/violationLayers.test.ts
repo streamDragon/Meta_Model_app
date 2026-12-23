@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../data/content';
 import {
-  cleanImpliedFullText,
   evaluateLayeredAnswer,
   FULL_LAYERED_XP,
   layeredScoreSummary,
@@ -61,29 +60,27 @@ describe('evaluateLayeredAnswer', () => {
   });
 });
 
-describe('cleanImpliedFullText', () => {
-  it('drops the generated placeholder that only repeats the statement', () => {
-    const statement = 'כל הגברים הם אותו דבר';
-    const placeholder = 'המשפט המלא כאילו מוסיף: "כל הגברים הם אותו דבר" - וזה נכון גם מעבר למה שנאמר בפועל.';
-    expect(cleanImpliedFullText(placeholder, statement)).toBeUndefined();
+describe('pack layers', () => {
+  it('writes every completion, hidden reading, question and note for its own statement', () => {
+    const layered = content.practice_statements.map(toLayeredStatement);
+    const hidden = layered.flatMap((s) => s.hiddenViolations);
+    const columns = {
+      completion: layered.map((s) => s.impliedFullTextHe),
+      note: layered.map((s) => s.layeringNoteHe),
+      implied: hidden.map((l) => l.impliedTextHe),
+      question: hidden.map((l) => l.questionHe),
+      explanation: hidden.map((l) => l.explanationHe),
+    };
+    for (const [name, texts] of Object.entries(columns)) {
+      expect(texts.every(Boolean), name).toBe(true);
+      expect(new Set(texts).size, name).toBe(texts.length);
+    }
   });
 
-  it('strips a duplicated label prefix but keeps real completions', () => {
-    expect(cleanImpliedFullText('המשפט המלא כאילו: אי אפשר לדבר איתו בשום מצב.', 'אי אפשר לדבר איתו')).toBe(
-      'אי אפשר לדבר איתו בשום מצב.',
-    );
-    expect(cleanImpliedFullText('אי אפשר לדבר איתו בשום מצב.', 'אי אפשר לדבר איתו')).toBe(
-      'אי אפשר לדבר איתו בשום מצב.',
-    );
-  });
-
-  it('never leaves the label text inside any pack completion', () => {
-    for (const statement of content.practice_statements) {
-      const text = toLayeredStatement(statement).impliedFullTextHe;
-      if (text) {
-        expect(text).not.toContain('המשפט המלא כאילו');
-        expect(text.replace(/["\s.]/g, '')).not.toBe(statement.statement.replace(/["\s.]/g, ''));
-      }
+  it('shows a completion that says more than the statement, and quotes real words as evidence', () => {
+    for (const s of content.practice_statements.map(toLayeredStatement)) {
+      expect(s.impliedFullTextHe, `${s.id}`).not.toBe(s.statement);
+      expect(s.statement, `${s.id}`).toContain(s.surfaceViolation.evidenceHe);
     }
   });
 });

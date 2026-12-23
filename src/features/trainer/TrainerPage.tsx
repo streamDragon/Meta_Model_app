@@ -174,11 +174,8 @@ export function TrainerPage() {
       const layered = toLayeredStatement(question);
       setHintText(
         [
-          'ההפרה המסתתרת אינה חייבת להופיע במילים עצמן.',
-          layered.layeringNoteHe ?? '',
-          `קריאה אפשרית: ${layered.hiddenViolations
-            .map((layer) => CATEGORY_LABELS[layer.family])
-            .join(' / ')}`,
+          'חפשו מה ההמשך מוסיף למשפט המקורי.',
+          `שאלה שהייתם שואלים עליו: "${layered.hiddenViolations[0]?.questionHe ?? ''}"`,
         ].join('\n'),
       );
       return;
@@ -282,11 +279,9 @@ export function TrainerPage() {
               <p>
                 {answerStep === 'surface'
                   ? 'מה נמצא במילים עצמן, עוד לפני שאנחנו מוסיפים פרשנות?'
-                  : layeredQuestion?.impliedFullTextHe
-                    ? 'לפי ההשלמה שניתנה בתרגיל, איזה דפוס מופיע? בשיחה אמיתית שואלים ובודקים לפני שמניחים.'
-                    : 'מה עוד עשוי להסתתר מאחורי המשפט, גם אם לא נאמר? בשיחה אמיתית שואלים ובודקים לפני שמניחים.'}
+                  : 'ככה המשפט אולי נשמע בראש של הדובר. איזה דפוס נוסף מופיע בו?'}
               </p>
-              {answerStep === 'hidden' && layeredQuestion?.impliedFullTextHe && <blockquote className="learning-context"><strong>ההשלמה שניתנה בתרגיל:</strong> {layeredQuestion.impliedFullTextHe}</blockquote>}
+              {answerStep === 'hidden' && layeredQuestion?.impliedFullTextHe && <blockquote className="learning-context">{layeredQuestion.impliedFullTextHe}</blockquote>}
               {selectedSurface && answerStep === 'hidden' && (
                 <small>הבחירה הגלויה שלכם: {CATEGORY_LABELS[selectedSurface]}</small>
               )}
@@ -343,6 +338,7 @@ export function TrainerPage() {
                           <br />
                           השאלה: "{layeredQuestion.surfaceViolation.questionHe}"
                         </p>
+                        <p>{layeredQuestion.surfaceViolation.explanationHe}</p>
                         {!answerResult.surfaceCorrect && (
                           <p className="muted">בחרתם: {CATEGORY_LABELS[selectedSurface]}</p>
                         )}
@@ -361,6 +357,8 @@ export function TrainerPage() {
                               {layer.impliedTextHe}
                               <br />
                               השאלה: "{layer.questionHe}"
+                              <br />
+                              {layer.explanationHe}
                             </span>
                           ))}
                         </p>
@@ -371,10 +369,10 @@ export function TrainerPage() {
                     </div>
                     {layeredQuestion.impliedFullTextHe && (
                       <p className="layer-implied">
-                        <strong>המשפט המלא כאילו:</strong> {layeredQuestion.impliedFullTextHe}
+                        <strong>בראש של הדובר, אולי:</strong> {layeredQuestion.impliedFullTextHe}
                       </p>
                     )}
-                    <p className="muted">{layeredQuestion.layeringNoteHe}</p>
+                    <p><strong>ואפשר גם אחרת:</strong> {layeredQuestion.layeringNoteHe} בשיחה אמיתית שואלים, ולא מניחים.</p>
                     {answerResult.xp > 0 && <p className="xp-pop">+{answerResult.xp} XP</p>}
                   </div>
                 </div>

@@ -22,9 +22,6 @@ export interface LayeredAnswerResult {
   xp: number;
 }
 
-const DEFAULT_LAYERING_NOTE =
-  'השכבה המסתתרת היא קריאה אפשרית: היא לא כתובה במילים, אלא עולה מהטון, ההשלכה או ההשלמה של המקשיב.';
-
 export function surfaceLayer(statement: PracticeStatement): ViolationLayer {
   return (
     statement.surfaceViolation ?? {
@@ -38,27 +35,6 @@ export function surfaceLayer(statement: PracticeStatement): ViolationLayer {
   );
 }
 
-// Some pack entries carry a generated placeholder instead of a real completion:
-// 'המשפט המלא כאילו מוסיף: "<statement>" - וזה נכון גם מעבר למה שנאמר בפועל.'
-// The UI already labels this line, so the label prefix is stripped; and when
-// what is left only repeats the statement, there is nothing to show.
-const FULL_TEXT_PREFIX = /^\s*המשפט המלא כאילו(?:\s+מוסיף)?\s*:?\s*/;
-const FULL_TEXT_BOILERPLATE = /\s*[-–—]\s*וזה נכון גם מעבר למה שנאמר בפועל\.?\s*$/;
-const normalizeForCompare = (text: string) =>
-  text.replace(/["״“”'׳.,!?\s]/g, '');
-
-export function cleanImpliedFullText(
-  text: string | undefined,
-  statement: string,
-): string | undefined {
-  if (!text) return undefined;
-  const withoutPrefix = text.replace(FULL_TEXT_PREFIX, '').trim();
-  if (!withoutPrefix) return undefined;
-  const core = withoutPrefix.replace(FULL_TEXT_BOILERPLATE, '').trim();
-  if (normalizeForCompare(core) === normalizeForCompare(statement)) return undefined;
-  return withoutPrefix;
-}
-
 export function toLayeredStatement(
   statement: PracticeStatement,
 ): LayeredPracticeStatement {
@@ -66,8 +42,6 @@ export function toLayeredStatement(
     ...statement,
     surfaceViolation: surfaceLayer(statement),
     hiddenViolations: statement.hiddenViolations ?? [],
-    impliedFullTextHe: cleanImpliedFullText(statement.impliedFullTextHe, statement.statement),
-    layeringNoteHe: statement.layeringNoteHe ?? DEFAULT_LAYERING_NOTE,
   };
 }
 

@@ -87,3 +87,9 @@
 - Levers: 3 to 6 people (parent, friends, asking for help).
 - Interface wording in the conversation gym is plural and no longer assumes the learner is a therapist.
 - All new dialogue is [AI ASSISTED DRAFT], pending the owner's review.
+
+## 2026-12-23: Hidden layer of the 62 practice statements
+- The hidden layer in `packs/meta-model-core.json` was 14 templates repeated over 69 readings, and only one statement had a real completion, so step 2 of the free practice could only be guessed. Every statement now has its own completion, reading, question, explanation and alternative reading, and the evidence quotes the exact words.
+- Pattern classifications (surface and hidden) were not changed. Tests keep all these texts unique.
+- The hint in step 2 no longer names the answer. The feedback now shows the explanations.
+- The new texts are [AI ASSISTED DRAFT], pending the owner's review; `sourceValidation` of the pack refers to the patterns, not to these texts.
