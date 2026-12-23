@@ -93,3 +93,9 @@
 - Pattern classifications (surface and hidden) were not changed. Tests keep all these texts unique.
 - The hint in step 2 no longer names the answer. The feedback now shows the explanations.
 - The new texts are [AI ASSISTED DRAFT], pending the owner's review; `sourceValidation` of the pack refers to the patterns, not to these texts.
+
+## 2026-12-23: Own conversation, and paths that lead onward
+- New `my-talk` screen: the learner brings a real sentence, sees which words are open, picks a purpose, writes a reply and later reports what happened. Rules are in `src/lib/ownTalk.ts`: word matching only, no score, no AI, nothing is sent. Reason: in the 2005 meta-analysis of behaviour modelling training (117 studies) transfer was greater when trainees generated their own scenarios.
+- The screen stops on wording that suggests danger to life or violence and shows Israeli numbers (ERAN 1201, 118, 101, 100). The other safety notices now name the numbers too. Recheck these numbers from time to time.
+- Paths: finishing an exercise marks its step and offers the next one below the exercise (`PathNext`). The button at the top is secondary until the step was practised. `my-talk` replaces `blueprint` in "communicate" and `sleight-workshop` in "practise"; both screens stay in the menu.
+- Fixed: the double bind introduction stayed open over the whole app, with scrolling locked, after leaving with the back button; that screen also jumped past the path strip; new screens now open at the top at once; the six people in the levers lab take one row on phones.

@@ -2,7 +2,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { FEATURES, getFeature } from './registry';
 import { SPACE_GROUPS, SPACES, spaceOf, tabLabel, type Space } from './spaces';
 import { Icon } from './components/Icon';
-import { PathStrip, SpaceTabs } from './components/PathStrip';
+import { PathNext, PathStrip, SpaceTabs } from './components/PathStrip';
 import { ScreenBoundary } from './components/ScreenBoundary';
 import { LearningPathProvider } from './store/learningPath';
 import { rememberScreen } from './lib/lastScreen';
@@ -29,7 +29,8 @@ function useHashRoute() {
   useEffect(() => {
     const onHashChange = () => {
       setActiveTab(getTabFromHash());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // A new screen opens at its top; a smooth scroll can be cut short by the screen loading.
+      window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -242,6 +243,7 @@ function AppShell() {
               </section>
             );
           })}
+          <PathNext featureId={activeTab} />
         </main>
 
         <WhyItMatters featureId={activeTab} />

@@ -113,6 +113,12 @@ export function BridgePage() {
     setShowHelp(false);
   };
   useEffect(()=>{
+    // The dialog sits outside this screen, so leaving with the back button must close it too.
+    const onLeave=()=>{ if(!window.location.hash.startsWith('#bridge')) setShowHelp(false); };
+    window.addEventListener('hashchange',onLeave);
+    return ()=>window.removeEventListener('hashchange',onLeave);
+  },[]);
+  useEffect(()=>{
     if(!showHelp)return;
     const before=document.body.style.overflow;
     document.body.style.overflow='hidden';
@@ -139,7 +145,10 @@ export function BridgePage() {
     const timer=window.setInterval(()=>setSeconds(s=>Math.max(0,s-1)),1000);
     return ()=>window.clearInterval(timer);
   },[draft.step,review]);
+  const entered=useRef(false);
   useEffect(()=>{
+    // Moving between steps returns to the top of the exercise; entering the screen must not skip what is above it.
+    if(!entered.current){entered.current=true;return;}
     try{top.current?.scrollIntoView({behavior:'smooth',block:'start'});}catch{ /* tests/older browsers */ }
   },[draft.step,review]);
 
@@ -409,7 +418,7 @@ export function BridgePage() {
       {draft.mode==='practitioner'&&<PractitionerPanel step={draft.step} caseMode={draft.trainingMode==='case'}/>}
       {risk&&<div role="alert" className="bridge-warning">
         <strong>עוצרים כאן.</strong>
-        <p>הניסוח עשוי לרמוז על סיכון לפגיעה. התרגול אינו מיועד למצבי משבר. כדאי לפנות לאיש מקצוע מתאים, ובסכנה מיידית לשירותי החירום.</p>
+        <p>הניסוח עשוי לרמוז על סיכון לפגיעה. התרגול אינו מיועד למצבי משבר. כדאי לפנות לאיש מקצוע מתאים, וער״ן, 1201, עונה בכל שעה. בסכנה מיידית: מד״א 101 או משטרה 100.</p>
         <p>אפשר למחוק הכול או להסיר את הביטוי כדי להמשיך בתרגול אחר.</p>
       </div>}
       {storageFailed&&!risk&&<p role="alert" className="bridge-warning">לא ניתן לשמור מידע בדפדפן הזה. בדקו הרשאות אחסון מקומי.</p>}

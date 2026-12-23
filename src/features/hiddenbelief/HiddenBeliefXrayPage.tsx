@@ -150,7 +150,7 @@ export function HiddenBeliefXrayPage() {
           <input id="hbx-intuition" value={intuition} onChange={e=>setIntuition(e.target.value)} placeholder="הרגשתי שיש כאן משהו..." />
           <p>אחרי הניתוח השוו את השאלה שלכם להשערה. ההתאמה אינה נבדקת אוטומטית.</p>
         </div>}
-        {risky && <div role="alert" className="hbx-alert">הטקסט עשוי לתאר סיכון לפגיעה. הכלי עוצר כאן: יש לברר את הבטיחות בעזרת איש מקצוע מוסמך, ובסכנה מיידית לפנות לשירותי החירום המקומיים.</div>}
+        {risky && <div role="alert" className="hbx-alert">הטקסט עשוי לתאר סיכון לפגיעה. הכלי עוצר כאן: יש לברר את הבטיחות בעזרת איש מקצוע מוסמך, וער״ן, 1201, עונה בכל שעה. בסכנה מיידית: מד״א 101 או משטרה 100.</div>}
         <div className="hbx-privacy">🔒 הניתוח המקומי פועל בדפדפן בלי לשלוח טקסט. האפליקציה אינה שומרת טקסט או משוב. ניתוח סמנטי חיצוני, כשהוא זמין, שולח טקסט רק לאחר אישור מפורש; על ספק המודל עשויה לחול מדיניות עיבוד ושמירה משלו.</div>
         {semanticEnabled && <div className="hbx-semantic">
           <label className="hbx-consent">

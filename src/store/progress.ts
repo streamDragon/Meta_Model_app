@@ -40,6 +40,7 @@ export const XP_REWARDS = {
   leverComplete: 10,
   meaningCardComplete: 10,
   ideaTried: 10,
+  ownTalkPrepared: 15,
 } as const;
 
 export function emptyProgress(): UserProgress {

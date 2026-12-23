@@ -42,7 +42,7 @@ describe('App shell', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /כלים למטפל/ }));
     const strip = await screen.findByRole('navigation', { name: 'המסלול: כלים למטפל' });
-    fireEvent.click(within(strip).getByRole('button', { name: /סיימתי, הלאה: פריימינג/ }));
+    fireEvent.click(within(strip).getByRole('button', { name: /להמשיך הלאה: פריימינג/ }));
     expect(window.location.hash).toBe('#framing');
     expect(JSON.parse(window.localStorage.getItem('learningPath:v1')!).done.therapist).toEqual(['levers-lab']);
   });

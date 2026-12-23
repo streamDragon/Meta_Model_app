@@ -24,6 +24,7 @@ const FeedbackPage = lazyScreen(() => import('./features/feedback/FeedbackPage')
 const MichaelHallDailyGym = lazyScreen(() => import('./components/MichaelHallDailyGym').then((m) => m.MichaelHallDailyGym));
 const LegacyToolsPage = lazyScreen(() => import('./features/legacy/LegacyToolsPage').then((m) => m.LegacyToolsPage));
 const IdeasPage = lazyScreen(() => import('./features/ideas/IdeasPage').then((m) => m.IdeasPage));
+const MyTalkPage = lazyScreen(() => import('./features/mytalk/MyTalkPage').then((m) => m.MyTalkPage));
 const LeversLab = lazyScreen(() => import('./features/levers/LeversLab').then((m) => m.LeversLab));
 
 export type Support = 'full' | 'partial' | 'none';
@@ -232,6 +233,23 @@ export const FEATURES: FeatureDef[] = [
     dataSource: 'src/features/trainer/GuidedMetaGym.tsx', route: '#guided-meta-gym',
     component: GuidedMetaGym, status: 'beta', sourceValidation: 'verified',
     navLabel: 'מטה מודל מונחה', icon: '🎮',
+  },
+  {
+    id: 'my-talk',
+    title: 'השיחה שלכם',
+    shortDescription: 'משפט אמיתי שאמרו לכם, ותגובה שאתם מנסחים',
+    theoryFamily: 'meta-model',
+    skillTrained: 'לנסח תגובה משלכם לשיחה אמיתית',
+    difficulty: 1,
+    desktopSupport: 'full',
+    mobileSupport: 'full',
+    dataSource: 'src/lib/ownTalk.ts',
+    route: '#my-talk',
+    component: MyTalkPage,
+    status: 'beta',
+    sourceValidation: 'placeholder',
+    navLabel: 'השיחה שלכם',
+    icon: '✍️',
   },
   {
     id: 'ideas',

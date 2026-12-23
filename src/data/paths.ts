@@ -22,7 +22,7 @@ export const PATHS: readonly LearningPath[] = [
       { featureId: 'conversation', gain: 'לבחור תגובה בתוך סיטואציה מוכרת' },
       { featureId: 'rupture-workshop', gain: 'לתקן כשהשיחה מתפוצצת' },
       { featureId: 'bridge', gain: 'לצאת ממסרים סותרים' },
-      { featureId: 'blueprint', gain: 'להפוך את מה שלמדתם לצעד אחד השבוע' },
+      { featureId: 'my-talk', gain: 'להכין תגובה לשיחה אמיתית שלכם' },
     ] },
   { id: 'practise', title: 'לתרגל', who: 'למדתם מטה-מודל ורוצים שזה יעבוד בזמן אמת.', icon: 'lens',
     steps: [
@@ -30,7 +30,7 @@ export const PATHS: readonly LearningPath[] = [
       { featureId: 'practice', gain: 'לזהות מהר מה גלוי ומה מסתתר' },
       { featureId: 'guided-meta-gym', gain: 'לבחור שאלה לפי מטרת השיחה' },
       { featureId: 'conversation', gain: 'להשתמש בשאלות בתוך שיחה' },
-      { featureId: 'sleight-workshop', gain: 'לאתגר אמונה בלי לאבד קשר' },
+      { featureId: 'my-talk', gain: 'לנסח שאלה משלכם על משפט אמיתי' },
     ] },
   { id: 'therapist', title: 'כלים למטפל', who: 'מטפלים, מאמנים ומנחים שרוצים עוד מהלכים בחדר.', icon: 'compass',
     steps: [

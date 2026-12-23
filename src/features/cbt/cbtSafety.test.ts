@@ -18,6 +18,6 @@ describe('cbtSafety', () => {
 
   it('returns a clear training boundary message', () => {
     expect(getSafetyMessageHe()).toContain('לא מחליף טיפול מקצועי');
-    expect(getSafetyMessageHe()).toContain('עזרה דחופה');
+    expect(getSafetyMessageHe()).toContain('1201');
   });
 });

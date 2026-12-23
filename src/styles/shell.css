@@ -32,6 +32,8 @@
 .path-gain { flex: 1 1 200px; color: var(--ink-soft); }
 .path-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
 
+.path-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); background: #0a303c; color: #fff; border-radius: 16px; padding: var(--sp-4) var(--sp-5); margin-block-start: var(--sp-5); }
+
 .screen-loading { padding: var(--sp-6); color: var(--ink-soft); }
 .screen-failed .btn { margin-block-start: var(--sp-4); }
 

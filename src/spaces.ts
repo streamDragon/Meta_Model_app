@@ -35,7 +35,7 @@ export const SPACES: readonly Space[] = [
       { id: 'categories', label: 'מילון התבניות' },
     ] },
   { id: 'talk', label: 'שיחה', hint: 'להגיב נכון בתוך סיטואציה', icon: 'talk', group: 'practice', inBottomNav: true,
-    tabs: [{ id: 'conversation', label: 'סיטואציות' }, { id: 'ideas', label: 'רעיונות ליומיום' }, { id: 'bridge', label: 'מלכוד כפול' }] },
+    tabs: [{ id: 'conversation', label: 'סיטואציות' }, { id: 'my-talk', label: 'השיחה שלכם' }, { id: 'ideas', label: 'רעיונות ליומיום' }, { id: 'bridge', label: 'מלכוד כפול' }] },
   { id: 'sleight', label: 'זריזות לשון', hint: 'לאתגר אמונה ולתקן כשהשיחה נשברת', icon: 'spiral', group: 'practice',
     tabs: [{ id: 'sleight-workshop', label: 'סימולטור שיחה' }, { id: 'rupture-workshop', label: 'סדנת פיצוצים' }] },
   { id: 'clinic', label: 'קליניקה', hint: 'לתשאל ולמפות מטופל בדיוני', icon: 'compass', group: 'deepen',

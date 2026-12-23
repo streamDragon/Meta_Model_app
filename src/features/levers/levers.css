@@ -61,7 +61,10 @@
   /* The picture stays in view while the levers move below it. */
   .levers-stage { position: sticky; top: calc(var(--topbar-h, 0px) + 4px); z-index: 5; border-radius: 14px; }
   .levers-view { aspect-ratio: 800 / 430; }
-  .view-tools { padding: 8px; }
+  /* One row that scrolls sideways: every extra row of names would take room from the levers. */
+  .view-tools { padding: 8px; flex-wrap: nowrap; }
+  .case-pick { flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+  .view-tools button { flex: none; }
   .levers-view { height: auto; aspect-ratio: auto; max-height: none; }
   .levers-view .world-scene { aspect-ratio: 800 / 420; }
   .view-tools button { min-height: 44px; padding-inline: 10px; }
