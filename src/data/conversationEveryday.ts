@@ -1,6 +1,6 @@
 // Everyday scenarios where the learner is a participant (parent, partner, colleague), not a helper.
 // Each entry keeps its dialogue, repair, reasoning and explanation together.
-// Original and fictional. [AI ASSISTED DRAFT], pending the owner's review.
+// Original and fictional. [AI ASSISTED], approved by the owner on 2026-12-23.
 import type { ConversationDecisionPath, ConversationPathChoice, ConversationPathQuestion } from './conversationDecisionPaths';
 import type { ConversationPresentation } from './conversationPresentation';
 import type { RepairMoment, RepairResponse } from './conversationRepair';

@@ -109,3 +109,6 @@
 ## 2026-12-23: Review sheet
 - The owner received a spreadsheet of all draft texts, one tab per screen. Column G holds the path of each text, so corrections can be brought back to the right place.
 - The watermarked introduction video was removed from the About page and from the assets; it stays in Git history.
+
+## 2026-12-23: Owner approval
+- The owner approved, as a whole, the draft texts listed in the review sheet (1,600 texts on eight screens). This replaces the "pending the owner's review" notes in the 2026-12-23 entries above. No line-by-line corrections were given.

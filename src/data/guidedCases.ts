@@ -1,5 +1,5 @@
 // Fictional guided conversations. Each one: three clarifying rounds, a reflection, a challenge and an opening.
-// The first is the original lesson; the others are [AI ASSISTED DRAFT], pending the owner's review.
+// The first is the original lesson; the others are [AI ASSISTED], approved by the owner on 2026-12-23.
 export type Choice = { text:string; topic:string; why:string };
 export type Round = { mission:string; choices:Choice[]; correct:number; reply:string; label:string };
 export interface GuidedCase {
