@@ -105,3 +105,7 @@
 - Guided lab: one conversation became three (`src/data/guidedCases.ts`): pupil, a friend who wants a raise, a grandfather.
 - Rupture workshop: two scenarios added (blame at home, dodging with a joke); replies are shuffled, because the unsuitable one was always last.
 - New texts are [AI ASSISTED DRAFT], pending the owner's review.
+
+## 2026-12-23: Review sheet
+- The owner received a spreadsheet of all draft texts, one tab per screen. Column G holds the path of each text, so corrections can be brought back to the right place.
+- The watermarked introduction video was removed from the About page and from the assets; it stays in Git history.

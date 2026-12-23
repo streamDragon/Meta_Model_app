@@ -21,13 +21,6 @@ export function AboutPage() {
         <p>אפשר להתחיל מאחד מארבעת המסלולים ב<a href="#home">דף הבית</a>, או לבחור מתוך {SPACES.length - 2} מרחבי התרגול בתפריט.</p>
       </section>
 
-      <section>
-        <h3>סרטון היכרות</h3>
-        <video controls preload="metadata" src="/assets/images/INTRO_720p.mp4">
-          הדפדפן שלכם לא תומך בניגון וידאו.
-        </video>
-      </section>
-
       <section className="about-limits">
         <h3>מה הכלי הזה לא עושה</h3>
         <p>
