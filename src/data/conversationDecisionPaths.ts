@@ -1,4 +1,5 @@
 import type { ConversationScenario, ResponseQuality } from './conversationSkills';
+import { byScenario } from './conversationEveryday';
 
 /**
  * Separate authored decision practice from the Meta Model pattern trainer.
@@ -40,7 +41,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: 'שאלה מדויקת יכולה להגיע גם אחר כך.',
       choices: [
         choice('meeting-m-reflect', 'שיקוף והצטרפות', 'helpful', 'שיקוף מאפשר להכיר בחוויה בלי לאשר את ההכללה.'),
@@ -51,7 +52,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
   },
   reply: {
     focus: 'מטה־מודל · עובדה ופירוש',
-    summary: 'הפרד בין מה שקרה לבין המשמעות שהאדם ייחס לו.',
+    summary: 'הפרידו בין מה שקרה לבין המשמעות שהאדם ייחס לו.',
     direction: {
       prompt: 'מה הכיוון כרגע?',
       hint: 'היא פתוחה לבירור, בלי לקבוע מראש מה נכון.',
@@ -62,7 +63,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: 'מה ידוע בפועל על ההודעה?',
       choices: [
         choice('reply-m-detail', 'מטה־מודל: פרטים', 'helpful', 'מבקשים עובדות לפני שמסיקים מסקנות.'),
@@ -84,7 +85,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: '״לא יכול״ באילו נסיבות?',
       choices: [
         choice('presentation-m-meta', 'מטה־מודל: מתי ועם מי?', 'helpful', 'מגלים תנאים ויוצאי דופן במקום להתווכח עם הקושי.'),
@@ -106,7 +107,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: 'מה, מתי וכמה מעט אפשר להתחיל?',
       choices: [
         choice('study-m-chunk', 'צ׳אנק־דאון לצעד', 'helpful', 'מפרקים רעיון כללי לפעולה, זמן ומדד.'),
@@ -128,7 +129,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: 'לא כל רגע מתאים לשאלת מטה־מודל.',
       choices: [
         choice('repair-m-join', 'הצטרפות ושיקוף', 'helpful', 'מכירים בפער ובחוויה, ומחזירים לו בחירה.'),
@@ -150,7 +151,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
     method: {
-      prompt: 'באיזה כלי תשתמש?',
+      prompt: 'באיזה כלי תשתמשו?',
       hint: 'אימות הבקשה אינו עימות עם האדם.',
       choices: [
         choice('boundary-m-verify', 'אימות המטרה ושיקוף', 'helpful', 'מוודאים מה הוא רוצה לפני שמציעים אפשרויות.'),
@@ -159,6 +160,7 @@ export const CONVERSATION_DECISION_PATHS: Record<string, ConversationDecisionPat
       ],
     },
   },
+  ...byScenario((item) => item.path),
 };
 
 export function getConversationDecisionPath(scenario: ConversationScenario): ConversationDecisionPath {

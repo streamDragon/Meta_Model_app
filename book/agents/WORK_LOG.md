@@ -79,3 +79,11 @@
 - Deliberate wording: Chomsky dropped "deep structure", so nothing here claims a hidden meaning can be extracted from a sentence. VAK is presented as questions, never as types of people.
 - The AI ideas are written in Claude's voice and labelled so. They are published aims, not measured performance.
 - Moments, replies and hidden sentences are [AI ASSISTED DRAFT], pending the owner's review.
+
+## 2026-12-23: More practice content
+- Conversation gym: 6 to 12 scenarios. The new ones (`src/data/conversationEveryday.ts`) put the learner inside the situation: child in the morning, partner and phone, running late, blame at work, angry client, father at the computer. The list is grouped by place (home, work and study, friends).
+- Repair and reasoning choices are now shuffled; the best one used to be first almost every time.
+- Sleight of Mouth: 3 to 5 cases (mother and teenager, "she should have known"), each with a line for all 21 moves. Feminine forms fixed for Noa; the sharp-tone line is now grammatical; switching case no longer reports a change in the picture.
+- Levers: 3 to 6 people (parent, friends, asking for help).
+- Interface wording in the conversation gym is plural and no longer assumes the learner is a therapist.
+- All new dialogue is [AI ASSISTED DRAFT], pending the owner's review.

@@ -1,4 +1,5 @@
 import type { ResponseQuality } from './conversationSkills';
+import { byScenario } from './conversationEveryday';
 
 /** Authored possibilities in fictional dialogues, not predictions of real reactions. */
 export interface RepairResponse {
@@ -21,7 +22,7 @@ const repair = (id: string, text: string, quality: ResponseQuality, feedback: st
 export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, RepairMoment]> = {
   meeting: [
     {
-      prompt: 'איך תחזור להקשבה?',
+      prompt: 'איך תחזרו להקשבה?',
       choices: [
         repair('m1-repair-join', 'הלכתי מהר מדי. מה היה חשוב לך שישמעו בישיבה?', 'helpful', 'מכירים בפער וחוזרים לחוויה שלו.', 'רציתי שיתנו לי לסיים את הרעיון.'),
         repair('m1-repair-facts', 'אבל מי כן הקשיב לך?', 'mixed', 'השאלה יכולה להתאים אחר כך. כרגע היא חוזרת לבדוק את ההכללה.', 'אני מנסה להסביר מה הרגשתי.'),
@@ -29,7 +30,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
     {
-      prompt: 'איך תכבד את הבקשה לפרוק?',
+      prompt: 'איך תכבדו את הבקשה לפרוק?',
       choices: [
         repair('m2-repair-listen', 'צודק, קפצתי לפתרון. אני יכול פשוט להקשיב.', 'helpful', 'מתייחסים לבקשה המפורשת ולא דוחפים תוכנית.', 'תודה. רציתי רק לספר מה קרה.'),
         repair('m2-repair-question', 'אז מה קרה בישיבה?', 'mixed', 'ייתכן שירצה לפרט, אבל רצוי קודם לוודא שהוא רוצה בכך.', 'אולי אחר כך. כרגע אני קצת מוצף.'),
@@ -39,7 +40,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
   ],
   reply: [
     {
-      prompt: 'איך תחזור מהניחוש לעובדות?',
+      prompt: 'איך תחזרו מהניחוש לעובדות?',
       choices: [
         repair('r1-repair-fact', 'ניחשתי במקום לשאול. מה היה בהודעה ומתי שלחת?', 'helpful', 'מפרידים עובדות מפירושים בלי לפסול את הרגש.', 'שאלתי אתמול אם ניפגש השבוע.'),
         repair('r1-repair-soothe', 'אולי אין לזה משמעות, אל תדאגי.', 'mixed', 'יש ניסיון להרגיע, אבל עדיין קובעים מסקנה בלי מידע.', 'אבל זה ממש מטריד אותי.'),
@@ -47,7 +48,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
     {
-      prompt: 'איך תתייחס למשמעות שהיא מתארת?',
+      prompt: 'איך תתייחסו למשמעות שהיא מתארת?',
       choices: [
         repair('r2-repair-impact', 'נשמע שזה פוגע בך. תרצי לבדוק יחד מה את עושה כשזה קורה?', 'helpful', 'שיקוף ובירור השפעה מתוך הסכמה.', 'כן. אני נוטה להתרחק ולא ליזום.'),
         repair('r2-repair-alt', 'יכול להיות שהיא עסוקה?', 'mixed', 'זו חלופה אפשרית, אך אינה מתייחסת למשמעות ולהשפעה שלה.', 'יכול להיות, אבל אני עדיין נפגעת.'),
@@ -57,7 +58,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
   ],
   presentation: [
     {
-      prompt: 'איך תכיר בקושי ותברר תנאים?',
+      prompt: 'איך תכירו בקושי ותבררו תנאים?',
       choices: [
         repair('p1-repair-context', 'הניסוח שלי היה חד מדי. מתי המצגת הכי קשה עבורך?', 'helpful', 'מבררים תנאים בלי לדרוש הוכחה שאין קושי.', 'כשיש קבוצה גדולה שאני לא מכיר.'),
         repair('p1-repair-boost', 'אבל אתה מוכשר, אני מאמין בך.', 'mixed', 'עידוד עשוי לתמוך, אך אינו עוזר להבין את התנאים.', 'תודה, ובכל זאת אני לחוץ.'),
@@ -65,7 +66,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
     {
-      prompt: 'איך תשתמש ביוצא הדופן בלי לבטל את הקושי?',
+      prompt: 'איך תשתמשו ביוצא הדופן בלי לבטל את הקושי?',
       choices: [
         repair('p2-repair-resource', 'הקטנתי את הקושי שלך. תרצה לבדוק מה עוזר כשמדברים מול שני עמיתים?', 'helpful', 'מכירים בקושי ומרחיבים משאב שכבר תואר.', 'כשאני מכיר את האנשים, אני רגוע יותר.'),
         repair('p2-repair-more', 'תוכל להתאמן מול חמישה אנשים?', 'mixed', 'זה רעיון, אך לפני שמציעים פעולה כדאי לברר התאמה.', 'אולי. צריך לחשוב איך לעשות את זה.'),
@@ -75,7 +76,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
   ],
   study: [
     {
-      prompt: 'איך תחזור לצעד שבשליטתו?',
+      prompt: 'איך תחזרו לצעד שבשליטתו?',
       choices: [
         repair('s1-repair-small', 'הצעתי יותר מדי. מתי יש לך חלון קטן לנסות משהו השבוע?', 'helpful', 'הצעד נבחר על ידו, בלי לכפות היקף.', 'אולי בשלישי בערב לעשר דקות.'),
         repair('s1-repair-goal', 'אז אולי תתחיל ללמוד יותר בימים פנויים?', 'mixed', 'ההצעה רכה יותר, אבל עדיין עמומה.', 'איזה ימים וכמה זמן?'),
@@ -93,7 +94,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
   ],
   repair: [
     {
-      prompt: 'איך תתקן את הפער שנוצר?',
+      prompt: 'איך תתקנו את הפער שנוצר?',
       choices: [
         repair('f1-repair-own', 'אני רואה שהשאלה שלי לא התאימה. מה היה חשוב לך שאבין?', 'helpful', 'לוקחים אחריות על התזמון ופותחים מקום לבחירתו.', 'שנפגעתי ושקודם כל תקשיב לי.'),
         repair('f1-repair-intent', 'אבל התכוונתי רק לעזור לך.', 'mixed', 'הסבר הכוונה אינו מכיר דיו בהשפעת השאלה.', 'אני מאמין לך, אבל כך זה הרגיש.'),
@@ -101,7 +102,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
     {
-      prompt: 'איך תכבד את הבקשה לנוכחות?',
+      prompt: 'איך תכבדו את הבקשה לנוכחות?',
       choices: [
         repair('f2-repair-stay', 'אתה צודק. נעצור עם השאלות, אני כאן להקשיב.', 'helpful', 'מכירים בבקשה מפורשת לעצור בירור.', 'תודה. זה הרבה יותר מתאים לי.'),
         repair('f2-repair-when', 'מתי תרצה שנחזור לשאלות?', 'mixed', 'אפשר לברר בהמשך. כרגע הוא ביקש רגע בלי שאלות.', 'תן לי קודם רגע.'),
@@ -111,7 +112,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
   ],
   boundary: [
     {
-      prompt: 'איך תכבד את הגבול במקום להתווכח עליו?',
+      prompt: 'איך תכבדו את הגבול במקום להתווכח עליו?',
       choices: [
         repair('b1-repair-choice', 'הצעתי פתרון לפני שהבנתי. מה חשוב לך לשמור בהחלטה הזאת?', 'helpful', 'מחזירים את הבחירה והשליטה לאדם.', 'אני לא רוצה להיכנס לעוד ויכוח.'),
         repair('b1-repair-detail', 'מה בדיוק הוא כתב לך?', 'mixed', 'מידע נוסף יכול לעזור, אך אינו השאלה המרכזית שביקש.', 'אני רוצה קודם לחשוב על הגבול שלי.'),
@@ -119,7 +120,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
     {
-      prompt: 'איך תרחיב אפשרויות בתוך הגבול?',
+      prompt: 'איך תרחיבו אפשרויות בתוך הגבול?',
       choices: [
         repair('b2-repair-agency', 'פספסתי את המטרה. נבחן דרכים לשמור על הגבול בלי להיכנס לוויכוח?', 'helpful', 'מציעים חלופות שמתאימות לגבול ושומרים על אוטונומיה.', 'כן, אולי להשתיק את ההודעות.'),
         repair('b2-repair-explain', 'אולי תכתוב לו שוב למה נפגעת?', 'mixed', 'אולי אפשרי, אך עלול לחזור לוויכוח שרצה להימנע ממנו.', 'זה בדיוק מה שאני לא רוצה שוב.'),
@@ -127,6 +128,7 @@ export const CONVERSATION_REPAIRS: Record<string, readonly [RepairMoment, Repair
       ],
     },
   ],
+  ...byScenario((item) => item.repairs),
 };
 
 export function getConversationRepair(scenarioId: string, turnIndex: number): RepairMoment | undefined {

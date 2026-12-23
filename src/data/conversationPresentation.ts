@@ -1,4 +1,5 @@
 import type { ConversationScenario } from './conversationSkills';
+import { byScenario } from './conversationEveryday';
 import workConversation from '../../assets/images/scenario-trainer/scenes/boss-feedback__cover.webp';
 import relationshipConversation from '../../assets/images/scenario-trainer/scenes/relationships-talk__cover.webp';
 import presentationConversation from '../../assets/images/scenario-trainer/scenes/work-client-update__cover.webp';
@@ -33,6 +34,7 @@ export const CONVERSATION_INNER_VOICE: Record<string, string> = {
   study: 'אין לי זמן',
   repair: 'שוב מתווכחים איתי',
   boundary: 'לא מכבדים אותי',
+  ...byScenario((item) => item.innerVoice),
 };
 
 export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation> = {
@@ -48,7 +50,7 @@ export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation>
       },
       {
         speakerLine: 'אני בעיקר צריך לפרוק עכשיו.',
-        question: 'איך תמשיך את השיחה?',
+        question: 'איך תמשיכו את השיחה?',
         theory: {
           title: 'צ׳אנק־אפ לכוונה',
           cue: 'מה הוא רוצה מהשיחה כרגע? להוציא את מה שיושב עליו, לא לקבל תוכנית.',
@@ -84,13 +86,13 @@ export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation>
       {
         theory: {
           title: 'לברר ״לא יכול״',
-          cue: 'במקום להבטיח שהוא מסוגל, שאל באילו תנאים הקושי מופיע.',
+          cue: 'במקום להבטיח שהוא מסוגל, שאלו באילו תנאים הקושי מופיע.',
           detail: '״לא יכול״ יכול לבטא מגבלה ממשית או חוויה מסוימת. בירור תנאים, הקשרים ויוצאי דופן עוזר לדייק בלי לבטל את הקושי.',
         },
       },
       {
         speakerLine: 'עם שני עמיתים אני מסוגל.',
-        question: 'מה תציע כדי להתקדם?',
+        question: 'מה תציעו כדי להתקדם?',
         theory: {
           title: 'לזהות משאב קיים',
           cue: 'מצאנו מצב שבו קל יותר. אפשר לבחון מה מתוכו ניתן להעביר למצגת.',
@@ -126,13 +128,13 @@ export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation>
       {
         theory: {
           title: 'לתקן לפני שממשיכים',
-          cue: 'אם האדם מרגיש שלא הבנת, זו אינפורמציה חשובה יותר מהשאלה שתכננת.',
+          cue: 'אם האדם מרגיש שלא הבנתם, זה מידע חשוב יותר מהשאלה שתכננתם.',
           detail: 'עוצרים, מכירים בכך שאולי פספסנו משהו ומזמינים אותו לומר מה היה חשוב לו. אין צורך להגן על השיטה או על הכוונה שלנו.',
         },
       },
       {
         speakerLine: 'אני רק רוצה שתהיה איתי רגע.',
-        question: 'איך תגיב לבקשה שלו?',
+        question: 'איך תגיבו לבקשה שלו?',
         theory: {
           title: 'צ׳אנק־אפ לכיוון הכוונה',
           cue: 'מה הבקשה שמתחת למילים? להיות איתו ולהקשיב, לא לפתור או לחקור.',
@@ -147,13 +149,13 @@ export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation>
       {
         theory: {
           title: 'מטרה לפני טכניקה',
-          cue: 'הוא ביקש לחשוב על גבול. תפקידך להבין מה חשוב לו לשמור.',
+          cue: 'הוא ביקש לחשוב על גבול. תפקידכם להבין מה חשוב לו לשמור.',
           detail: 'בירור חלופות אינו מחייב לפרש מחדש את האדם האחר, לסלוח לו או לשקול קשר. מתחילים מהמטרה ומהבחירה של הדובר.',
         },
       },
       {
         speakerLine: 'אני רוצה להימנע מוויכוח נוסף.',
-        question: 'איך תרחיב אפשרויות בלי לפגוע בגבול?',
+        question: 'איך תרחיבו אפשרויות בלי לפגוע בגבול?',
         theory: {
           title: 'להרחיב אפשרויות בתוך הגבול',
           cue: 'אפשר לשקול כמה דרכי פעולה, בלי לוותר על הגבול שבחר.',
@@ -162,6 +164,7 @@ export const CONVERSATION_PRESENTATION: Record<string, ConversationPresentation>
       },
     ],
   },
+  ...byScenario((item) => item.presentation),
 };
 
 export function getConversationPresentation(scenario: ConversationScenario): ConversationPresentation | undefined {

@@ -21,8 +21,15 @@ export interface ConversationTurn {
   prompt: string;
   options: ConversationOption[];
 }
+/** Where in life the scenario happens; the list is grouped by it. */
+export const CONVERSATION_PLACES = [
+  { id: 'home', title: 'בבית ובמשפחה' },
+  { id: 'work', title: 'בעבודה ובלימודים' },
+  { id: 'friends', title: 'עם חברים' },
+] as const;
 export interface ConversationScenario {
   id: string;
+  place: typeof CONVERSATION_PLACES[number]['id'];
   title: string;
   context: string;
   opening: string;

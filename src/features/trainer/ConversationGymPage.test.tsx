@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import App from '../../App';
 import '../../test/preloadScreens';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
+import { CONVERSATION_REPAIRS } from '../../data/conversationRepair';
 import { LEARNING_KEY } from '../../lib/conversationLearning';
 import { STARTING_CONNECTION } from '../../lib/conversationMomentum';
 
@@ -25,7 +26,7 @@ function open() {
   return section;
 }
 function act(section: HTMLElement) {
-  fireEvent.click(within(section).getByRole('button', { name: /פעל/ }));
+  fireEvent.click(within(section).getByRole('button', { name: /הגיבו/ }));
 }
 describe('therapist mind conversation training', () => {
   it('keeps thinking private and allows the fourth choice to open the mind', () => {
@@ -34,14 +35,14 @@ describe('therapist mind conversation training', () => {
     expect(within(section).getByRole('meter').getAttribute('aria-valuenow')).toBe(String(STARTING_CONNECTION));
     act(section);
     fireEvent.click(within(section).getByRole('button', { name: /אף אחת לא מתאימה/ }));
-    const dialog = within(section).getByRole('dialog', { name: 'בתוך הראש של המטפל' });
+    const dialog = within(section).getByRole('dialog', { name: 'בתוך הראש שלכם' });
     expect(within(dialog).getByText(/הדמות לא שומעת/)).toBeTruthy();
     fireEvent.change(within(dialog).getByLabelText(/טיוטה פרטית/), { target: { value: 'private draft' } });
     fireEvent.click(within(dialog).getByRole('button', { name: /כוונה/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: /להצטרף ולהקשיב/ }));
     expect(within(dialog).getByText(/מתחילים בחוויה/)).toBeTruthy();
     fireEvent.click(within(dialog).getByRole('button', { name: /חזרה לשיחה/ }));
-    expect(within(section).queryByRole('dialog', { name: 'בתוך הראש של המטפל' })).toBeNull();
+    expect(within(section).queryByRole('dialog', { name: 'בתוך הראש שלכם' })).toBeNull();
     expect(within(section).getByRole('meter').getAttribute('aria-valuenow')).toBe(String(STARTING_CONNECTION));
   });
 
@@ -87,7 +88,7 @@ describe('therapist mind conversation training', () => {
     fireEvent.click(within(section).getByRole('button', { name: scenario.turns[0].options[2].text }));
     const score = Number(within(section).getByRole('meter').getAttribute('aria-valuenow'));
     fireEvent.click(within(section).getByRole('button', { name: /נסו לתקן/ }));
-    fireEvent.click(within(section).getByRole('group', { name: 'בחרו משפט תיקון' }).querySelectorAll('button')[2]);
+    fireEvent.click(within(section).getByRole('button', { name: CONVERSATION_REPAIRS[scenario.id][0].choices[2].text }));
     expect(Number(within(section).getByRole('meter').getAttribute('aria-valuenow'))).toBeLessThan(score);
     expect(within(section).queryByRole('button', { name: /נסו לתקן/ })).toBeNull();
     expect(within(section).getByText(/גם ניסיון תיקון לא מבטיח שיפור/)).toBeTruthy();
@@ -95,12 +96,12 @@ describe('therapist mind conversation training', () => {
 
   it('does not persist free form draft and allows leaving without reward', () => {
     const section = open();
-    fireEvent.click(within(section).getByRole('button', { name: /חשוב/ }));
+    fireEvent.click(within(section).getByRole('button', { name: /חשבו/ }));
     const dialog = within(section).getByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: /ניסוח/ }));
     fireEvent.change(within(dialog).getByLabelText(/טיוטה פרטית/), { target: { value: 'secret language' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'סגירת החשיבה' }));
-    fireEvent.click(within(section).getByRole('button', { name: 'עזוב את האימון' }));
+    fireEvent.click(within(section).getByRole('button', { name: 'יציאה מהאימון' }));
     expect(localStorage.getItem(LEARNING_KEY)).toBeNull();
     expect(within(section).getByRole('button', { name: /^מתחילים/ })).toBeTruthy();
   });

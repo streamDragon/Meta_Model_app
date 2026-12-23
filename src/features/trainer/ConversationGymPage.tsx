@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
-import type { ConversationOption, ConversationScenario } from '../../data/conversationSkills';
+import { CONVERSATION_PLACES, type ConversationOption, type ConversationScenario } from '../../data/conversationSkills';
 import { CONVERSATION_INNER_VOICE, getConversationPresentation } from '../../data/conversationPresentation';
 import { getConversationDecisionPath, type ConversationPathChoice } from '../../data/conversationDecisionPaths';
 import { recommendScenario, type ConversationResult } from '../../lib/conversationLearning';
@@ -64,6 +64,15 @@ export function ConversationGymPage() {
     if (first) played.push({ quality: first.quality, repair: repairChoice?.quality });
     return worldFromConversation(connection, played, turnCount);
   }, [connection, moves, first, repairChoice, turnCount]);
+  // The authored order would give the answer away.
+  const mixed = useMemo(() => {
+    const path = scenario && getConversationDecisionPath(scenario);
+    return {
+      direction: shuffle([...(path?.direction.choices ?? [])]),
+      method: shuffle([...(path?.method.choices ?? [])]),
+      repairs: shuffle([...((scenario && getConversationRepair(scenario.id, turnIndex)?.choices) ?? [])]),
+    };
+  }, [scenario, turnIndex]);
   const startingWorld = useMemo(() => worldFromConversation(STARTING_CONNECTION, [], turnCount), [turnCount]);
 
   useEffect(() => {
@@ -184,7 +193,7 @@ export function ConversationGymPage() {
         <header className="learning-heading conversation-intro">
           <span className="learning-eyebrow">תרגול תגובה בהקשר</span>
           <h2>אימון שיחה</h2>
-          <p>מול האדם: <strong>פעל</strong>. בתוך הראש: <strong>חשוב</strong>. גם מהלך לא מוצלח אפשר לתקן.</p>
+          <p>מול האדם <strong>מגיבים</strong>. בתוך הראש <strong>חושבים</strong>. גם מהלך לא מוצלח אפשר לתקן.</p>
           <p><button type="button" className="btn btn-secondary" onClick={() => { window.location.hash = "framing"; }}>◎ לגלות את מפת האדם</button></p>
           <p className="conversation-original-purpose">לזיהוי מחיקה, עיוות והכללה: <button type="button" onClick={() => { window.location.hash = 'practice'; }}>תרגול מטה־מודל ←</button></p>
         </header>
@@ -197,16 +206,23 @@ export function ConversationGymPage() {
             <button className="btn btn-primary" aria-label={`מתחילים: ${nextScenario.title}`} onClick={() => start(nextScenario)}>מתחילים</button>
           </div>
         </section>
-        <div className="conversation-feed-heading"><h3>עוד סיטואציות</h3><span>{CONVERSATION_SCENARIOS.length - 1} אימונים</span></div>
-        <div className="conversation-scenario-feed">
-          {CONVERSATION_SCENARIOS.filter((item) => item.id !== nextScenario.id).map((item) => (
-            <button type="button" className="conversation-feed-item" key={item.id} onClick={() => start(item)} aria-label={'תרגלו: ' + item.title}>
-              <img src={getConversationPresentation(item)?.image} alt="" loading="lazy" className="conversation-feed-image" />
-              <span className="conversation-feed-copy"><strong>{item.title}</strong><span className="conversation-feed-context">{item.context}</span><small>{getConversationDecisionPath(item).focus}</small></span>
-              <span className="conversation-feed-chevron" aria-hidden="true">‹</span>
-            </button>
-          ))}
-        </div>
+        {CONVERSATION_PLACES.map((place) => {
+          const items = CONVERSATION_SCENARIOS.filter((item) => item.place === place.id && item.id !== nextScenario.id);
+          return (
+            <section key={place.id} aria-labelledby={'place-' + place.id}>
+              <div className="conversation-feed-heading"><h3 id={'place-' + place.id}>{place.title}</h3></div>
+              <div className="conversation-scenario-feed">
+                {items.map((item) => (
+                  <button type="button" className="conversation-feed-item" key={item.id} onClick={() => start(item)} aria-label={'תרגלו: ' + item.title}>
+                    <img src={getConversationPresentation(item)?.image} alt="" loading="lazy" className="conversation-feed-image" />
+                    <span className="conversation-feed-copy"><strong>{item.title}</strong><span className="conversation-feed-context">{item.context}</span><small>{getConversationDecisionPath(item).focus}</small></span>
+                    <span className="conversation-feed-chevron" aria-hidden="true">‹</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
         <p className="learning-muted conversation-disclaimer">דמויות ותגובות מומצאות. מד המצב אינו כלי אבחוני.</p>
       </div>
     );
@@ -217,7 +233,7 @@ export function ConversationGymPage() {
   const visual = getConversationPresentation(scenario);
   const moment = visual?.moments[turnIndex];
   const speakerLine = turnIndex === 0 ? scenario.opening : (moment?.speakerLine ?? scenario.opening);
-  const mentalOptions = lens === 'direction' ? path.direction.choices : path.method.choices;
+  const mentalOptions = lens === 'direction' ? mixed.direction : mixed.method;
   const mentalSelection = lens === 'direction' ? direction : method;
   const completed = done ? scenario.turns.length : results.length + Number(Boolean(selected));
   const emotion = selected ? illustratedEmotion(selected.quality) : null;
@@ -229,7 +245,7 @@ export function ConversationGymPage() {
   return (
     <div className="learning-page conversation-gym therapist-workout" dir="rtl">
       <div className="conversation-workout-top">
-        <button type="button" className="conversation-back conversation-exit" onClick={leave} aria-label="עזוב את האימון">✕ יציאה</button>
+        <button type="button" className="conversation-back conversation-exit" onClick={leave} aria-label="יציאה מהאימון">✕ יציאה</button>
         <button type="button" className="conversation-back conversation-framing-link" onClick={() => { window.location.hash = "framing"; }} aria-label="מפת פריימינג">◎ פריימינג</button>
         <div className="conversation-top-tools">
           <button className="conversation-timer" type="button" aria-pressed={timerOn} onClick={() => setTimerOn((old) => !old)}>{timerOn ? '⏱ ' + timeText(elapsed) : '⏱ זמן'}</button>
@@ -245,7 +261,7 @@ export function ConversationGymPage() {
       </header>
       <div className={'therapist-play-layout' + (done ? '' : ' with-world')}>
         {!done && (
-          <aside className="therapist-side" aria-label="העולם של האדם שמולך">
+          <aside className="therapist-side" aria-label="העולם של האדם שמולכם">
             <WorldPanel world={world} innerVoice={innerVoice} idle="ככה זה נראה מהצד שלו. כל תגובה שלכם תשנה את התמונה.">
               <div className="connection-line">
                 <span>קשר</span>
@@ -261,7 +277,7 @@ export function ConversationGymPage() {
         <div className="therapist-scene-main">
           {!done && (
             <section className="therapist-client" aria-label="מה האדם אומר">
-              <span className="conversation-speaker-label">💬 האדם שמולך</span>
+              <span className="conversation-speaker-label">💬 האדם שמולכם</span>
               <blockquote className="conversation-spoken">{speakerLine}</blockquote>
               {selected && <div className="therapist-emotion" aria-live="polite"><span>{illustratedRepairEmotion?.icon ?? emotion?.icon}</span><strong>{illustratedRepairEmotion?.label ?? emotion?.label}</strong><small>תגובה אפשרית בסימולציה</small></div>}
               {selected && <blockquote className="therapist-client-reply">{lastText}</blockquote>}
@@ -270,17 +286,17 @@ export function ConversationGymPage() {
           )}
           {!done && (
             <div className="therapist-actions">
-              <button type="button" className="therapist-act" onClick={() => { setRoom('scene'); setShowActions((old) => !old); }} aria-expanded={showActions && room === 'scene'}>⚡ פעל</button>
-              <button type="button" className="therapist-think" onClick={() => think()}>🧠 חשוב</button>
+              <button type="button" className="therapist-act" onClick={() => { setRoom('scene'); setShowActions((old) => !old); }} aria-expanded={showActions && room === 'scene'}>⚡ הגיבו</button>
+              <button type="button" className="therapist-think" onClick={() => think()}>🧠 חשבו</button>
             </div>
           )}
 
           {!done && room === 'scene' && showActions && !selected && (
             <section ref={actionsRef} className="therapist-action-panel" aria-label="בחרו תגובה">
-              <h3>מה תגיד?</h3>
+              <h3>מה תגידו?</h3>
               <div className="conversation-options" role="group" aria-label="תגובות אפשריות">
                 {options.map((value) => <button type="button" key={value.id} className="learning-option conversation-option" onClick={() => choose(value)}>{value.text}</button>)}
-                <button type="button" className="therapist-none" onClick={() => think('language')}>🧠 אף אחת לא מתאימה. אני צריך לחשוב.</button>
+                <button type="button" className="therapist-none" onClick={() => think('language')}>🧠 אף אחת לא מתאימה. צריך לחשוב.</button>
               </div>
             </section>
           )}
@@ -296,7 +312,7 @@ export function ConversationGymPage() {
                   {repairOpen && (
                     <div className="therapist-repair-choices" role="group" aria-label="בחרו משפט תיקון">
                       <h4>{repairMoment.prompt}</h4>
-                      {repairMoment.choices.map((response) => <button type="button" key={response.id} onClick={() => repair(response)}>{response.text}</button>)}
+                      {mixed.repairs.map((response) => <button type="button" key={response.id} onClick={() => repair(response)}>{response.text}</button>)}
                     </div>
                   )}
                 </>
@@ -307,9 +323,9 @@ export function ConversationGymPage() {
           )}
 
           {!done && room === 'mind' && (
-            <section className="therapist-mind-backdrop" aria-label="החשיבה הפנימית של המטפל">
-              <div className="therapist-mind-sheet" role="dialog" aria-modal="true" aria-label="בתוך הראש של המטפל">
-                <div className="therapist-mind-head"><span>🧠 בתוך הראש של המטפל <small>הדמות לא שומעת את זה</small></span><button type="button" onClick={() => setRoom('scene')} aria-label="סגירת החשיבה">✕</button></div>
+            <section className="therapist-mind-backdrop" aria-label="החשיבה הפנימית שלכם">
+              <div className="therapist-mind-sheet" role="dialog" aria-modal="true" aria-label="בתוך הראש שלכם">
+                <div className="therapist-mind-head"><span>🧠 בתוך הראש שלכם <small>הדמות לא שומעת את זה</small></span><button type="button" onClick={() => setRoom('scene')} aria-label="סגירת החשיבה">✕</button></div>
                 <div className="therapist-mind-tabs">
                   {THINK_TABS.map((tab) => <button type="button" key={tab.id} onClick={() => setLens(tab.id)} className={lens === tab.id ? 'active' : ''} aria-pressed={lens === tab.id}>{tab.icon} {tab.label}</button>)}
                 </div>
@@ -330,7 +346,7 @@ export function ConversationGymPage() {
                     {hintOpen && <p className="therapist-mind-insight">{turnIndex === 0 ? path.direction.hint : 'מה מבקש האדם עכשיו, והאם שאלה נוספת מתאימה?'}</p>}
                   </>
                 )}
-                <div className="therapist-mind-footer"><button type="button" onClick={() => { setRoom('scene'); setShowActions(true); }}>חזרה לשיחה · פעל</button></div>
+                <div className="therapist-mind-footer"><button type="button" onClick={() => { setRoom('scene'); setShowActions(true); }}>חזרה לשיחה</button></div>
               </div>
             </section>
           )}

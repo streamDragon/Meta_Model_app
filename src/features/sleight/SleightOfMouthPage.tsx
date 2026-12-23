@@ -41,7 +41,7 @@ const maxRounds = 21;
 function suggestedLine(move: DialogueMove, caseIndex: number, tone: Tone): string {
   const base = move.sample[caseIndex];
   if (tone === 'sharp') {
-    return `אז רגע, די בכך ש${CONVERSATION_CASES[caseIndex].observable} כדי לקבוע ש${CONVERSATION_CASES[caseIndex].inference}? ${base}`;
+    return `רגע. ${CONVERSATION_CASES[caseIndex].observable}, וזה מספיק כדי לקבוע ״${CONVERSATION_CASES[caseIndex].inference}״? ${base}`;
   }
   if (tone === 'joining' && !base.startsWith('אני') && !base.startsWith('נשמע')) {
     return `אני שומע כמה זה חשוב לך. ${base}`;
@@ -334,7 +334,7 @@ export function SleightOfMouthPage() {
           {phase === 'clarify' && (
             <section className="som-panel som-work-panel">
               <div className="som-panel-header"><h3>איזו שאלה תשאלו?</h3><small>בוחרים שאלה אחת בכל פעם</small></div>
-              <WorldPanel world={world} innerVoice={innerVoice} idle="העולם שלו עוד מעורפל. כל שאלה מגלה חלק ממנו." />
+              <WorldPanel key={currentCase.id} world={world} innerVoice={innerVoice} idle="העולם שלו עוד מעורפל. כל שאלה מגלה חלק ממנו." />
               {latestPersonMessage && <div className="som-latest-reply" role="status"><small>התשובה האחרונה של {currentCase.speaker}</small><p>{latestPersonMessage.text}</p></div>}
               <div className="som-meta-options">
                 {currentCase.questions.map((question) => (
@@ -378,7 +378,7 @@ export function SleightOfMouthPage() {
                     <div><small>שלב 2 · אתגור רוחבי</small><h3>בחרו סוג אתגור</h3></div>
                     <button type="button" className="som-text-btn" onClick={() => setShowMap(true)}>מפת המהלכים ◈</button>
                   </div>
-                  <WorldPanel world={world} innerVoice={innerVoice} idle="אמרו משפט, ותראו קודם מה קורה לגוף ולמרחק ביניכם." />
+                  <WorldPanel key={currentCase.id} world={world} innerVoice={innerVoice} idle="אמרו משפט, ותראו קודם מה קורה לגוף ולמרחק ביניכם." />
                   {latestPersonMessage && <div ref={replyRef} tabIndex={-1} className="som-latest-reply" role="status"><small>התשובה האחרונה של {currentCase.speaker}</small><p>{latestPersonMessage.text}</p></div>}
                   <div className="som-families" role="group" aria-label="שלוש משפחות של מהלכי אתגור">
                     {CHALLENGE_FAMILIES.map((entry) => (
