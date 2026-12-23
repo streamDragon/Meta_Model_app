@@ -23,6 +23,7 @@ const AboutPage = lazyScreen(() => import('./features/about/AboutPage').then((m)
 const FeedbackPage = lazyScreen(() => import('./features/feedback/FeedbackPage').then((m) => m.FeedbackPage));
 const MichaelHallDailyGym = lazyScreen(() => import('./components/MichaelHallDailyGym').then((m) => m.MichaelHallDailyGym));
 const LegacyToolsPage = lazyScreen(() => import('./features/legacy/LegacyToolsPage').then((m) => m.LegacyToolsPage));
+const IdeasPage = lazyScreen(() => import('./features/ideas/IdeasPage').then((m) => m.IdeasPage));
 const LeversLab = lazyScreen(() => import('./features/levers/LeversLab').then((m) => m.LeversLab));
 
 export type Support = 'full' | 'partial' | 'none';
@@ -231,6 +232,23 @@ export const FEATURES: FeatureDef[] = [
     dataSource: 'src/features/trainer/GuidedMetaGym.tsx', route: '#guided-meta-gym',
     component: GuidedMetaGym, status: 'beta', sourceValidation: 'verified',
     navLabel: 'מטה מודל מונחה', icon: '🎮',
+  },
+  {
+    id: 'ideas',
+    title: 'רעיונות ליומיום',
+    shortDescription: 'רגעים מוכרים, הרעיון שמאחוריהם וניסוי אחד להיום',
+    theoryFamily: 'meta-model',
+    skillTrained: 'להעביר רעיון על שפה והקשבה לשיחה אמיתית',
+    difficulty: 1,
+    desktopSupport: 'full',
+    mobileSupport: 'full',
+    dataSource: 'src/data/everydayIdeas.ts',
+    route: '#ideas',
+    component: IdeasPage,
+    status: 'beta',
+    sourceValidation: 'verified',
+    navLabel: 'רעיונות ליומיום',
+    icon: '💬',
   },
   {
     id: 'michael-hall-daily-gym',

@@ -60,6 +60,7 @@ export function AboutPage() {
           מרווחות תומך בעקרונות הלמידה, אך אינו מוכיח שהאפליקציה מטפלת בקושי נפשי.
         </p>
         <ul>
+          <li><a href="#ideas">רעיונות ליומיום</a>: לכל רעיון מצורפים מקור, מגבלות וחוזק הראיות</li>
           <li><a href="https://bjgp.org/content/62/604/e757" target="_blank" rel="noreferrer noopener">Sturt ואחרים, 2012: סקירת NLP</a></li>
           <li><a href="https://www.nature.com/articles/s44159-022-00089-1" target="_blank" rel="noreferrer noopener">Carpenter ואחרים, 2022: שליפה וחזרות מרווחות</a></li>
           <li><a href="https://library.samhsa.gov/sites/default/files/PEP20-02-02-014.pdf" target="_blank" rel="noreferrer noopener">SAMHSA: הקשבה, שיקוף ושאלות פתוחות בראיון מוטיבציוני</a></li>

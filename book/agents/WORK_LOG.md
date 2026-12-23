@@ -72,3 +72,10 @@
 - Internal notes removed from user-facing text. Hidden-belief demo case is now in Hebrew.
 - Text is at least 13px in the app; text contrast raised to the 4.5:1 level. About page rewritten into sections, same limits and sources.
 - Not changed: clinical and theoretical content.
+
+## 2026-12-23: Everyday ideas
+- New `ideas` screen (tab of the conversation space): 15 ideas (Chomsky, Grice, Austin, Korzybski, VAK, listening research, CBT, if-then plans, Claude's published principles). Each opens from an everyday moment and ends in one if-then experiment stored only in the browser.
+- Data in `src/data/everydayIdeas.ts`. Every idea states its limits, evidence strength and a source link; keep that when adding one.
+- Deliberate wording: Chomsky dropped "deep structure", so nothing here claims a hidden meaning can be extracted from a sentence. VAK is presented as questions, never as types of people.
+- The AI ideas are written in Claude's voice and labelled so. They are published aims, not measured performance.
+- Moments, replies and hidden sentences are [AI ASSISTED DRAFT], pending the owner's review.

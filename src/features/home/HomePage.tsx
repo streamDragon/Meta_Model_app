@@ -11,6 +11,7 @@ import { CONVERSATION_SKILLS } from '../../data/conversationSkills';
 import { CONVERSATION_SCENARIOS } from '../../data/conversationScenarios';
 import { recommendScenario } from '../../lib/conversationLearning';
 import { useConversationLearning } from '../../store/conversationLearning';
+import { loadIdeas } from '../../store/ideasStore';
 import { useProgress } from '../../store/useProgress';
 
 export function HomePage() {
@@ -34,6 +35,7 @@ export function HomePage() {
     return evidence && evidence.dueAt <= Date.now();
   }).length;
   const go = (id: string) => { window.location.hash = id; };
+  const ideas = loadIdeas();
   const daily = loadDailyState();
   const today = isoDay();
   const dailyDone = daily.completedDays.includes(today);
@@ -49,6 +51,7 @@ export function HomePage() {
       </div>
       <div className="learning-actions">
         <button className="btn btn-primary" onClick={() => go('daily-set')}>{dailyDone ? 'עוד סט' : 'לסט היומי'}</button>
+        <button className="btn btn-secondary" onClick={() => go('ideas')}>{ideas.plan ? 'הניסוי שלכם להיום' : 'רעיון אחד להיום'}</button>
         {!isNew && <button className="btn btn-secondary" onClick={() => go('conversation')}>אימון שיחה: {recommended.title}</button>}
         {bridgeDue > 0 && <button type="button" className="btn btn-secondary" onClick={() => go('bridge')}>{bridgeDue} חזרות במלכוד כפול</button>}
       </div>

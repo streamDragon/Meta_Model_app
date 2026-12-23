@@ -39,6 +39,7 @@ export const XP_REWARDS = {
   hiddenBeliefXrayComplete: 15,
   leverComplete: 10,
   meaningCardComplete: 10,
+  ideaTried: 10,
 } as const;
 
 export function emptyProgress(): UserProgress {

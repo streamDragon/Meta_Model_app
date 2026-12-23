@@ -44,7 +44,7 @@ export const PATHS: readonly LearningPath[] = [
     steps: [
       { featureId: 'categories', gain: 'שלוש משפחות ואחת-עשרה תבניות' },
       { featureId: 'levers-lab', gain: 'לראות את התבניות פועלות על תמונה' },
-      { featureId: 'guided-meta-gym', gain: 'מבנה שטח ומבנה עומק בתוך שיחה' },
+      { featureId: 'ideas', gain: 'חומסקי, גרייס, CBT ו־AI בתוך רגעים מהיום' },
       { featureId: 'prismlab', gain: 'רמות לוגיות: על איזו שכבה המשפט יושב' },
       { featureId: 'about', gain: 'מקורות, ראיות וגבולות' },
     ] },

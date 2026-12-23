@@ -54,7 +54,7 @@ const topics:Record<string,string> = {
  'סיבה ותוצאה':'איך X מחייב את Y? האם ייתכן X בלי Y?',
  'אפשרויות':'אילו צעדים ומשאבים עדיין אפשריים?'
 };
-const tips=['מבנה השטח: מה שנאמר בפועל. מבנה העומק: משמעות והקשר שמתגלים מתוך שאלות ומאושרים על ידי הדובר.','NLP מטרתי: שאלות טובות נבחרות לפי התוצאה שרוצים להשיג בשיחה.','מיפוי לפני אתגור: קודם מבררים ושיקופים, אחר כך מאתגרים הנחות.','הפרות מטה מודל אינן בהכרח טעויות: הן נקודות שבהן כדאי לשאול ולבדוק.'];
+const tips=['מבנה השטח: מה שנאמר בפועל. מבנה העומק: משמעות והקשר שמתגלים מתוך שאלות ומאושרים על ידי הדובר. המונחים שאולים מחומסקי, והשימוש הזה בהם הוא של NLP.','NLP מטרתי: שאלות טובות נבחרות לפי התוצאה שרוצים להשיג בשיחה.','מיפוי לפני אתגור: קודם מבררים ושיקופים, אחר כך מאתגרים הנחות.','הפרות מטה מודל אינן בהכרח טעויות: הן נקודות שבהן כדאי לשאול ולבדוק.'];
 function chime(success:boolean){ try{ const Audio = window.AudioContext; if(!Audio)return; const ctx=new Audio(); const o=ctx.createOscillator(); const g=ctx.createGain();o.frequency.value=success?700:240;o.connect(g);g.connect(ctx.destination);g.gain.value=.045;o.start();o.stop(ctx.currentTime+.12);o.onended=()=>void ctx.close();}catch{ /* audio is optional */ } }
 export function GuidedMetaGym(){
  const { addXP, recordSession } = useProgress();
