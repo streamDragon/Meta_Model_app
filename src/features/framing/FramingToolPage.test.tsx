@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../../App';
 import '../../test/preloadScreens';
-import { challenges, directions, missions } from '../../data/framingCrossGame';
+import { directions, missions, PRACTICE } from '../../data/framingCrossGame';
 
 beforeEach(() => {
   vi.spyOn(Math, 'random').mockReturnValue(0.999);
@@ -46,11 +46,16 @@ describe('four-direction Breen framing practice', () => {
   expect(r.getByText(/0 מתוך 4 כיוונים/)).toBeTruthy();
   fireEvent.click(r.getByRole('button',{name:'מטרה'}));
   expect(r.getByText(/אני רוצה קשר שיש בו הדדיות/)).toBeTruthy();
+  expect(r.getByText(PRACTICE.goal.missions[0].options[0].text)).toBeTruthy();
   expect(r.getByText(/0 מתוך 4 כיוונים/)).toBeTruthy();
  });
  it('defines precisely two acceptable choices per direction and two in the final challenge',()=>{
-  for(const m of missions){expect(m.options).toHaveLength(4);expect(m.options.filter(o=>o.good)).toHaveLength(2);}
-  expect(challenges).toHaveLength(4);expect(challenges.filter(o=>o.good)).toHaveLength(2);
+  const asked=new Set<string>();
+  for(const topic of Object.values(PRACTICE)){
+   expect(topic.missions.map(m=>m.direction).sort()).toEqual(['east','north','south','west']);
+   for(const options of [...topic.missions.map(m=>m.options),topic.challenges]){expect(options).toHaveLength(4);expect(options.filter(o=>o.good)).toHaveLength(2);}
+   for(const o of topic.missions.flatMap(m=>m.options).filter(o=>o.good)){expect(o.reply&&o.finding&&o.feeling&&o.certainty,o.id).toBeTruthy();expect(asked.has(o.text),o.text).toBe(false);asked.add(o.text);}
+  }
  });
  it('retains access from conversation practice without changing the mobile bottom nav',()=>{
   window.location.hash='conversation';

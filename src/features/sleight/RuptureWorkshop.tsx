@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { shuffle } from '../../lib/random';
 import { useProgress } from '../../store/useProgress';
 import { XP_REWARDS } from '../../store/progress';
 
-type ScenarioId = 'attack' | 'stuck' | 'withdrawal' | 'overjoin' | 'overload';
+type ScenarioId = 'attack' | 'stuck' | 'withdrawal' | 'overjoin' | 'overload' | 'blame' | 'joke';
 type Option = { title: string; line: string; response: string; feedback: string; suitable: boolean };
 type Scenario = { label: string; person: string; explanation: string; options: readonly Option[] };
 
@@ -57,6 +58,26 @@ const SCENARIOS: Record<ScenarioId, Scenario> = {
       { title: 'להמשיך עוד קצת', line: 'דווקא עכשיו אנחנו מתקרבים לפריצת דרך. רק עוד שאלה אחת.', response: 'ביקשתי לעצור. אני הולך.', feedback: 'אסור להפוך את ההצפה להצדקה ללחוץ יותר.', suitable: false },
     ],
   },
+  blame: {
+    label: 'שוב הכול באשמתי',
+    person: 'יופי, אז שוב הכול באשמתי. תמיד אני הבעיה בבית הזה.',
+    explanation: 'קרע בין בני זוג: בקשה אחת נשמעה כמו פסק דין על האדם כולו.',
+    options: [
+      { title: 'להפריד בין הבקשה לאדם', line: 'לא התכוונתי שאתה הבעיה. דיברתי על הבוקר, ויצא לי חד. מה שמעת?', response: 'שמעתי שאני אף פעם לא עושה מספיק.', feedback: 'אתם בודקים מה נשמע בצד השני, ולא רק מסבירים מה התכוונתם.', suitable: true },
+      { title: 'להכיר בעייפות מההאשמות', line: 'נשמע שנמאס לך להרגיש אשם. בוא נעצור רגע לפני הבוקר.', response: 'כן. אני כבר מחכה למשפט הבא.', feedback: 'קודם הקשר, אחר כך הנושא. הבוקר יחכה עשר דקות.', suitable: true },
+      { title: 'לתקן את ה״תמיד״', line: 'לא אמרתי תמיד. אמרתי הבוקר. תקשיב למה שאני אומרת.', response: 'הנה, גם להקשיב אני לא יודע.', feedback: 'צודק לפי מטה-מודל, ומוסיף עוד האשמה. דיוק לא עוזר למי שמתגונן.', suitable: false },
+    ],
+  },
+  joke: {
+    label: 'צוחק ומתחמק',
+    person: 'חחח, עזוב, למי יש כוח לשיחות עומק. ראית את המשחק אתמול?',
+    explanation: 'התחמקות בהומור: לפעמים בדיחה היא דלת סגורה, ולפעמים היא בקשה לקצב אחר.',
+    options: [
+      { title: 'להשאיר דלת פתוחה', line: 'ראיתי, איזה סיום. ואם יבוא לך לדבר על הדבר ההוא, אני פה.', response: 'סבבה. אולי בדרך הביתה.', feedback: 'כיבדתם את הקצב שלו, והנושא לא נמחק.', suitable: true },
+      { title: 'לשאול על הקצב', line: 'גדול. רק תגיד, לא עכשיו או לא בכלל?', response: 'לא עכשיו. יש פה אנשים.', feedback: 'שאלה קצרה אחת גילתה שהבעיה היא המקום, לא הנושא.', suitable: true },
+      { title: 'לחשוף את ההתחמקות', line: 'אתה תמיד בורח לבדיחות כשנהיה רציני.', response: 'וואלה, תודה דוקטור. ביי.', feedback: 'אולי נכון, ונאמר ברגע שבו הוא מגן על עצמו. הוא ישמור מרחק גם בפעם הבאה.', suitable: false },
+    ],
+  },
 };
 
 export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onReturn: () => void; onStop: () => void; standalone?: boolean }) {
@@ -65,6 +86,8 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
   const [choiceIndex, setChoiceIndex] = useState<number | null>(null);
   const [check, setCheck] = useState<'continue' | 'pause' | 'stop' | null>(null);
   const scenario = SCENARIOS[scenarioId];
+  // The unsuitable reply is written last; its place must not give it away.
+  const order = useMemo(() => shuffle(SCENARIOS[scenarioId].options.map((_, i) => i)), [scenarioId]);
   const option = choiceIndex === null ? null : scenario.options[choiceIndex];
 
   function chooseCheck(nextCheck: 'continue' | 'pause' | 'stop') {
@@ -92,11 +115,14 @@ export function RuptureWorkshop({ onReturn, onStop, standalone = false }: { onRe
       <p>{scenario.explanation}</p>
       <h3>בחרו איך תגיבו</h3>
       <div className="som-rupture-options">
-        {scenario.options.map((item, i) =>
+        {order.map((i) => {
+          const item = scenario.options[i];
+          return (
           <button type="button" key={item.title} disabled={choiceIndex !== null} onClick={() => { setChoiceIndex(i); setCheck(null); }}>
             <strong>{item.title}</strong><span>״{item.line}״</span>
           </button>
-        )}
+          );
+        })}
       </div>
       {option && <div className="som-rupture-result" role="status">
         <strong>{option.suitable ? 'אפשרות מתאימה לתיקון התהליך' : 'התגובה עלולה להחריף את ההתנגדות'}</strong>

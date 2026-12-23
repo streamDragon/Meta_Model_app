@@ -21,3 +21,6 @@
  .gmg-questionhead{margin-bottom:8px}.gmg-questionhead h3{font-size:17px}
  .gmg-choices button{min-height:72px;padding:10px 8px}
 }
+.gmg-cases{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 14px}
+.gmg-cases button{font:inherit;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid #7d969c;background:var(--surface);color:var(--ink);cursor:pointer}
+.gmg-cases button[aria-pressed='true']{background:var(--primary);border-color:var(--primary);color:#fff}

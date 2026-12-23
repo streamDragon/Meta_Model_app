@@ -99,3 +99,9 @@
 - The screen stops on wording that suggests danger to life or violence and shows Israeli numbers (ERAN 1201, 118, 101, 100). The other safety notices now name the numbers too. Recheck these numbers from time to time.
 - Paths: finishing an exercise marks its step and offers the next one below the exercise (`PathNext`). The button at the top is secondary until the step was practised. `my-talk` replaces `blueprint` in "communicate" and `sleight-workshop` in "practise"; both screens stay in the menu.
 - Fixed: the double bind introduction stayed open over the whole app, with scrolling locked, after leaving with the back button; that screen also jumped past the path strip; new screens now open at the top at once; the six people in the levers lab take one row on phones.
+
+## 2026-12-23: Practice that does not run out after one round
+- Framing tool: the "goal" and "resource" tabs changed only the statement and kept the questions of "problem". Each topic now has its own questions, replies, challenge and summary (`PRACTICE` in `src/data/framingCrossGame.ts`).
+- Guided lab: one conversation became three (`src/data/guidedCases.ts`): pupil, a friend who wants a raise, a grandfather.
+- Rupture workshop: two scenarios added (blame at home, dodging with a joke); replies are shuffled, because the unsuitable one was always last.
+- New texts are [AI ASSISTED DRAFT], pending the owner's review.
