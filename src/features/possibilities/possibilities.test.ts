@@ -55,3 +55,13 @@ it('lets resources change options without guaranteeing external results',()=>{
   expect(routes[5].access).toBe('conditional');
  }
 });
+
+it('changing the framing alone does not erase the resources, initiative or external conditions already present',()=>{
+ const rich=guidedMapState(6,'known facts');
+ const narrowed={...rich,specificity:.12,flexibility:.12};
+ const actual=explore('study',rich,{...initialLens,frame:1});
+ const expected=mapFor('study',narrowed).paths;
+ expect(actual.map(p=>p.access)).toEqual(expected.map(p=>p.access));
+ expect(actual.map(p=>p.externalPrice)).toEqual(mapFor('study',rich).paths.map(p=>p.externalPrice));
+ expect(actual[5].access).toBe('conditional');
+});

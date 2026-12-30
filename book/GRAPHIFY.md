@@ -45,3 +45,5 @@ When a concept changes, update its node, manuscript chapter mapping, app exercis
 - Sentence Map → outside, inside, relational layers → focus/intervention → reformulation and small action.
 - Feeling-language Bridge → sentence → outside → inside → bridge → congruence → insight/action. Distinct from the Double Bind bridge.
 - Historical table variants remain distinct pending Haggai's exact source layout.
+
+- `identity-lab` → aligned before/after route comparison → unchanged external reality / changing perceived access and internal price → chosen path → practical next step. [IMPLEMENTED / teaching hypothesis, not measured effect].

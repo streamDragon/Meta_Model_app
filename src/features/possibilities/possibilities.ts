@@ -239,7 +239,7 @@ export const values=['עצמאות','קשר','ביטחון'];
 export const initialLens={frame:0,mood:-1,value:-1,tool:false,person:false,time:false,inner:0,outer:0};
 export function explore(id:string,state:MapState,l:typeof initialLens){
  const narrow=l.frame===1, precise=l.frame===2;
- const s=precise?{...state,specificity:1,flexibility:Math.max(.8,state.flexibility)}:narrow?guidedMapState(0,state.context):state;
+ const s=precise?{...state,specificity:1,flexibility:Math.max(.8,state.flexibility)}:narrow?{...state,specificity:.12,flexibility:.12}:state;
  const base=mapFor(id,state).paths;
  return mapFor(id,s).paths.map((p,i)=>{
   const reasons:string[]=[];

@@ -145,3 +145,7 @@
 - Haggai explicitly confirms identity predicates are his addition, not Michael Breen’s. Historical 5×3 working table retained, exact Breen table layout pending author's confirmation; original standalone variant not overwritten.
 - Identity lab reuses existing OpportunityMap, only changes specificity/flexibility in comparison, and leaves other resources/conditions fixed. No clinical or source validation claimed.
 - One historical fictional health-worry example was amended to avoid an arbitrary delay in seeking medical assessment; no health guidance is implied.
+
+### 2026-12-31 — Identity comparison follow-up
+- [AUTHOR DEVELOPMENT / AI ASSISTED DRAFT] Two-map identity comparison: same fictional reality, six aligned routes, access before/after, separate internal and external prices, identity trade-off and a learner-written next step. Reuses `mapFor`, avoids suggesting measured psychological outcomes. Existing map dialog still available.
+- Fixed frame-only exploration so existing connection and initiative are not reset when choosing the narrow frame. Added targeted regression tests and screen-specific reasons. No changes to core Meta Model navigation or the provisional Breen table.
