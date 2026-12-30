@@ -43,21 +43,27 @@ export function OpportunityMap({caseId,state,compact=false}:{caseId:string;state
        ['פירוט',state.specificity,'האירוע מוגדר','האירוע עמום'],['פירוש',state.flexibility,'יש פירוש נוסף','המסקנה עדיין נוקשה'],['קשר',state.connection,'יש מקום לשיחה','צריך לבדוק קשר וזמינות'],['יוזמה',state.initiative,'יש בסיס לצעד','עוד דרוש צעד קטן']
      ].map(([name,value,on,off])=><span key={String(name)} data-open={Number(value)>=.6}><b>{name}</b>{Number(value)>=.6?on:off}</span>)}</div>
      <div className="opportunity-counts" aria-label="סל האפשרויות במצב הנוכחי">{GROUPS.map(access=><div key={access} data-access={access}><b>{paths.filter(p=>p.access===access).length}</b><span>{GROUP_TITLE[access]}</span></div>)}</div>
-     <p className="opportunity-instruction">בחרו מסלול כדי לראות מה הוא נותן, מה מחירו ומה צריך להתקיים כדי שיהיה אפשרי.</p>
+     <p className="opportunity-instruction">בחרו מסלול כדי להשוות בין המחיר במציאות למחיר מול הרגש והזהות.</p>
      <div className="opportunity-branches">
       {GROUPS.map(access=><section key={access} className="opportunity-branch" data-access={access}>
        <h3>{GROUP_TITLE[access]}</h3>
        {paths.filter(p=>p.access===access).length===0&&<p className="opportunity-empty">אין כרגע</p>}
        {paths.filter(p=>p.access===access).map(p=><button type="button" key={p.id} aria-pressed={picked===p.id} className="opportunity-node" onClick={()=>setPicked(p.id)}>
-         <span>{p.title}</span><small>מחיר {p.cost}</small>
+         <span>{p.title}</span><small className="opportunity-price-external">חיצוני: {p.externalCost}</small><small className="opportunity-price-internal">פנימי: {p.internalCost}</small>
        </button>)}
       </section>)}
      </div>
      {current&&<section ref={detailRef} className="opportunity-detail" aria-live="polite">
        <h3>{current.title}</h3><span className="opportunity-status" data-access={current.access}>{ACCESS_LABEL[current.access]}</span>
-       <dl><div><dt>מה זה עשוי לתת?</dt><dd>{current.gain}</dd></div><div><dt>מה המחיר?</dt><dd>{current.price}</dd></div><div><dt>מה צריך לבדוק?</dt><dd>{current.condition}</dd></div><div><dt>מה משנה את הנגישות?</dt><dd>{GATE_REASON[current.gate]}</dd></div></dl>
+       <dl><div><dt>מה זה עשוי לתת?</dt><dd>{current.gain}</dd></div>
+       <div className="opportunity-price-grid">
+         <div className="opportunity-price-card external"><dt>מחיר חיצוני · {current.externalCost}</dt><dd>{current.externalPrice}</dd></div>
+         <div className="opportunity-price-card internal"><dt>מחיר פנימי · {current.internalCost}</dt><dd>{current.internalPrice}</dd>{current.internalCost!==current.internalBase&&<p className="opportunity-cost-change">בהמחשה זו, כשהפירוש מתגמש, המחיר הפנימי עשוי לרדת מ{current.internalBase} ל{current.internalCost}.</p>}</div>
+       </div>
+       <div className="opportunity-identity"><dt>מחיר מול הזהות — ״זה מי שאני״</dt><dd><small>מה האדם עשוי לחשוש לאבד או לסכן?</small><blockquote>״{current.identity}״</blockquote></dd><dt>אם הגדרת הזהות מתרחבת</dt><dd>{current.alternative}</dd></div>
+       <div><dt>מה צריך לבדוק?</dt><dd>{current.condition}</dd></div><div><dt>מה משנה את הנגישות?</dt><dd>{GATE_REASON[current.gate]}</dd></div></dl>
      </section>}
-     <p className="opportunity-note">גם המתנה, ויתור או האשמה הן אפשרויות שיש להן מחיר ותועלת רגעית. יוזמה לא מבטיחה הצלחה. זוהי המחשה של המקרה הבדיוני, לא מדידה פסיכולוגית; אפשרויות חיצוניות תלויות באנשים ובנסיבות.</p>
+     <p className="opportunity-note">גם המתנה או האשמה עלולות לגבות מחיר פנימי וחיצוני. צעד קל מבחוץ יכול להיות קשה מאוד מול הזהות. המחירים והאמונות הם השערות להמחשה של דמות בדיונית, לא מדידה או אבחון; יוזמה ושינוי פירוש אינם מבטיחים תוצאה.</p>
      <button type="button" className="opportunity-back" onClick={()=>setOpen(false)}>חזרה לתרגול</button>
     </div>
   </div>,document.body)}

@@ -10,7 +10,7 @@ describe('the fictional possibility space',()=>{
    const paths=mapFor(item.id,guidedMapState(6,'context')).paths;
    expect(paths).toHaveLength(6);
    expect(new Set(paths.map(p=>p.id)).size).toBe(6);
-   expect(paths.every(p=>p.gain&&p.price&&p.condition)).toBe(true);
+   expect(paths.every(p=>p.gain&&p.externalPrice&&p.internalPrice&&p.identity&&p.alternative&&p.condition)).toBe(true);
    expect(paths.find(p=>p.id==='big')?.access).toBe('conditional');
    expect(paths.find(p=>p.id==='withdraw')?.access).toBe('available');
   }
@@ -21,6 +21,19 @@ describe('the fictional possibility space',()=>{
   expect(count('pupil',one)).toBeGreaterThan(count('pupil',first));
   expect(count('raise',one)).not.toBe(count('pupil',one));
   expect(count('grandpa',end)).toBeGreaterThan(count('grandpa',first));
+ });
+ it('keeps identity and external costs separate, with a possible internal shift',()=>{
+  const start=guidedMapState(0,'initial'), end=guidedMapState(6,'expanded');
+  const before=mapFor('grandpa',start).paths.find(p=>p.id==='step')!;
+  const after=mapFor('grandpa',end).paths.find(p=>p.id==='step')!;
+  expect(before.externalCost).toBe('קטן');
+  expect(before.internalCost).toBe('משמעותי');
+  expect(after.internalCost).toBe('בינוני');
+  expect(after.externalCost).toBe(before.externalCost);
+  expect(after.externalPrice).toBe(before.externalPrice);
+  expect(before.identity).toContain('מכובד');
+  expect(mapFor('grandpa',end).paths.find(p=>p.id==='withdraw')?.internalCost).toBe('משמעותי');
+  expect(mapFor('grandpa',end).paths.find(p=>p.id==='big')?.access).toBe('conditional');
  });
  it('responds to lever movement while external outcomes stay conditional',()=>{
   for(const item of LEVER_CASES){

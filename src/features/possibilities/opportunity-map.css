@@ -16,3 +16,16 @@
 @media(max-width:520px){.opportunity-factors{grid-template-columns:repeat(2,minmax(0,1fr))}.opportunity-branches::before{display:none}}
 
 .levers-stage>.opportunity-trigger{width:calc(100% - 16px);margin:6px 8px 8px;padding:6px 10px}.levers-stage>.opportunity-trigger strong{font-size:.9rem}.levers-stage>.opportunity-trigger small{font-size:.76rem}.levers-stage>.opportunity-trigger-mark{height:25px;width:25px;font-size:19px}
+
+/* Independent price dimensions: do not use availability colors for identity or external costs. */
+.opportunity-node small.opportunity-price-external,.opportunity-node small.opportunity-price-internal{font-size:.78rem;line-height:1.25;border-radius:5px;padding:3px 5px;margin-top:4px;display:block;font-weight:600}
+.opportunity-price-external{background:#e7f1fa;color:#245675!important}.opportunity-price-internal{background:#f3e5f6;color:#70407e!important}
+.opportunity-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opportunity-price-card{border-radius:10px;padding:12px;min-width:0;line-height:1.4}
+.opportunity-price-card.external{background:#e7f1fa;border:1px solid #bad2e9}.opportunity-price-card.external dt{color:#245675}
+.opportunity-price-card.internal{background:#f3e5f6;border:1px solid #dec7e4}.opportunity-price-card.internal dt{color:#70407e}
+.opportunity-identity{border-inline-start:3px solid #9868a1;padding:10px 12px;background:#faf5fb;border-radius:8px}
+.opportunity-identity dt{color:#70407e}.opportunity-identity small{font-size:.81rem;color:#715677}
+.opportunity-identity blockquote{margin:7px 0 12px;padding:0;font-size:1.08rem;font-weight:700;color:#563260;line-height:1.4;border:none}
+.opportunity-cost-change{font-size:.79rem;color:#70407e;margin:8px 0 0;line-height:1.4}
+@media(max-width:420px){.opportunity-price-grid{grid-template-columns:1fr}.opportunity-node{padding:8px}}

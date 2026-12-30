@@ -51,7 +51,10 @@ describe('GuidedMetaGym', () => {
     fireEvent.click(map());
     expect(screen.getByRole('dialog',{name:'מפת מרחב האפשרויות'})).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:/לברר איפה בדיוק נתקעתי/}));
-    expect(screen.getByText('מה המחיר?')).toBeTruthy();
+    expect(screen.getByText(/מחיר חיצוני ·/)).toBeTruthy();
+    expect(screen.getByText(/מחיר פנימי ·/)).toBeTruthy();
+    expect(screen.getByText('מחיר מול הזהות — ״זה מי שאני״')).toBeTruthy();
+    expect(screen.getByText('אם הגדרת הזהות מתרחבת')).toBeTruthy();
     expect(screen.getByText('מה משנה את הנגישות?')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'סגירת מפת האפשרויות'}));
     expect(screen.queryByRole('dialog',{name:'מפת מרחב האפשרויות'})).toBeNull();

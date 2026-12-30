@@ -127,3 +127,10 @@
 - Added `src/data/introFilms.ts`, `FeatureIntro.tsx`, and `feature-intro.css`: 12-second in-app animated, captioned three-beat explainers for all 26 registered screens. Existing images illustrate the relevant levers, guided and conversation stories. Play, pause, seek, skip, and replay; honors reduced motion. No autoplay sound.
 - Added central three-beat openings for all 12 legacy trainers through `js/app-frame.js` and `css/app-frame.css`; no duplicate trainer apps.
 - Local Node checks passed for coverage of nine cases/54 routes, all 162 word-lever combinations, all 26 registry introductions and asset paths; legacy JS syntax passed. Added Vitest cases for the map, guided UI and intro player. Remote workstation quota prevents full local build; CI and Vercel pending at commit time.
+
+
+## 2026-12-30: independent external, internal and identity costs in the opportunity map
+- Owner requested distinguishing a real-world price from an internal price, especially identity ("זה מי שאני").
+- [AI ASSISTED DRAFT] Authored separate external and internal prices, identity-related beliefs and more flexible alternative identity formulations for all 54 paths in nine fictional cases in `src/features/possibilities/possibilities.ts`. Prices are pedagogical examples, not inferred psychological measurements. External cost is independent of interpretation; modeled identity-sensitive action costs may decrease when the interpretation becomes flexible; waiting and blame maintain their own trade-offs.
+- `OpportunityMap.tsx` and `opportunity-map.css`: both prices shown separately on every node, expanded comparison, identity hypothesis and alternative. Existing accessibility grouping and conditions remain.
+- Updated model and guided UI tests. Local Node checks: 54 paths, independent external/internal labels, grandpa identity shift, all 162 word-lever combinations passed. Full React build and CI run on GitHub/Vercel; pending at commit time.
