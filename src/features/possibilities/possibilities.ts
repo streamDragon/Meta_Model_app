@@ -222,3 +222,50 @@ export function leverMapState(mode:'word'|'action'|'inner',context:string,world:
   return {context,specificity:1-world.fog,flexibility:1-world.loom,connection:world.contact,
     initiative:Math.min(1,world.paths*.7+(1-world.weight)*.3)};
 }
+
+export const stories:Record<string,string[]>={
+ pupil:['אין לי יכולת במתמטיקה','אני מתקשה להתחיל סעיף אחד','דוגמה פתורה','לסמן את השורה האחרונה שהבנתי','אפשר לקבל רמז לצעד הראשון?'],
+ raise:['אין לי סיכוי להעלאה','עוד לא ביררתי מה הקריטריונים','רשימת הישגים','לרשום הישג אחד מהחודש','מתי נוכל לדבר על התנאים שלי?'],
+ grandpa:['אף אחד כבר לא צריך אותי','פחות מתקשרים אליי לגבי תיקונים','רעיון למפגש','לבחור זמן נוח לקפה','התגעגעתי. מתאים לך קפה השבוע?'],
+ work:['אף אחד לא מעריך אותי','שתי הודעות שלי נשארו בלי מענה','עותק ההודעות','לבדוק איזו בקשה נשארה פתוחה','מתי נוכל לעבור על הבקשה שלי?'],
+ couple:['היא לא אוהבת אותי','היא הביטה בטלפון בזמן שדיברתי','ניסוח לשיחה','לכתוב מה הרגשתי בלי לנחש מה היא חשבה','אפשר לדבר עשר דקות בלי טלפונים?'],
+ study:['אני כישלון','יש נושא למבחן שעוד לא תרגלתי','תרגיל לדוגמה','לנסות רק את השורה הראשונה','אפשר לעבור יחד על תרגיל אחד?'],
+ parent:['אני אבא גרוע','המשחקים נשארו על הרצפה הבוקר','שגרת איסוף','להתחיל מאיסוף משחק אחד יחד','איך נוכל לחלק את האיסוף בינינו?'],
+ friends:['אני לא רצוי','ראיתי תמונה ממפגש שלא הייתי בו','נוסח להודעה','לבדוק מה התמונה באמת מראה','גיא, ראיתי שנפגשתם. איך נקבע המפגש?'],
+ help:['אני חייב להסתדר לבד','נתקעתי בסעיף השלישי בדוח','דוח לדוגמה','לסמן מה בדיוק חסר בסעיף','רותי, תוכלי לבדוק איתי את הסעיף השלישי?']
+};
+export const moods=['ייאוש','כעס','חשש','סקרנות','תקווה'];
+export const values=['עצמאות','קשר','ביטחון'];
+export const initialLens={frame:0,mood:-1,value:-1,tool:false,person:false,time:false,inner:0,outer:0};
+export function explore(id:string,state:MapState,l:typeof initialLens){
+ const narrow=l.frame===1, precise=l.frame===2;
+ const s=precise?{...state,specificity:1,flexibility:Math.max(.8,state.flexibility)}:narrow?guidedMapState(0,state.context):state;
+ const base=mapFor(id,state).paths;
+ return mapFor(id,s).paths.map((p,i)=>{
+  const reasons:string[]=[];
+  let rank=['conditional','effort','available'].indexOf(p.access);
+  function move(n:number,why:string){rank+=n;reasons.push(why)}
+  if(i===5)return {...p,reason:p.condition,was:base[i].access};
+  if(i>=2){
+   if(precise&&i===2)move(2,'יש פרט שאפשר לבדוק');
+   if(l.tool&&(i===2||i===3))move(1,stories[id][2]+' — יש נקודת התחלה');
+   if(l.person&&i===4)move(2,'יש עם מי לדבר');
+   if(l.time&&i===3)move(1,'יש זמן לניסיון קצר');
+   if(l.mood===0&&i===3)move(-1,'בייאוש קשה יותר להתחיל');
+   if(l.mood===1&&i===2)move(-1,'בכעס קשה יותר לעצור לבירור');
+   if(l.mood===2&&i===4)move(-1,'חשש עלול להקשות על פנייה');
+   if(l.mood===3&&i===2)move(1,'סקרנות מעודדת בירור');
+   if(l.mood===4&&i===3)move(1,'תקווה עשויה לעזור להתחיל');
+   if(l.value===0&&i===3)move(1,'יוזמה מתאימה לרצון בעצמאות');
+   if(l.value===1&&i===4)move(1,'פנייה יכולה לחזק קשר');
+   if(l.value===2&&i===2)move(1,'בירור מצמצם אי־ודאות');
+  }
+  rank=Math.min(2,Math.max(0,rank));
+  for(const [limit,cost,name] of [[l.inner,p.internalCost,'הפנימי'],[l.outer,p.externalCost,'החיצוני']] as const){
+   if(limit<0&&cost!=='קטן'){rank=Math.min(rank,1);reasons.push('המחיר '+name+' מעל מה שמתאים לי כרגע')}
+   if(limit>0&&cost==='משמעותי'&&rank===1&&l.inner>=0&&l.outer>=0)move(1,'יש נכונות לשלם את המחיר '+name);
+  }
+  const access:Access=rank===2?'available':rank===1?'effort':'conditional';
+  return {...p,access,was:base[i].access,reason:reasons.join(' · ')||GATE_REASON[p.gate]};
+ });
+}

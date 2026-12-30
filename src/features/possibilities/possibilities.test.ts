@@ -2,7 +2,7 @@ import { describe,expect,it } from 'vitest';
 import { GUIDED_CASES } from '../../data/guidedCases';
 import { LEVER_CASES } from '../levers/leverCases';
 import { worldFromWords } from '../levers/leverEngine';
-import { mapFor,guidedMapState,leverMapState } from './possibilities';
+import { explore,initialLens,mapFor,guidedMapState,leverMapState } from './possibilities';
 
 describe('the fictional possibility space',()=>{
  it('gives each existing case six meaningful routes, including external constraints',()=>{
@@ -45,4 +45,13 @@ describe('the fictional possibility space',()=>{
    expect(b.paths.find(p=>p.id==='big')?.access).toBe('conditional');
   }
  });
+});
+
+it('lets resources change options without guaranteeing external results',()=>{
+ const start=guidedMapState(0,'start');
+ for(const item of [...GUIDED_CASES,...LEVER_CASES]){
+  const routes=explore(item.id,start,{...initialLens,person:true});
+  expect(routes[4].access).toBe('available');
+  expect(routes[5].access).toBe('conditional');
+ }
 });

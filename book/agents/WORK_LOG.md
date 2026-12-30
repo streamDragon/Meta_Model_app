@@ -134,3 +134,7 @@
 - [AI ASSISTED DRAFT] Authored separate external and internal prices, identity-related beliefs and more flexible alternative identity formulations for all 54 paths in nine fictional cases in `src/features/possibilities/possibilities.ts`. Prices are pedagogical examples, not inferred psychological measurements. External cost is independent of interpretation; modeled identity-sensitive action costs may decrease when the interpretation becomes flexible; waiting and blame maintain their own trade-offs.
 - `OpportunityMap.tsx` and `opportunity-map.css`: both prices shown separately on every node, expanded comparison, identity hypothesis and alternative. Existing accessibility grouping and conditions remain.
 - Updated model and guided UI tests. Local Node checks: 54 paths, independent external/internal labels, grandpa identity shift, all 162 word-lever combinations passed. Full React build and CI run on GitHub/Vercel; pending at commit time.
+
+## 2026-12-30 — Interactive appraisal and resource exploration
+- [AI ASSISTED DRAFT] Updated shared OpportunityMap, styles, possibilities and tests on main. Nine fictional stories compare interpretations, emotions, tools, values and willingness to bear costs. Illustrative rules informed by COM-B (PMID 21513547) and Frijda & Mesquita on appraisal. No validated scoring implied.
+- Node checks passed for 486 exploration configurations and 162 original lever combinations. CI and production pending at commit.
