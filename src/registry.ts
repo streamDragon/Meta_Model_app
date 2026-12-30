@@ -27,6 +27,12 @@ const IdeasPage = lazyScreen(() => import('./features/ideas/IdeasPage').then((m)
 const MyTalkPage = lazyScreen(() => import('./features/mytalk/MyTalkPage').then((m) => m.MyTalkPage));
 const LeversLab = lazyScreen(() => import('./features/levers/LeversLab').then((m) => m.LeversLab));
 
+const BreenLab = lazyScreen(() => import('./features/advanced/AdvancedLabs').then((m) => m.BreenLab));
+const TriplesRadar = lazyScreen(() => import('./features/advanced/AdvancedLabs').then((m) => m.TriplesRadar));
+const IdentityLab = lazyScreen(() => import('./features/advanced/AdvancedLabs').then((m) => m.IdentityLab));
+const SentenceMap = lazyScreen(() => import('./features/advanced/AdvancedLabs').then((m) => m.SentenceMap));
+const FeelingBridge = lazyScreen(() => import('./features/advanced/AdvancedLabs').then((m) => m.FeelingBridge));
+
 export type Support = 'full' | 'partial' | 'none';
 export type FeatureStatus = 'production' | 'beta' | 'prototype' | 'broken';
 export type TheoryFamily =
@@ -452,6 +458,11 @@ export const FEATURES: FeatureDef[] = [
     navLabel: 'כלים שמורים',
     icon: '🧰',
   },
+  { id: 'breen-lab', title: 'ברין: טבלה ושלשות', shortDescription: 'טבלת עבודה, משפחות תבניות והרחבת זהות', theoryFamily: 'meta-model', skillTrained: 'הבחנה בין שלשות', difficulty: 3, desktopSupport: 'full', mobileSupport: 'full', dataSource: 'historical authored exercises + advanced labs', route: '#breen-lab', component: BreenLab, status: 'beta', sourceValidation: 'placeholder', navLabel: 'ברין: טבלה ושלשות', icon: '🧩' },
+  { id: 'practice-triples-radar', title: 'רדאר שלשות', shortDescription: 'הבחנה בין תבניות קרובות בשיחה', theoryFamily: 'meta-model', skillTrained: 'זיהוי שורה ותבנית', difficulty: 3, desktopSupport: 'full', mobileSupport: 'full', dataSource: 'historical authored exercises + advanced labs', route: '#practice-triples-radar', component: TriplesRadar, status: 'beta', sourceValidation: 'placeholder', navLabel: 'רדאר שלשות', icon: '🎯' },
+  { id: 'identity-lab', title: 'זהות ומרחב אפשרויות', shortDescription: 'איך הגדרה עצמית משנה את הנתיבים הנתפסים', theoryFamily: 'logical-levels', skillTrained: 'הפרדה בין זהות, מעשה ומחיר פנימי', difficulty: 2, desktopSupport: 'full', mobileSupport: 'full', dataSource: 'historical authored exercises + advanced labs', route: '#identity-lab', component: IdentityLab, status: 'beta', sourceValidation: 'placeholder', navLabel: 'זהות ומרחב אפשרויות', icon: '🪞' },
+  { id: 'sentence-map', title: 'מפת המשפט', shortDescription: 'חוץ, פנים וקשר בשיחה', theoryFamily: 'prisms', skillTrained: 'בחירת שכבת בירור', difficulty: 2, desktopSupport: 'full', mobileSupport: 'full', dataSource: 'historical authored exercises + advanced labs', route: '#sentence-map', component: SentenceMap, status: 'beta', sourceValidation: 'placeholder', navLabel: 'מפת המשפט', icon: '🗺️' },
+  { id: 'practice-wizard', title: 'גשר רגש–שפה', shortDescription: 'חיבור חוויה פנימית לאירוע חיצוני', theoryFamily: 'sensory', skillTrained: 'ניסוח בהלימה', difficulty: 2, desktopSupport: 'full', mobileSupport: 'full', dataSource: 'historical authored exercises + advanced labs', route: '#practice-wizard', component: FeelingBridge, status: 'beta', sourceValidation: 'placeholder', navLabel: 'גשר רגש–שפה', icon: '🌉' },
 ];
 
 export function getFeature(id: string): FeatureDef | undefined {

@@ -39,13 +39,15 @@ const LEGACY_TOOLS: LegacyToolLink[] = [
     whenToUse: 'כשרוצים לזכור איפה כל תבנית יושבת בטבלה: בנייה, השלמה ואיתור מהיר.',
     href: '/breen_table_lab.html',
     tag: 'טבלה',
+    relatedId: 'breen-lab',
   },
   {
     title: 'שלשות חיות',
     englishName: 'Living Triples',
-    whenToUse: 'כשרוצים להבחין בין תבניות קרובות של אותה שלשה בתוך הקשר.',
+    whenToUse: 'כשרוצים להבחין בין תבניות קרובות של אותה שלשה בתוך הקשר. פרדיקטים של זהות הם הרחבה של חגי סופר, לא של ברין.',
     href: '/living_triples_trainer.html',
     tag: 'הבחנה',
+    relatedId: 'breen-lab',
   },
   {
     title: 'עצי קרחון',

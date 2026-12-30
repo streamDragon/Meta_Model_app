@@ -39,3 +39,9 @@ BOOK <-> APP via exercise IDs, never by unverified assumptions.
 
 ## Update rule
 When a concept changes, update its node, manuscript chapter mapping, app exercise mapping and attribution. No second Graphify repository or competing source index.
+
+### Restored depth links (2026-12-31)
+- Breen working-table lab → Triples Radar → identity extension (authored by Haggai Sofer, not attributed to Breen) → existing OpportunityMap → values / hidden beliefs.
+- Sentence Map → outside, inside, relational layers → focus/intervention → reformulation and small action.
+- Feeling-language Bridge → sentence → outside → inside → bridge → congruence → insight/action. Distinct from the Double Bind bridge.
+- Historical table variants remain distinct pending Haggai's exact source layout.

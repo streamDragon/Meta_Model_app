@@ -138,3 +138,10 @@
 ## 2026-12-30 — Interactive appraisal and resource exploration
 - [AI ASSISTED DRAFT] Updated shared OpportunityMap, styles, possibilities and tests on main. Nine fictional stories compare interpretations, emotions, tools, values and willingness to bear costs. Illustrative rules informed by COM-B (PMID 21513547) and Frijda & Mesquita on appraisal. No validated scoring implied.
 - Node checks passed for 486 exploration configurations and 162 original lever combinations. CI and production pending at commit.
+
+### 2026-12-31 — Selective depth restoration
+- Preserve all existing basic navigation and screens. Add Breen space; append identity, sentence map, feeling-language bridge to depth tabs.
+- Recover original case sets from 9a56552510c924ac7496d85da996bd153a7663c2: 15 radar cases, 22 row-2 cases, 8 sentence maps, 10 feeling-language cases. Modern React implementations; legacy standalone trainers kept.
+- Haggai explicitly confirms identity predicates are his addition, not Michael Breen’s. Historical 5×3 working table retained, exact Breen table layout pending author's confirmation; original standalone variant not overwritten.
+- Identity lab reuses existing OpportunityMap, only changes specificity/flexibility in comparison, and leaves other resources/conditions fixed. No clinical or source validation claimed.
+- One historical fictional health-worry example was amended to avoid an arbitrary delay in seeking medical assessment; no health guidance is implied.

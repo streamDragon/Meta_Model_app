@@ -29,7 +29,8 @@
 | **שיחה** | `conversation`, `bridge` |
 | **זריזות לשון** | `sleight-workshop`, `rupture-workshop` |
 | **קליניקה** | `framing`, `gforce-clinic`, `gforce-manual-map` |
-| **מפות עומק** | `prismlab`, `valueslab`, `hidden-belief-xray` |
+| **מייקל ברין** | `breen-lab`, `practice-triples-radar` — טבלת עבודה היסטורית; פרדיקטים של זהות הם תוספת חגי סופר |
+| **מפות עומק** | `prismlab`, `valueslab`, `hidden-belief-xray`, `identity-lab`, `sentence-map`, `practice-wizard` |
 | **ממחשבה לצעד** | `beliefs-reality-lab`, `blueprint`, `michael-hall-daily-gym` |
 | **גוף וקשב** | `coach-crash-gym`, `body-cue-lab` |
 | **עוד** | `legacy-tools`, `about`, `feedback` |

@@ -44,11 +44,16 @@ export const SPACES: readonly Space[] = [
       { id: 'gforce-clinic', label: 'קליניקת G-Force' },
       { id: 'gforce-manual-map', label: 'מפה ידנית' },
     ] },
+  { id: 'breen', label: 'מייקל ברין', hint: 'טבלה, שלשות והרחבת זהות', icon: 'layers', group: 'deepen',
+    tabs: [{ id: 'breen-lab', label: 'טבלה ושלשות' }, { id: 'practice-triples-radar', label: 'רדאר שלשות' }] },
   { id: 'depth', label: 'מפות עומק', hint: 'רמות, ערכים והנחות מתחת למשפט', icon: 'layers', group: 'deepen',
     tabs: [
       { id: 'prismlab', label: 'פריזמות' },
       { id: 'valueslab', label: 'ערכים ואילוצים' },
       { id: 'hidden-belief-xray', label: 'אמונות נסתרות' },
+      { id: 'identity-lab', label: 'זהות' },
+      { id: 'sentence-map', label: 'מפת המשפט' },
+      { id: 'practice-wizard', label: 'גשר רגש–שפה' },
     ] },
   { id: 'change', label: 'ממחשבה לצעד', hint: 'לבדוק מחשבה ולבנות פעולה', icon: 'step', group: 'deepen',
     tabs: [
