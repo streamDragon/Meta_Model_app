@@ -40,10 +40,10 @@ describe('restored depth labs',()=>{
  });
  it('allows a full feeling-language bridge exercise',()=>{
   render(<FeelingBridge/>);
-  const c=BRIDGE_CASES[0],next=()=>fireEvent.click(screen.getByRole('button',{name:'המשך',exact:true}));
-  fireEvent.click(screen.getByRole('button',{name:c.hotPhrases[0],exact:true}));next();
-  fireEvent.click(screen.getByRole('button',{name:c.outerSuggestions[0],exact:true}));next();
-  fireEvent.click(screen.getByRole('button',{name:c.innerSuggestions[0],exact:true}));next();
+  const c=BRIDGE_CASES[0],next=()=>fireEvent.click(screen.getByRole('button',{name:'המשך'}));
+  fireEvent.click(screen.getByRole('button',{name:c.hotPhrases[0]}));next();
+  fireEvent.click(screen.getByRole('button',{name:c.outerSuggestions[0]}));next();
+  fireEvent.click(screen.getByRole('button',{name:c.innerSuggestions[0]}));next();
   next();fireEvent.click(screen.getByRole('button',{name:'כן, זה זה'}));next();
   fireEvent.change(screen.getByLabelText('התובנה שלי'),{target:{value:'בדקתי את הפער'}});
   fireEvent.change(screen.getByLabelText('שאלה או פעולה קטנה להמשך'),{target:{value:'אשאל שאלה'}});
