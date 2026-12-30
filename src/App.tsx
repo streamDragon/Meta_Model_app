@@ -10,6 +10,7 @@ import { resolveRoute } from './lib/navigation';
 import { ConversationLearningProvider } from './store/conversationLearning';
 import { MobileFallback } from './components/MobileFallback';
 import { WhyItMatters } from './components/WhyItMatters';
+import { FeatureIntro } from './components/FeatureIntro';
 import { useIsMobile } from './lib/useIsMobile';
 import { HintProvider, useHint } from './store/hint';
 import { ProgressProvider, useProgress } from './store/useProgress';
@@ -220,6 +221,7 @@ function AppShell() {
           {!OWN_TITLE.has(activeTab) && <h1 className="sr-only">{getFeature(activeTab)?.title}</h1>}
           <SpaceTabs label={activeSpace.label} tabs={activeSpace.tabs} activeId={activeTab} />
           <PathStrip featureId={activeTab} />
+          <FeatureIntro key={activeTab} featureId={activeTab} />
           {/* All features stay mounted (like the legacy tab system) so
               in-progress trainer/blueprint/prism state survives tab switches. */}
           {FEATURES.map((f) => {

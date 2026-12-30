@@ -39,6 +39,24 @@ describe('GuidedMetaGym', () => {
     expect(window.location.hash).toBe('#practice');
   });
 
+  it('expands the opportunity map and changes it on a revealed fact, not an incorrect choice', () => {
+    render(<ProgressProvider><GuidedMetaGym /></ProgressProvider>);
+    const map=()=>screen.getByRole('button',{name:/מפת מרחב האפשרויות:/});
+    const before=map().getAttribute('aria-label');
+    fireEvent.click(screen.getByRole('button',{name:'קשה מדי ביחס למה?'}));
+    expect(map().getAttribute('aria-label')).toBe(before);
+    fireEvent.click(screen.getByRole('button',{name:'נסו שאלה שמקדמת את המשימה'}));
+    fireEvent.click(screen.getByRole('button',{name:'מה בדיוק קשה לך בשאלה?'}));
+    expect(map().getAttribute('aria-label')).not.toBe(before);
+    fireEvent.click(map());
+    expect(screen.getByRole('dialog',{name:'מפת מרחב האפשרויות'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:/לברר איפה בדיוק נתקעתי/}));
+    expect(screen.getByText('מה המחיר?')).toBeTruthy();
+    expect(screen.getByText('מה משנה את הנגישות?')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'סגירת מפת האפשרויות'}));
+    expect(screen.queryByRole('dialog',{name:'מפת מרחב האפשרויות'})).toBeNull();
+  });
+
   it('plays every conversation to its end with its own person', () => {
     render(<ProgressProvider><GuidedMetaGym /></ProgressProvider>);
     for (const item of GUIDED_CASES) {

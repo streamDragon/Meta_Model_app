@@ -3,6 +3,8 @@ import { revealElement } from '../../lib/reveal';
 import { useProgress } from '../../store/useProgress';
 import { XP_REWARDS } from '../../store/progress';
 import { GUIDED_CASES } from '../../data/guidedCases';
+import { OpportunityMap } from '../possibilities/OpportunityMap';
+import { guidedMapState } from '../possibilities/possibilities';
 import './GuidedMetaGym.css';
 
 /** XP for finishing all rounds; reuses the existing per-drill reward. */
@@ -45,10 +47,13 @@ export function GuidedMetaGym(){
  const restart=()=>{recorded.current=false;setScrollTo('mission');setStep(0);setSelected(null);setSeconds(hard?15:40);setDepthOpen(false);setExpert(false);setExpertChoice('');setExpertReason('')};
  const openCase=(index:number)=>{setCaseIndex(index);restart();setScrollTo('story');};
  const phase=step<3?'בירור':step===3?'שיקוף':'אתגור';
- const progress=Math.min(100,14+step*14);
+ const revealed=finished?rounds.length:step+(selected===round.correct?1:0);
+ const mapContext=revealed>=6?story.after:revealed>=5?rounds[4].reply:plain(story.depth[Math.min(3,revealed)]);
+ const mapState=guidedMapState(revealed,mapContext);
+ const progress=Math.round(step/rounds.length*100);
  return <div className="gmg" dir="rtl">
  <header className="gmg-sticky" ref={stickyRef}>
-  <div className="gmg-dashboard"><strong>מצפן השיחה</strong><span>מרחב האפשרויות: {progress}%</span></div>
+  <div className="gmg-dashboard"><strong>מצפן השיחה</strong><OpportunityMap caseId={story.id} state={mapState} compact /></div>
   <div className="gmg-meters">{[['רגש','🙂',Math.min(90,24+step*8)],['הזדהות','🪞',Math.max(20,90-step*10)],['ודאות','◉',Math.max(25,88-step*9)],['פתיחות','🌱',Math.min(95,12+step*14)]].map(([label,ico,n])=><div role="img" className="gmg-meter" key={String(label)} title={String(label)+': מד המחשה של השיחה המתוסרטת'} aria-label={String(label)+' '+n+'%'}><span><b aria-hidden="true">{ico}</b> <em>{label}</em></span><div className="gmg-meter-track"><i style={{width:n+'%'}}/></div></div>)}</div>
   <div className="gmg-progress"><i style={{width:progress+'%'}}/></div>
  </header>

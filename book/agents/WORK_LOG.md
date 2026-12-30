@@ -119,3 +119,11 @@
 - Integrated the same scene progression in all three levers modes and the home demonstration; preserved existing levers, XP, sound and simulation rules. Detachment is distinguished from a possible next step. Other dialogue simulators retain their generic WorldPanel.
 - Extended `LeversLab.test.tsx` to check all six stories, active image paths, and the detached state.
 - Checked all 18 files, all 27 word combinations, and representative action/inner zones with Node; passed. The Windows workstation remote quota prevented a full local React test/build, so CI and Vercel build verification remain pending at commit time.
+
+## 2026-12-30: dynamic possibility space and application-wide animated openings
+- Owner approved direct MAIN/Vercel publication of the visual levers work; commit `6fb8c80` reached production READY and CI succeeded.
+- Added `src/features/possibilities/`: a fictional, case-specific set of six options for each of the three guided conversation cases and six levers cases (54 total). Access depends on discovered specifics, flexibility, connection, initiative and external conditions, not a fixed percentage. Each route has a benefit, cost, condition and reason for access. Waiting, blaming, clarifying, taking initiative and asking for support remain distinct. [AI ASSISTED DRAFT] pedagogical simulation, not a measure of real people.
+- Integrated expandable, keyboard-accessible map in `GuidedMetaGym.tsx` (updates on confirmed answers, not wrong attempts) and `LeversLab.tsx` (updates with the live lever model).
+- Added `src/data/introFilms.ts`, `FeatureIntro.tsx`, and `feature-intro.css`: 12-second in-app animated, captioned three-beat explainers for all 26 registered screens. Existing images illustrate the relevant levers, guided and conversation stories. Play, pause, seek, skip, and replay; honors reduced motion. No autoplay sound.
+- Added central three-beat openings for all 12 legacy trainers through `js/app-frame.js` and `css/app-frame.css`; no duplicate trainer apps.
+- Local Node checks passed for coverage of nine cases/54 routes, all 162 word-lever combinations, all 26 registry introductions and asset paths; legacy JS syntax passed. Added Vitest cases for the map, guided UI and intro player. Remote workstation quota prevents full local build; CI and Vercel pending at commit time.

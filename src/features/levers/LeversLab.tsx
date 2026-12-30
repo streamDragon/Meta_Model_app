@@ -10,6 +10,8 @@ import {
 import { CaseScene } from './CaseScene';
 import { wordSceneStage, actionSceneStage, innerSceneStage } from './caseScenes';
 import { useWorldSound } from './useWorldSound';
+import { OpportunityMap } from '../possibilities/OpportunityMap';
+import { leverMapState } from '../possibilities/possibilities';
 import './levers.css';
 
 type Mode = 'word' | 'action' | 'inner';
@@ -132,6 +134,7 @@ export function LeversLab() {
         <div className="levers-view">
           <CaseScene item={item} stage={stage} world={world} />
         </div>
+      <OpportunityMap caseId={item.id} state={leverMapState(mode, spoken, world, notches.map(n=>n/2), mode==='inner'&&inside==='detached')} />
         <Senses world={world} seeing={stage === 'fear' ? 'ההשלכות שאני חושש מהן תופסות את התמונה.' : stage === 'event' ? 'מתוך ההכללה מתבלט אירוע שאפשר לבדוק.' : stage === 'detached' ? 'האירוע נראה רחוק, אבל עדיין לא התברר.' : 'האירוע עדיין כאן, ולצידו אפשרות לפעול.'} />
       </div>
 

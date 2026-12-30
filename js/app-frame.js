@@ -67,6 +67,62 @@
     dialog.showModal();
   }
 
+  // The same short explanatory storyboard on the standalone legacy exercises.
+  function mountIntro(bar) {
+    const storageKey = 'meta-intro-v1:legacy-' + key;
+    const wasSeen = () => { try { return localStorage.getItem(storageKey) === '1'; } catch { return false; } };
+    const remember = () => { try { localStorage.setItem(storageKey, '1'); } catch { /* optional */ } };
+    const beats = [['🎯', 'מתי משתמשים?', tool[1]], ['🧩', 'איך מתרגלים?', tool[2]], ['✅', 'מה לוקחים מכאן?', tool[3]]];
+    const shell = el('section', { className: 'app-intro', dir: 'rtl' });
+    shell.setAttribute('aria-label','פתיח מונפש קצר');
+    let frame = 0, elapsed = 0, timer = 0, playing = false;
+    const stop = () => { if(timer) window.clearInterval(timer); timer = 0; playing = false; };
+    const compact = () => {
+      stop(); remember(); shell.replaceChildren();
+      const replay=el('button',{type:'button',className:'app-intro-replay',textContent:'▶ פתיח קצר: איך זה עובד (12 שנ׳)'});
+      replay.addEventListener('click', () => start(true)); shell.append(replay);
+    };
+    const render = () => {
+      const [icon,heading,copy]=beats[frame];
+      shell.replaceChildren();
+      const skip=el('button',{type:'button',textContent:'להמשיך לכלי ←',className:'app-intro-skip'});
+      skip.addEventListener('click',compact);
+      const head=el('div',{className:'app-intro-head'},el('strong',{textContent:'פתיח קצר · '+tool[0]}),skip);
+      const art=el('div',{className:'app-intro-art',textContent:icon});
+      art.setAttribute('aria-hidden','true'); art.dataset.phase=frame;
+      const caption=el('div',{className:'app-intro-caption'},el('strong',{textContent:heading}),el('p',{textContent:copy})); caption.setAttribute('aria-live','polite');
+      const stage=el('div',{className:'app-intro-stage'},art,caption);
+      const controls=el('div',{className:'app-intro-controls'});
+      beats.forEach((b,i)=>{
+        const button=el('button',{type:'button',textContent:String(i+1)});
+        button.setAttribute('aria-label',b[1]); if(i===frame)button.setAttribute('aria-current','step');
+        button.addEventListener('click',()=>{stop();frame=i;elapsed=i*4000;render()});controls.append(button);
+      });
+      const play=el('button',{type:'button',textContent:playing?'Ⅱ השהה':elapsed>=12000?'↻ שוב':'▶ נגן'});
+      play.addEventListener('click',()=>{
+        if(playing){stop();render()}else{if(elapsed>=12000){elapsed=0;frame=0}run();render()}
+      });controls.append(play);
+      shell.append(head,stage,controls);
+    };
+    const run=()=>{
+      stop();playing=true;timer=window.setInterval(()=>{
+        elapsed=Math.min(12000,elapsed+250);
+        const next=Math.min(2,Math.floor(elapsed/4000));
+        if(next!==frame){frame=next;render()}
+        if(elapsed>=12000){stop();remember();render()}
+      },250);
+    };
+    function start(explicit) {
+      stop();frame=0;elapsed=0;
+      const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(explicit||!reduced)run();
+      render();
+    }
+    bar.after(shell);
+    if(wasSeen())compact();else start(false);
+    window.addEventListener('pagehide',stop,{once:true});
+  }
+
   function mount() {
     if (document.querySelector('.app-bar')) return;
     document.title = `${tool[0]} | Meta Model Gym`;
@@ -84,6 +140,7 @@
       el('div', { className: 'app-bar-title' }, el('a', { href: url('index.html#legacy-tools'), textContent: 'כלים שמורים' }), el('strong', { textContent: tool[0] })),
       el('nav', { ariaLabel: 'פעולות הכלי' }, restart, help));
     document.body.prepend(bar);
+    mountIntro(bar);
     // Last in the document, so the shared look wins over each tool's own styles.
     document.body.append(el('link', { rel: 'stylesheet', href: url('css/app-frame.css') }));
   }
