@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { LEVER_CASES, sentenceOf } from '../levers/leverCases';
-import { senses, worldFromWords, type Notch } from '../levers/leverEngine';
-import { WorldScene } from '../levers/WorldScene';
+import { worldFromWords, type Notch } from '../levers/leverEngine';
+import { CaseScene } from '../levers/CaseScene';
+import { wordSceneStage } from '../levers/caseScenes';
 import '../levers/levers.css';
 
 const item = LEVER_CASES[0];
@@ -12,10 +13,9 @@ export function HeroLever() {
   const notches = item.words.map((_, i) => (i < clear ? 2 : 0) as Notch);
   const world = useMemo(() => worldFromWords(item.words.map((word, i) => ({ kind: word.kind, notch: i < clear ? 2 : 0 }))), [clear]);
   const sentence = sentenceOf(item, notches);
-  const sensed = senses(world);
   return (
     <section className="hero-lever" aria-labelledby="hero-title">
-      <WorldScene world={world} innerVoice={item.innerVoice} description={`העולם של ${item.person}. ${sensed.see}`} />
+      <CaseScene item={item} stage={wordSceneStage(notches)} world={world} hero />
       <div className="hero-copy">
         <h1 id="hero-title">שינוי של מילה אחת משנה את כל התמונה</h1>
         <p className="hero-sentence" aria-live="polite">״{sentence}״</p>

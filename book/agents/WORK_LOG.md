@@ -112,3 +112,10 @@
 
 ## 2026-12-23: Owner approval
 - The owner approved, as a whole, the draft texts listed in the review sheet (1,600 texts on eight screens). This replaces the "pending the owner's review" notes in the 2026-12-23 entries above. No line-by-line corrections were given.
+
+## 2026-12-30: clearer, case-specific visual progression for the levers
+- Owner requested distinct images that move from a frightening generalized interpretation (including feared consequences) to a specific event and a possible concrete response. [AI ASSISTED DRAFT] fictional captions and original generated illustrations; no therapy or outcome claim.
+- Added `src/features/levers/CaseScene.tsx`, `caseScenes.ts`, `case-scene.css`, and 18 compressed WebP illustrations under `assets/images/levers-v2/` (work, couple, study, parent, friends, help).
+- Integrated the same scene progression in all three levers modes and the home demonstration; preserved existing levers, XP, sound and simulation rules. Detachment is distinguished from a possible next step. Other dialogue simulators retain their generic WorldPanel.
+- Extended `LeversLab.test.tsx` to check all six stories, active image paths, and the detached state.
+- Checked all 18 files, all 27 word combinations, and representative action/inner zones with Node; passed. The Windows workstation remote quota prevented a full local React test/build, so CI and Vercel build verification remain pending at commit time.

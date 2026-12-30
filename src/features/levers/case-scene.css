@@ -1,0 +1,24 @@
+.case-scene { margin: 0; min-width: 0; color: #f8fafa; background: #0a303c; }
+.levers-view:has(.case-scene) { height: auto; max-height: none; aspect-ratio: auto; }
+.case-scene-picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #213840; }
+.case-scene-frames { position: absolute; inset: 0; transition: filter 280ms ease, transform 280ms ease; }
+.case-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 260ms ease; }
+.case-frame.is-active { opacity: 1; }
+.case-scene-caption { display: flex; flex-direction: column; gap: 3px; padding: 10px 16px 12px; text-align: start; line-height: 1.35; min-height: 72px; border-inline-start: 4px solid #e8b05a; }
+.case-scene-caption strong { color: #ffdaa0; font-size: 1rem; }
+.case-scene-caption span { color: #fff; font-size: .95rem; }
+.case-scene[data-stage="event"] .case-scene-caption { border-color: #a1c6ce; }
+.case-scene[data-stage="event"] .case-scene-caption strong { color: #b9dce2; }
+.case-scene[data-stage="step"] .case-scene-caption { border-color: #84d6b1; }
+.case-scene[data-stage="step"] .case-scene-caption strong { color: #a9efd0; }
+.case-scene[data-stage="detached"] .case-scene-caption { border-color: #b5b9c0; }
+.case-scene[data-stage="detached"] .case-scene-caption strong { color: #d6d9db; }
+.hero-lever .case-scene--hero { grid-area: 1 / 2; align-self: center; width: 100%; }
+@media (max-width: 760px) {
+  .case-scene-caption { min-height: 0; padding: 8px 10px 9px; }
+  .case-scene-caption strong { font-size: .91rem; }
+  .case-scene-caption span { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-frame, .case-scene-frames { transition: none; }
+}

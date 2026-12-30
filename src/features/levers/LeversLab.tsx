@@ -7,7 +7,8 @@ import {
   actionZone, innerZone, senses, worldFromAction, worldFromInner, worldFromWords,
   type Action, type Inner, type InnerZone, type Notch, type World,
 } from './leverEngine';
-import { WorldScene } from './WorldScene';
+import { CaseScene } from './CaseScene';
+import { wordSceneStage, actionSceneStage, innerSceneStage } from './caseScenes';
 import { useWorldSound } from './useWorldSound';
 import './levers.css';
 
@@ -40,11 +41,11 @@ function Lever({ label, from, to, value, onChange, tone, icon, max = 100, valueT
   );
 }
 
-function Senses({ world }: { world: World }) {
+function Senses({ world, seeing }: { world: World; seeing: string }) {
   const text = senses(world);
   return (
     <dl className="senses" aria-live="polite">
-      <div className="sense sense-see"><dt><Icon name="see" size={18} />רואה</dt><dd>{text.see}</dd></div>
+      <div className="sense sense-see"><dt><Icon name="see" size={18} />רואה</dt><dd>{seeing}</dd></div>
       <div className="sense sense-hear"><dt><Icon name="hear" size={18} />שומע</dt><dd>{text.hear}</dd></div>
       <div className="sense sense-feel"><dt><Icon name="feel" size={18} />מרגיש</dt><dd>{text.feel}</dd></div>
     </dl>
@@ -106,7 +107,7 @@ export function LeversLab() {
   };
   const percent = (value: number) => Math.round(value * 100);
   const spoken = mode === 'word' ? sentenceOf(item, notches) : mode === 'action' ? item.replies[zone] : item.says[inside];
-  const sensed = senses(world);
+  const stage = mode === 'word' ? wordSceneStage(notches) : mode === 'action' ? actionSceneStage(zone) : innerSceneStage(inside);
 
   return (
     <div className="levers-lab">
@@ -129,10 +130,9 @@ export function LeversLab() {
           </button>
         </div>
         <div className="levers-view">
-          <WorldScene world={world} innerVoice={item.innerVoice} showGuide={mode !== 'word'}
-            description={`העולם של ${item.person}. ${sensed.see} ${sensed.hear} ${sensed.feel}`} />
+          <CaseScene item={item} stage={stage} world={world} />
         </div>
-        <Senses world={world} />
+        <Senses world={world} seeing={stage === 'fear' ? 'ההשלכות שאני חושש מהן תופסות את התמונה.' : stage === 'event' ? 'מתוך ההכללה מתבלט אירוע שאפשר לבדוק.' : stage === 'detached' ? 'האירוע נראה רחוק, אבל עדיין לא התברר.' : 'האירוע עדיין כאן, ולצידו אפשרות לפעול.'} />
       </div>
 
       {mode === 'action' && <p className="line-mine"><span>אתם אומרים</span>{lineFor(item, action)}</p>}
